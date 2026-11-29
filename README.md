@@ -1,6 +1,6 @@
-# 이재민 | 던전앤파이터 클래식 게임컨텐츠 기획 지원
+# 이재민 | 게임기획 포트폴리오
 
-다키스트 던전의 괴인은 변신하면 강해지지만 동료들에게 스트레스를 줍니다. 이 변신을 망설였던 경험에서 출발해 만든 모드와 던전앤파이터 클래식 지원 동기를 담았습니다. [괴인의 원작과 수정안 비교](https://gd-jm.github.io/game-portfolio-netmarble-neo/p/darkest.html#abomination)
+전투 규칙, 밸런스, UI와 콘텐츠를 기획하고 프로토타입과 플레이 결과로 확인한 작업을 모았습니다. 프로젝트별로 본인, 팀, AI의 역할을 구분합니다.
 
 **[포트폴리오 보기](https://gd-jm.github.io/game-portfolio-netmarble-neo/)**
 
