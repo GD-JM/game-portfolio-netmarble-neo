@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "p/darkest.html"
+        ],
+        "createdAt": "2026-11-29T18:06:47.722Z",
+        "reason": "Codex 검증: 본문 위 간격은 56px 이상이고 괴인 비교 막대의 숫자 위아래에는 10px 이상이 남습니다. 320~1366px의 다섯 화면에서 원작과 변경 상태의 숫자가 잘리지 않는지 확인했습니다."
+      }
+    ]
+  }
+}
