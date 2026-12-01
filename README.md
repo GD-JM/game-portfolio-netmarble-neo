@@ -15,9 +15,8 @@
 
 ## 다른 작업
 
-- 개인 프로젝트: [BLINDSPOT](docs/blindspot.md), [강나연 스토리챗](https://gd-jm.github.io/game-portfolio-netmarble-neo/p/nayeon.html)
+- 개인 프로젝트: [BLINDSPOT](docs/blindspot.md)
 - 수업과 기획 과제: [쿠크세이튼의 랜덤 박스](https://gd-jm.github.io/game-portfolio-netmarble-neo/p/dungeon.html), [오버워치 설계 제안](https://gd-jm.github.io/game-portfolio-netmarble-neo/p/overwatch.html)
-- 분석과 서사, 팀 작업: [관련 자료](https://gd-jm.github.io/game-portfolio-netmarble-neo/p/other.html)
 - 기타: [AI와 만든 작업 도구](https://gd-jm.github.io/game-portfolio-netmarble-neo/p/ai.html)
 
 ## 저장소 구성
@@ -28,7 +27,7 @@
 | `p/` | 프로젝트별 소개 |
 | `assets/` | 소개에 쓰는 이미지, 영상 등 |
 | `docs/` | 공개용 기획 자료, 회고와 발췌 자료 |
-| `자료실_전체판.html` | 작업 자료 모음 |
+| `downloads/` | 전체 포트폴리오와 프로젝트별 PDF |
 
 별도 빌드 과정이 없는 정적 웹사이트입니다. 로컬에서는 `index.html`을 브라우저로 열 수 있으며, 외부 링크와 온라인 영상에는 인터넷 연결이 필요합니다.
 
