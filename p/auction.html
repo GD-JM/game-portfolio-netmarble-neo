@@ -428,57 +428,59 @@ img.zoom{cursor:zoom-in}
 
 .auction-watch{margin:24px 0 10px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0b0b0c}.auction-watch-open{position:relative;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#0b0b0c;color:#fff}.auction-watch-open img{width:100%;height:100%;object-fit:cover;opacity:.62}.auction-watch-open>span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;background:linear-gradient(0deg,#0009,transparent)}.auction-watch-open b{font:700 clamp(16px,2vw,24px)/1.5 SUIT,sans-serif;padding:12px 20px;border-radius:30px;background:#121212db;border:1px solid #ffffff55}.auction-watch-open small{font:14px/1.5 SUIT,sans-serif}.auction-watch iframe{width:100%;height:100%;border:0}
 
+
+.kc{display:inline-block}
 </style>
 </head>
 <body data-p="auction">
 <header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">미지의 경매장: 한 길이 다른 길을 지우지 않게, 보상과 정보의 구조를 계산으로 고치는 경제 설계</span><a class="btn" href="../downloads/미지의_경매장.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero" style="--bg-img:url('../assets/d2d80dc73053bbbb86e1733f.webp')">
   <div class="in">
-    <p class="kind"><i></i>대표작, 3인 팀, NHN NAN 2026 해커톤 사전과제</p>
-    <h1>미지의 경매장은 12일 동안 경매로 상회를 키우는 경매, 경영 게임입니다</h1>
-    <p class="lead">하루 8개씩 나오는 경매품의 값을 설명, 소문, 경쟁자의 입찰로 가늠해 사고, 의뢰에 납품하거나 세트로 모아 팝니다. 12일을 파산 없이 버티면 13일차에 최종 유물 경매에 도전합니다.</p>
+    <p class="kind"><span class="kc"><i></i>대표작,</span> <span class="kc">3인 팀,</span> <span class="kc">NHN NAN 2026 해커톤 사전과제</span></p>
+    <h1><span class="kc">미지의 경매장은 12일 동안 경매로 상회를 키우는 경매,</span> <span class="kc">경영 게임입니다</span></h1>
+    <p class="lead"><span class="kc">하루 8개씩 나오는 경매품의 값을 설명,</span> <span class="kc">소문, 경쟁자의 입찰로 가늠해 사고,</span> <span class="kc">의뢰에 납품하거나 세트로 모아 팝니다.</span> <span class="kc">12일을 파산 없이 버티면 13일차에 최종 유물 경매에 도전합니다.</span></p>
     <dl class="v-facts">
       <div><dt>맡은 일</dt><dd>기획, 경제 설계, 사운드, QA</dd></div>
       <div><dt>팀</dt><dd>3인, 구현과 아트는 팀원</dd></div>
       <div><dt>기간</dt><dd>2026.07 – 08.10 제출</dd></div>
       <div><dt>반영</dt><dd>QA 보고 → 게임 13시간 28분</dd></div>
     </dl>
-    <p class="auction-herocap">배경: 최종 제출 빌드의 경매 화면(2026.08.08), 팀 프로젝트, 장면 배경과 경매품 그림은 팀이 AI로 생성</p>
+    <p class="auction-herocap"><span class="kc">배경: 최종 제출 빌드의 경매 화면(2026.08.08),</span> <span class="kc">팀 프로젝트,</span> <span class="kc">장면 배경과 경매품 그림은 팀이 AI로 생성</span></p>
   </div>
-<p class="v-note"><a href="#auction-sound">사운드 명세와 AI 처리, 실제 소리 비교 보기 →</a></p></header>
+<p class="v-note"><a href="#auction-sound">사운드 명세와 AI 처리, 실제 소리 비교 보기 →</a></p></header>
 
 <div class="v-wrap">
   <aside class="v-spine" aria-label="기획의 핵심"><p>핵심만 이어 읽기</p><ol></ol></aside>
   <main class="v-main">
 
     <section class="v-beat" id="auction-game" data-step="게임" data-short="하루 8개 경매품, 13일차 최종 유물 경매">
-      <h2>하루 8개씩 나오는 경매품을 사서, <em>의뢰, 세트, 시세</em> 중 어디에 쓸지 정합니다</h2>
-      <p class="v-sub">경매는 15초에서 시작해 입찰이 들어올 때마다 3초씩 늘고, 마지막 입찰자가 가져갑니다. 한 판은 약 10분입니다.</p>
-      <div class="auction-watch" id="auction-watch"><button type="button" class="auction-watch-open"><img src="../assets/d2d80dc73053bbbb86e1733f.webp" alt="미지의 경매장 실제 제출 빌드 경매 화면"><span><b>▶ 팀 제출 플레이 영상 열기</b><small>YouTube, 인터넷 연결 필요</small></span></button></div><p class="v-note">팀 제출 영상입니다. 아래 정지 화면과 함께 실제 플레이 흐름을 볼 수 있습니다. 재생이 제한되면 아래 YouTube 링크로 열 수 있습니다.</p>
+      <h2>하루 8개씩 나오는 경매품을 사서, <em>의뢰, 세트, 시세</em> 중 어디에 쓸지 정합니다</h2>
+      <p class="v-sub"><span class="kc">경매는 15초에서 시작해 입찰이 들어올 때마다 3초씩 늘고,</span> <span class="kc">마지막 입찰자가 가져갑니다.</span> <span class="kc">한 판은 약 10분입니다.</span></p>
+      <div class="auction-watch" id="auction-watch"><button type="button" class="auction-watch-open"><img src="../assets/d2d80dc73053bbbb86e1733f.webp" alt="미지의 경매장 실제 제출 빌드 경매 화면"><span><b>▶ 팀 제출 플레이 영상 열기</b><small>YouTube, 인터넷 연결 필요</small></span></button></div><p class="v-note"><span class="kc">팀 제출 영상입니다.</span> <span class="kc">아래 정지 화면과 함께 실제 플레이 흐름을 볼 수 있습니다.</span> <span class="kc">재생이 제한되면 아래 YouTube 링크로 열 수 있습니다.</span></p>
 <ol class="auction-day" aria-label="하루의 흐름, 최종 제출 빌드 화면">
         <li><img class="zoom" src="../assets/915ee09d64afadb591f71d5a.webp" alt="도시 화면. 의뢰소, 술집, 경매장, 거래소, 조합, 상회, 유물 전시관"><b><small>1</small>도시</b><span>오늘의 의뢰와 시세를 확인합니다</span></li>
         <li><img class="zoom" src="../assets/6c51a78bd387d42c3bc3fe49.webp" alt="오늘의 경매품 8점이 펼쳐진 목록 화면. 등급, 이름, 계열, 기준가"><b><small>2</small>오늘의 8점</b><span>등급, 계열, 기준가를 비교합니다</span></li>
         <li><img class="zoom" src="../assets/d2d80dc73053bbbb86e1733f.webp" alt="경매 진행 화면. 경쟁자 셋과 남은 시간 17초, +5%, +10%, +20%, 직접입력, 패스 버튼"><b><small>3</small>경매</b><span>+5, 10, 20%로 호가를 올리거나 패스합니다</span></li>
         <li><img class="zoom" src="../assets/d9a903f9f9ad37925e86f821.webp" alt="의뢰소 화면. 오늘의 의뢰 목록과 보상"><b><small>4</small>처분, 결산</b><span>의뢰에 납품하거나 거래소에 팔고 다음 날로</span></li>
       </ol>
-      <p class="auction-yt"><a href="https://www.youtube.com/watch?v=4s4H94qxDWo" target="_blank" rel="noopener">팀 제출 플레이 영상 보기, YouTube ↗</a><span>화면은 제출 문서에 실린 최종 빌드 화면(2026.08.08)입니다. 팀 프로젝트이며, 장면 배경과 경매품 그림은 팀이 AI로 생성했습니다.</span></p>
+      <p class="auction-yt"><a href="https://www.youtube.com/watch?v=4s4H94qxDWo" target="_blank" rel="noopener">팀 제출 플레이 영상 보기, YouTube ↗</a><span>화면은 제출 문서에 실린 최종 빌드 화면(2026.08.08)입니다. 팀 프로젝트이며, 장면 배경과 경매품 그림은 팀이 AI로 생성했습니다.</span></p>
     </section>
 
     <section class="v-beat" id="auction-role" data-step="역할" data-short="3인 팀, 기획, 경제 설계, 사운드, QA">
-      <h2>3인 팀에서 <em>기획, 경제 설계, 사운드, QA</em>를 맡았습니다</h2>
-      <p class="v-sub">NHN NAN 2026 해커톤 사전과제, 2026.07 – 08.10 제출, 시스템 구현과 아트, UI는 팀원이 맡았습니다.</p>
+      <h2>3인 팀에서 <em>기획, 경제 설계, 사운드, QA</em>를 맡았습니다</h2>
+      <p class="v-sub"><span class="kc">NHN NAN 2026 해커톤 사전과제,</span> <span class="kc">2026.07 – 08.10 제출,</span> <span class="kc">시스템 구현과 아트,</span> <span class="kc">UI는 팀원이 맡았습니다.</span></p>
       <div class="auction-role">
-        <div><h3>제가 한 것</h3><ul>
+        <div><h3>제가 한 것</h3><ul>
           <li>통합 기획과 개정 근거 문서</li>
           <li>콘텐츠, 의뢰, 유물 명세, 의뢰 보상 재설계</li>
           <li>사운드 명세, 선별, 장면 배치</li>
           <li>기능, 밸런스 QA와 인계 문서</li>
         </ul></div>
-        <div><h3>팀원이 한 것</h3><ul>
+        <div><h3>팀원이 한 것</h3><ul>
           <li>시스템 구현: 엔진, 상태, 밸런스 로직</li>
           <li>아트, UI</li>
           <li>제가 짠 보상 표를 게임에 넣은 구현 커밋</li>
         </ul></div>
-        <div><h3>AI가 한 것</h3><ul>
+        <div><h3>AI가 한 것</h3><ul>
           <li>경매품 그림과 장면 배경 생성(팀)</li>
           <li>플레이 중 경매품 이름, 설명, 소문 문구 생성</li>
           <li>제가 맡긴 음원 후보 찾기, 효과음 편집, 음량 측정</li>
@@ -487,7 +489,7 @@ img.zoom{cursor:zoom-in}
     </section>
 
     <section class="v-beat" id="auction-show" data-step="보여 줄 것" data-short="보상과 정보의 구조를 고치는 경제 설계">
-      <h2>한 길이 다른 길을 지우지 않게, <em>보상과 정보의 구조</em>를 계산으로 고치는 경제 설계</h2>
+      <h2>한 길이 다른 길을 지우지 않게, <em>보상과 정보의 구조</em>를 계산으로 고치는 경제 설계</h2>
       <ol class="auction-map" aria-label="이어질 장면">
         <li><a href="#auction-analysis"><span>분석</span>의뢰 한 건이 세트 판매의 약 5.6배</a></li>
         <li><a href="#auction-basis"><span>기준</span>초반은 의뢰로 버티고, 후반은 세트로</a></li>
@@ -501,47 +503,47 @@ img.zoom{cursor:zoom-in}
     </section>
 
     <section class="v-beat" id="auction-analysis" data-step="분석" data-short="의뢰 한 건이 세트의 5.6배">
-      <h2>의뢰 한 건이 세트 판매의 <em>약 5.6배</em>를 벌어, 세트 수집이 장식이 됐습니다</h2>
-      <p class="v-sub">완료 보너스가 상회 단계에만 붙어 있어, 가장 싼 일반 물건으로 의뢰를 끝내는 길이 늘 이겼습니다.</p>
+      <h2><span class="kc">의뢰 한 건이 세트 판매의 <em>약 5.6배</em>를 벌어,</span> <span class="kc">세트 수집이 장식이 됐습니다</span></h2>
+      <p class="v-sub"><span class="kc">완료 보너스가 상회 단계에만 붙어 있어,</span> <span class="kc">가장 싼 일반 물건으로 의뢰를 끝내는 길이 늘 이겼습니다.</span></p>
       <div class="v-two auction-why">
         <div class="v-panel">
-          <h3>4단계, 일반 물건 한 점으로 남기는 순익</h3>
+          <h3><span class="kc">4단계,</span> <span class="kc">일반 물건 한 점으로 남기는 순익</span></h3>
           <p class="v-big">5.6배</p>
           <div class="v-bars">
             <div class="r"><span class="l">의뢰에 납품</span><span class="t"><i style="--a:100%">기준가 + 보너스 7,500</i></span><b>+7,545</b></div>
             <div class="r"><span class="l">세트(페어)로 판매</span><span class="t"><i class="dim" style="--a:17.7%"></i></span><b>+1,337</b></div>
           </div>
-          <p class="v-note">등급이 오를수록 의뢰 순익은 오히려 줄었습니다(일반 +7,545 → 전설 +5,248).</p>
+          <p class="v-note">등급이 오를수록 의뢰 순익은 오히려 줄었습니다(일반 +7,545 → 전설 +5,248).</p>
         </div>
         <blockquote class="v-quote">“일반 품목 클리어 보상이 7500G 라서, 6종 세트를 완성할 필요 없이 … 쉽게 깨지는 경향이 있네요.”
           <footer>직접 여러 판 깬 뒤 팀 디스코드 문제 채널에 올린 QA 보고, 2026.08.07 14:21</footer></blockquote>
       </div>
       <details class="v-more"><summary>계산 조건</summary><div class="in">
-        <p>4단계, 10~12일차, 일반 물건(기준가 1,900G) 기준입니다. 의뢰 보상 = 기준가 1,900 + 완료 보너스 7,500 = 9,400G, 페어 판매가 = 1,900 × 페어 배수 1.68 = 3,192G입니다.</p>
-        <p>낙찰가 1,855G는 게임의 실제 호가 로직을 4,000회 돌려 잰 값입니다. 9,400 − 1,855 = +7,545, 3,192 − 1,855 = +1,337, 비율은 약 5.64배입니다.</p>
-        <p>당시 완료 보너스는 [0, 3,000, 4,500, 6,000, 7,500] 한 줄뿐이라 등급도 의뢰 종류도 보지 않았습니다.</p>
+        <p><span class="kc">4단계,</span> <span class="kc">10~12일차,</span> <span class="kc">일반 물건(기준가 1,900G) 기준입니다.</span> <span class="kc">의뢰 보상 = 기준가 1,900 + 완료 보너스 7,500 = 9,400G,</span> <span class="kc">페어 판매가 = 1,900 × 페어 배수 1.68 = 3,192G입니다.</span></p>
+        <p><span class="kc">낙찰가 1,855G는 게임의 실제 호가 로직을 4,000회 돌려 잰 값입니다.</span> <span class="kc">9,400 − 1,855 = +7,545,</span> <span class="kc">3,192 − 1,855 = +1,337,</span> <span class="kc">비율은 약 5.64배입니다.</span></p>
+        <p><span class="kc">당시 완료 보너스는 [0,</span> <span class="kc">3,000,</span> <span class="kc">4,500,</span> <span class="kc">6,000,</span> <span class="kc">7,500] 한 줄뿐이라 등급도 의뢰 종류도 보지 않았습니다.</span></p>
       </div></details>
     </section>
 
     <section class="v-beat" id="auction-basis" data-step="기준" data-short="초반은 의뢰, 후반은 세트">
-      <h2><em>초반은 의뢰로 버티고, 후반은 세트로</em> 넘어가게 하자고 정했습니다</h2>
-      <p class="v-sub">넘어갈 때를 튜토리얼로 가르치지 않고, 플레이어가 보상 숫자로 느끼게 하는 것이 목표였습니다.</p>
+      <h2><em>초반은 의뢰로 버티고, 후반은 세트로</em> 넘어가게 하자고 정했습니다</h2>
+      <p class="v-sub"><span class="kc">넘어갈 때를 튜토리얼로 가르치지 않고,</span> <span class="kc">플레이어가 보상 숫자로 느끼게 하는 것이 목표였습니다.</span></p>
       <div class="v-two auction-std">
-        <figure class="v-vis"><img class="v-shot zoom" src="../assets/915ee09d64afadb591f71d5a.webp" alt="도시 화면. 위 막대에 1일차, 20,000 G, 보관칸 0/3, 1단계 상회 단계가 보이고, 의뢰소, 술집, 경매장, 거래소, 상회 등 건물이 있다"><figcaption class="v-cap">도시 화면. 위 막대의 상회 단계와 보관칸(3칸 → 6칸)이 후반으로 갈수록 늘어납니다. 팀 프로젝트 화면, 배경 그림은 AI 생성</figcaption></figure>
+        <figure class="v-vis"><img class="v-shot zoom" src="../assets/915ee09d64afadb591f71d5a.webp" alt="도시 화면. 위 막대에 1일차, 20,000 G, 보관칸 0/3, 1단계 상회 단계가 보이고, 의뢰소, 술집, 경매장, 거래소, 상회 등 건물이 있다"><figcaption class="v-cap"><span class="kc">도시 화면.</span> <span class="kc">위 막대의 상회 단계와 보관칸(3칸 → 6칸)이 후반으로 갈수록 늘어납니다.</span> <span class="kc">팀 프로젝트 화면,</span> <span class="kc">배경 그림은 AI 생성</span></figcaption></figure>
         <div class="auction-arc">
           <div class="auction-arc-r"><span class="k">초반, 1단계</span><b>의뢰가 유일하게 확실한 수입</b><small>세트를 팔아도 남는 돈이 거의 없고, 3일차까지 상회 2단계에 못 오르면 여정이 끝납니다.</small></div>
           <div class="auction-arc-r late"><span class="k">후반, 4단계</span><b>세트가 규모로 이김</b><small>보관칸 6칸이면 풀하우스까지 섭니다. 여기서도 의뢰가 세면 족보가 장식이 됩니다.</small></div>
         </div>
       </div>
       <details class="v-more"><summary>초반 숫자</summary><div class="in">
-        <p>1~2일차에는 일반 물건을 페어로 팔아도 순익이 +220G 안팎이고, 영웅 물건은 그냥 팔면 손해입니다. 낙찰가가 기준가보다 비싸기 때문입니다(영웅, 전설 약 1.18배).</p>
-        <p>출처는 제가 쓴 보상 재설계 의도 문서(2026.08.08)이며, 문서 정리에는 AI 보조를 받았습니다.</p>
+        <p><span class="kc">1~2일차에는 일반 물건을 페어로 팔아도 순익이 +220G 안팎이고,</span> <span class="kc">영웅 물건은 그냥 팔면 손해입니다.</span> <span class="kc">낙찰가가 기준가보다 비싸기 때문입니다(영웅,</span> <span class="kc">전설 약 1.18배).</span></p>
+        <p><span class="kc">출처는 제가 쓴 보상 재설계 의도 문서(2026.08.08)이며,</span> <span class="kc">문서 정리에는 AI 보조를 받았습니다.</span></p>
       </div></details>
     </section>
 
     <section class="v-beat" id="auction-dir" data-step="방향" data-short="보상은 등급, 종류에, 가격은 역산 불가로">
-      <h2>보상은 <em>등급, 종류</em>에 붙이고, 가격은 <em>시작가로 역산할 수 없게</em> 했습니다</h2>
-      <p class="v-sub">고칠 것은 보너스의 크기가 아니라 붙는 자리였고, 숨긴 값은 돈을 내고 알아볼 이유가 남아야 했습니다.</p>
+      <h2><span class="kc">보상은 <em>등급, 종류</em>에 붙이고,</span> <span class="kc">가격은 <em>시작가로 역산할 수 없게</em> 했습니다</span></h2>
+      <p class="v-sub"><span class="kc">고칠 것은 보너스의 크기가 아니라 붙는 자리였고,</span> <span class="kc">숨긴 값은 돈을 내고 알아볼 이유가 남아야 했습니다.</span></p>
       <div class="auction-fx">
         <div class="auction-fx-r">
           <span class="k">보상</span>
@@ -555,19 +557,19 @@ img.zoom{cursor:zoom-in}
         </div>
       </div>
       <details class="v-more"><summary>두 방향의 이유</summary><div class="in">
-        <p>보상: 같은 7,500을 전설 4단계에만 남기고 나머지를 끌어내렸습니다. 현행이 모든 등급에 주던 최고값을 가장 비싼 칸으로 옮긴 셈입니다.</p>
-        <p>가격: 등급은 무료로 공개되고 시작가는 화면에 늘 보이므로, 시작가 × 2만 하면 숨은 값이 나왔습니다. 감정비 × 20도 같은 값이었습니다. 그러면 감정소가 팔 것이 없습니다.</p>
+        <p><span class="kc">보상: 같은 7,500을 전설 4단계에만 남기고 나머지를 끌어내렸습니다.</span> <span class="kc">현행이 모든 등급에 주던 최고값을 가장 비싼 칸으로 옮긴 셈입니다.</span></p>
+        <p><span class="kc">가격: 등급은 무료로 공개되고 시작가는 화면에 늘 보이므로,</span> <span class="kc">시작가 × 2만 하면 숨은 값이 나왔습니다.</span> <span class="kc">감정비 × 20도 같은 값이었습니다.</span> <span class="kc">그러면 감정소가 팔 것이 없습니다.</span></p>
       </div></details>
     </section>
 
     <section class="v-beat" id="auction-p1" data-step="제안 ①" data-short="5티어로 의뢰 순익 순서를 뒤집음">
-      <h2>보너스를 등급, 종류별 5티어로 나눠, 의뢰 순익의 <em>순서를 뒤집었습니다</em></h2>
-      <p class="v-sub">가장 싼 일반 물건의 의뢰 순익은 +7,545에서 +3,045로 내려오고, 4단계 영웅, 전설은 세트가 크게 이깁니다. 현행과 신규를 눌러 비교해 보세요.</p>
+      <h2><span class="kc">보너스를 등급,</span> <span class="kc">종류별 5티어로 나눠,</span> <span class="kc">의뢰 순익의 <em>순서를 뒤집었습니다</em></span></h2>
+      <p class="v-sub"><span class="kc">가장 싼 일반 물건의 의뢰 순익은 +7,545에서 +3,045로 내려오고,</span> <span class="kc">4단계 영웅,</span> <span class="kc">전설은 세트가 크게 이깁니다.</span> <span class="kc">현행과 신규를 눌러 비교해 보세요.</span></p>
       <div class="auction-rw" id="auction-rw" data-v="b">
         <div class="v-seg" data-for="auction-rw"><button type="button" data-v="a">현행, 단계만 본 보너스</button><button type="button" data-v="b">신규, 08.08 재설계</button></div>
         <div class="v-two">
           <div class="v-panel">
-            <h3>의뢰 보상 ÷ 같은 물건의 페어 판매가, 1.0을 넘으면 의뢰가 이김</h3>
+            <h3><span class="kc">의뢰 보상 ÷ 같은 물건의 페어 판매가,</span> <span class="kc">1.0을 넘으면 의뢰가 이김</span></h3>
             <table class="auction-hm">
               <caption class="sr">의뢰 보상을 같은 물건의 페어 판매가로 나눈 값. 1.0을 넘으면 의뢰가 유리합니다.</caption>
               <thead><tr><th scope="col"><span class="sr">등급</span></th><th scope="col">1단계</th><th scope="col">2단계</th><th scope="col">3단계</th><th scope="col">4단계</th></tr></thead>
@@ -597,7 +599,7 @@ img.zoom{cursor:zoom-in}
             <ul class="auction-key" aria-label="범례"><li><i class="w"></i>의뢰가 이김</li><li><i class="l"></i>세트가 이김</li><li><i class="e"></i>1.0 경계</li></ul>
           </div>
           <div class="v-panel">
-            <h3>4단계 순익, 의뢰 1건과 같은 물건의 페어 판매</h3>
+            <h3><span class="kc">4단계 순익,</span> <span class="kc">의뢰 1건과 같은 물건의 페어 판매</span></h3>
             <ul class="auction-key" aria-label="범례"><li><i class="q"></i>의뢰 순익</li><li><i class="p"></i>페어 판매 순익</li></ul>
             <div class="auction-net">
               <div class="auction-net-r"><span class="l">일반</span><span class="t"><i style="--a:37.7%;--b:15.2%"></i><u style="left:6.7%"></u></span><b><span data-show="a">+7,545</span><span data-show="b">+3,045</span><small>페어 +1,337</small></b></div>
@@ -605,57 +607,57 @@ img.zoom{cursor:zoom-in}
               <div class="auction-net-r"><span class="l">영웅</span><span class="t"><i style="--a:32.1%;--b:23.1%"></i><u style="left:45.6%"></u></span><b><span data-show="a">+6,419</span><span data-show="b">+4,619</span><small>페어 +9,119</small></b></div>
               <div class="auction-net-r"><span class="l">전설</span><span class="t"><i style="--a:26.2%;--b:26.2%"></i><u style="left:95.2%"></u></span><b>+5,248<small>페어 +19,032</small></b></div>
             </div>
-            <p class="auction-say"><span data-show="a">현행은 등급이 오를수록 의뢰 순익이 <b>줄었습니다</b>. 가장 싼 물건이 가장 많이 법니다.</span><span data-show="b">신규는 등급이 오를수록 의뢰 순익이 <b>늘고</b>, 영웅부터는 페어 판매가 더 큽니다.</span></p>
+            <p class="auction-say"><span data-show="a">현행은 등급이 오를수록 의뢰 순익이 <b>줄었습니다</b>. 가장 싼 물건이 가장 많이 법니다.</span><span data-show="b">신규는 등급이 오를수록 의뢰 순익이 <b>늘고</b>, 영웅부터는 페어 판매가 더 큽니다.</span></p>
           </div>
         </div>
       </div>
-      <p class="v-note">행 머리의 그림은 같은 물건(푸른 동백 대형병)의 등급별 경매품 그림이며, 팀이 AI로 생성했습니다.</p>
+      <p class="v-note"><span class="kc">행 머리의 그림은 같은 물건(푸른 동백 대형병)의 등급별 경매품 그림이며,</span> <span class="kc">팀이 AI로 생성했습니다.</span></p>
       <details class="v-more"><summary>값 읽는 법과 함께 정한 조건</summary><div class="in">
-        <p>칸의 값 = (기준가 + 완료 보너스) ÷ (기준가 × 페어 배수). 페어 배수는 상회 단계별 1.25, 1.40, 1.54, 1.68입니다. 신규 16칸은 설계 문서의 표와 같고, 현행은 같은 식에 옛 보너스 3,000, 4,500, 6,000, 7,500을 넣어 계산했습니다.</p>
-        <p>순익 = 보상 − 낙찰가(10~12일차, 실제 호가 로직 4,000회 측정의 싼 날 기준). 전설은 현행 최고값 7,500을 그대로 남겨 두 표가 같습니다.</p>
-        <p>보너스는 일반, 희귀, 영웅, 전설 등급 제출과 계열 제출(희귀 이상만)의 5티어로 나눴습니다. 계열 의뢰에 일반을 받으면 6종 모두에 가장 싼 물건을 내는 것이 정답이 되기 때문입니다. 의뢰는 하루 3건 제시, 동시 진행 3건이라, 싼 의뢰만 반복하는 길도 막힙니다.</p>
+        <p><span class="kc">칸의 값 = (기준가 + 완료 보너스) ÷ (기준가 × 페어 배수).</span> <span class="kc">페어 배수는 상회 단계별 1.25,</span> <span class="kc">1.40,</span> <span class="kc">1.54,</span> <span class="kc">1.68입니다.</span> <span class="kc">신규 16칸은 설계 문서의 표와 같고,</span> <span class="kc">현행은 같은 식에 옛 보너스 3,000,</span> <span class="kc">4,500,</span> <span class="kc">6,000,</span> <span class="kc">7,500을 넣어 계산했습니다.</span></p>
+        <p><span class="kc">순익 = 보상 − 낙찰가(10~12일차,</span> <span class="kc">실제 호가 로직 4,000회 측정의 싼 날 기준).</span> <span class="kc">전설은 현행 최고값 7,500을 그대로 남겨 두 표가 같습니다.</span></p>
+        <p><span class="kc">보너스는 일반,</span> <span class="kc">희귀, 영웅,</span> <span class="kc">전설 등급 제출과 계열 제출(희귀 이상만)의 5티어로 나눴습니다.</span> <span class="kc">계열 의뢰에 일반을 받으면 6종 모두에 가장 싼 물건을 내는 것이 정답이 되기 때문입니다.</span> <span class="kc">의뢰는 하루 3건 제시,</span> <span class="kc">동시 진행 3건이라,</span> <span class="kc">싼 의뢰만 반복하는 길도 막힙니다.</span></p>
       </div></details>
     </section>
 
     <section class="v-beat" id="auction-p2" data-step="제안 ②" data-short="정보는 새지 않게, 내일엔 약속 걸지 않게">
-      <h2>정보는 <em>새지 않게</em>, 모르는 내일에는 <em>약속을 걸지 않게</em> 했습니다</h2>
-      <p class="v-sub">시작가 하나로 숨은 값이 나오는 구멍을 막는 개정안을 썼고, 제가 낸 세트 예약안은 팀원 반론을 받아들여 철회했습니다.</p>
+      <h2><span class="kc">정보는 <em>새지 않게</em>,</span> <span class="kc">모르는 내일에는 <em>약속을 걸지 않게</em> 했습니다</span></h2>
+      <p class="v-sub"><span class="kc">시작가 하나로 숨은 값이 나오는 구멍을 막는 개정안을 썼고,</span> <span class="kc">제가 낸 세트 예약안은 팀원 반론을 받아들여 철회했습니다.</span></p>
       <div class="v-two">
         <div class="v-panel auction-leak" id="auction-leak" data-v="a">
-          <h3>시작가 하나로 숨은 값 맞히기, 판본별</h3>
+          <h3><span class="kc">시작가 하나로 숨은 값 맞히기,</span> <span class="kc">판본별</span></h3>
           <div class="v-seg" data-for="auction-leak"><button type="button" data-v="a">V3.1 문서</button><button type="button" data-v="b">V4 개정안</button><button type="button" data-v="c">최종 게임</button></div>
           <div data-show="a">
-            <p class="auction-eq"><span>시작가 1,050 × 2</span><i>=</i><b>2,100 G</b><em>숨은 실가치</em></p>
-            <p class="auction-eq sub"><span>감정비 105 × 20</span><i>=</i><b>2,100 G</b></p>
-            <p class="auction-leak-say">시작가만 봐도 답이 나와, 감정소가 팔 것이 없었습니다.</p>
+            <p class="auction-eq"><span>시작가 1,050 × 2</span><i>=</i><b>2,100 G</b><em>숨은 실가치</em></p>
+            <p class="auction-eq sub"><span>감정비 105 × 20</span><i>=</i><b>2,100 G</b></p>
+            <p class="auction-leak-say"><span class="kc">시작가만 봐도 답이 나와,</span> <span class="kc">감정소가 팔 것이 없었습니다.</span></p>
           </div>
           <div data-show="b">
-            <p class="auction-eq"><span>공개 기준가 2,100 × 비공개 품질</span><i>=</i><b>?</b></p>
-            <p class="auction-leak-say">시작가로는 등급의 기준가까지만 알 수 있고, 품질은 감정을 사야 좁힐 수 있습니다.</p>
+            <p class="auction-eq"><span>공개 기준가 2,100 × 비공개 품질</span><i>=</i><b>?</b></p>
+            <p class="auction-leak-say"><span class="kc">시작가로는 등급의 기준가까지만 알 수 있고,</span> <span class="kc">품질은 감정을 사야 좁힐 수 있습니다.</span></p>
           </div>
           <div data-show="c">
-            <p class="auction-eq"><span>공개 기준가</span><i>=</i><b>2,100 G</b><em class="o">실제 가치</em></p>
-            <p class="auction-leak-say">최종 게임은 숨은 품질과 감정을 아예 뺐습니다. 감추는 값이 없으니 새는 값도 없습니다.</p>
+            <p class="auction-eq"><span>공개 기준가</span><i>=</i><b>2,100 G</b><em class="o">실제 가치</em></p>
+            <p class="auction-leak-say"><span class="kc">최종 게임은 숨은 품질과 감정을 아예 뺐습니다.</span> <span class="kc">감추는 값이 없으니 새는 값도 없습니다.</span></p>
           </div>
         </div>
-        <figure class="v-vis"><img class="v-shot zoom" src="../assets/3d7ca24c7a15a0e54fa8b58b.webp" alt="최종 빌드 경매 화면 일부. 왼쪽 기록에 모리아 1,050 G부터 이어지는 호가, 가운데 경매품 카드에 희귀, 기준가 2,100 G, 아래에 +5%, +10%, +20% 입찰 버튼"><figcaption class="v-cap">최종 빌드의 경매 화면 일부. 기준가 2,100G를 공개하고, 첫 호가 1,050G는 그 절반입니다. 팀 프로젝트 화면, 배경과 경매품 그림은 AI 생성</figcaption></figure>
+        <figure class="v-vis"><img class="v-shot zoom" src="../assets/3d7ca24c7a15a0e54fa8b58b.webp" alt="최종 빌드 경매 화면 일부. 왼쪽 기록에 모리아 1,050 G부터 이어지는 호가, 가운데 경매품 카드에 희귀, 기준가 2,100 G, 아래에 +5%, +10%, +20% 입찰 버튼"><figcaption class="v-cap"><span class="kc">최종 빌드의 경매 화면 일부.</span> <span class="kc">기준가 2,100G를 공개하고,</span> <span class="kc">첫 호가 1,050G는 그 절반입니다.</span> <span class="kc">팀 프로젝트 화면,</span> <span class="kc">배경과 경매품 그림은 AI 생성</span></figcaption></figure>
       </div>
       <ol class="v-thread auction-chat" aria-label="세트 예약안을 두고 나눈 실제 대화, 2026.07.30 디스코드 회의 채널">
-        <li><div class="who">팀원 A<time>2026.07.30 21:58</time></div><p>한 경매에 족보를 채울 만큼의 양의 경매품이 안나오고 경매품이 내일 뭐가 나올지에 대한 정보가 없는 상태에서 도박을 하라는 의미로 밖에 안보여요</p></li>
-        <li class="me"><div class="who">본인<em>안을 낸 사람</em><time>22:00 – 22:01</time></div><p>그러네요 도박 요소가 존재하네요 이해했습니다 / 세트 예약은 철회하는 게 좋겠네요 족보 완성해서 언제든 팔 수 있게 만드는 거로 해도 좋을 것 같습니다</p></li>
+        <li><div class="who">팀원 A<time>2026.07.30 21:58</time></div><p>한 경매에 족보를 채울 만큼의 양의 경매품이 안나오고 경매품이 내일 뭐가 나올지에 대한 정보가 없는 상태에서 도박을 하라는 의미로 밖에 안보여요</p></li>
+        <li class="me"><div class="who">본인<em>안을 낸 사람</em><time>22:00 – 22:01</time></div><p>그러네요 도박 요소가 존재하네요 이해했습니다 / 세트 예약은 철회하는 게 좋겠네요 족보 완성해서 언제든 팔 수 있게 만드는 거로 해도 좋을 것 같습니다</p></li>
       </ol>
       <details class="v-more"><summary>판본과 대화의 범위</summary><div class="in">
-        <p>V3.1 문서는 시작가 = 기저가 × 0.5, 감정비 = 기저가 × 5%였습니다. 이 결함에 대해 제가 이층 구조(공개 기준가 × 비공개 품질) 개정 지시 문서를 썼고, V4에 반영됐습니다. 최종 게임에는 이 구조도 감정도 들어가지 않았고, 남은 감정 코드는 2026.08.07 팀원 커밋(d7e5359)에서 정리됐습니다.</p>
-        <p>세트 예약은 족보를 3일 안에 묶어 팔겠다고 미리 약속하고 난이도에 따라 보상을 받는 안이었습니다. 대화는 디스코드 회의 채널 21:53 – 22:01 중 두 줄이며, 맞춤법은 원문 그대로입니다. 최종 게임에는 모은 물품을 골라 세트로 파는 방식이 남았습니다.</p>
+        <p>V3.1 문서는 시작가 = 기저가 × 0.5, 감정비 = 기저가 × 5%였습니다. 이 결함에 대해 제가 이층 구조(공개 기준가 × 비공개 품질) 개정 지시 문서를 썼고, V4에 반영됐습니다. 최종 게임에는 이 구조도 감정도 들어가지 않았고, 남은 감정 코드는 2026.08.07 팀원 커밋(d7e5359)에서 정리됐습니다.</p>
+        <p><span class="kc">세트 예약은 족보를 3일 안에 묶어 팔겠다고 미리 약속하고 난이도에 따라 보상을 받는 안이었습니다.</span> <span class="kc">대화는 디스코드 회의 채널 21:53 – 22:01 중 두 줄이며,</span> <span class="kc">맞춤법은 원문 그대로입니다.</span> <span class="kc">최종 게임에는 모은 물품을 골라 세트로 파는 방식이 남았습니다.</span></p>
       </div></details>
     </section>
 
     <section class="v-beat" id="auction-v1" data-step="검증 ①" data-short="실제로 부르는 함수로 다시 잼">
-      <h2>넘기기 전, 낙찰가를 <em>게임이 실제로 부르는 함수</em>로 다시 쟀습니다</h2>
-      <p class="v-sub">첫 명세는 테스트에서만 쓰는 함수로 계산해, 4단계 전설 의뢰의 순익을 +670으로 봤습니다. 실제 호가 로직으로는 +5,248이었습니다.</p>
+      <h2><span class="kc">넘기기 전,</span> <span class="kc">낙찰가를 <em>게임이 실제로 부르는 함수</em>로 다시 쟀습니다</span></h2>
+      <p class="v-sub"><span class="kc">첫 명세는 테스트에서만 쓰는 함수로 계산해,</span> <span class="kc">4단계 전설 의뢰의 순익을 +670으로 봤습니다.</span> <span class="kc">실제 호가 로직으로는 +5,248이었습니다.</span></p>
       <div class="v-two auction-fn">
         <div class="v-panel">
-          <h3>4단계 현행 의뢰 순익, 첫 명세 대 다시 잰 값</h3>
+          <h3><span class="kc">4단계 현행 의뢰 순익,</span> <span class="kc">첫 명세 대 다시 잰 값</span></h3>
           <ul class="auction-key" aria-label="범례"><li><i class="o"></i>첫 명세, resolveAuction()</li><li><i class="f"></i>다시 잼, finishLot() 4,000회</li></ul>
           <div class="auction-db">
             <div class="auction-db-r"><span class="l">일반</span><span class="t"><em style="left:73.25%;width:2.2%"></em><i class="o" style="left:73.25%"></i><i class="f" style="left:75.45%"></i></span><b><s>+7,325</s>+7,545</b></div>
@@ -666,24 +668,24 @@ img.zoom{cursor:zoom-in}
           </div>
         </div>
         <div class="auction-call">
-          <p class="auction-call-h">낙찰가를 정하는 두 경로</p>
+          <p class="auction-call-h">낙찰가를 정하는 두 경로</p>
           <div class="x"><code>systems.js, resolveAuction()</code><span>테스트에서만 호출</span></div>
           <div class="o"><code>app.js, finishLot()</code><span>게임이 실제로 부르는 호가 경매</span></div>
-          <p class="auction-call-n">두 경로의 낙찰가는 3~10% 달랐습니다.</p>
-          <p class="auction-call-rule"><b>기준</b>밸런스 숫자는 게임이 실제로 부르는 함수로 잽니다.</p>
+          <p class="auction-call-n">두 경로의 낙찰가는 3~10% 달랐습니다.</p>
+          <p class="auction-call-rule"><b>기준</b>밸런스 숫자는 게임이 실제로 부르는 함수로 잽니다.</p>
         </div>
       </div>
       <details class="v-more"><summary>무엇이 바뀌었나</summary><div class="in">
-        <p>첫 명세(2026.08.08 02:07, 커밋 057129a)의 신규안은 4단계 전설 의뢰 보상이 60,800G였습니다. 다시 잰 뒤(03:44) 38,800G(기준가 31,300 + 7,500)로 정하고, 보너스를 5티어 표로 다시 짰습니다.</p>
-        <p>등급이 오를수록 순익이 줄어드는 역진은 두 계산 모두에서 나왔지만, 크기가 달랐습니다.</p>
+        <p><span class="kc">첫 명세(2026.08.08 02:07,</span> <span class="kc">커밋 057129a)의 신규안은 4단계 전설 의뢰 보상이 60,800G였습니다.</span> <span class="kc">다시 잰 뒤(03:44) 38,800G(기준가 31,300 + 7,500)로 정하고,</span> <span class="kc">보너스를 5티어 표로 다시 짰습니다.</span></p>
+        <p><span class="kc">등급이 오를수록 순익이 줄어드는 역진은 두 계산 모두에서 나왔지만,</span> <span class="kc">크기가 달랐습니다.</span></p>
       </div></details>
     </section>
 
     <section class="v-beat" id="auction-v2" data-step="검증 ②" data-short="QA 보고 13시간 28분 뒤 반영">
-      <h2>QA 보고 <em>13시간 28분</em> 뒤, 제가 짠 표가 그대로 게임에 들어갔습니다</h2>
-      <p class="v-sub">구현된 뒤 다시 확인해 보상에서 빠진 물품 가치를 찾았고, 그날 저녁 한 번 더 고쳐졌습니다.</p>
+      <h2><span class="kc">QA 보고 <em>13시간 28분</em> 뒤,</span> <span class="kc">제가 짠 표가 그대로 게임에 들어갔습니다</span></h2>
+      <p class="v-sub"><span class="kc">구현된 뒤 다시 확인해 보상에서 빠진 물품 가치를 찾았고,</span> <span class="kc">그날 저녁 한 번 더 고쳐졌습니다.</span></p>
       <div class="auction-tlw">
-        <p class="auction-tl-span"><span>QA 보고 → 구현 커밋, 13시간 28분</span></p>
+        <p class="auction-tl-span"><span>QA 보고 → 구현 커밋, 13시간 28분</span></p>
         <ol class="auction-tl">
           <li class="me"><time>08.07 14:21</time><span class="who">본인</span><b>QA 보고</b></li>
           <li class="me"><time>22:20</time><span class="who">본인</span><b>방향 정리, 의뢰 수정 맡음</b></li>
@@ -696,7 +698,7 @@ img.zoom{cursor:zoom-in}
       </div>
       <div class="v-two auction-proof">
         <div class="auction-diff">
-          <p class="auction-diff-h"><b>Runtime/data/balance.json</b><span>커밋 0010dd8, 팀원(구현), 08.08 03:49</span></p>
+          <p class="auction-diff-h"><b>Runtime/data/balance.json</b><span>커밋 0010dd8, 팀원(구현), 08.08 03:49</span></p>
 <pre><code><span class="d">-  "mode": "deliveredBasePlusFeePlusBonus",</span>
 <span class="d">-  "completionBonus": 6000,</span>
 <span class="d">-  "completionBonusByStage": [0, 3000, 4500, 6000, 7500],</span>
@@ -710,19 +712,19 @@ img.zoom{cursor:zoom-in}
 <span class="a">+    "grade-LEGENDARY": [0, 3000, 4500, 6000, 7500]</span>
 <span class="a">+  },</span>
 <span class="a">+  "refundAcceptanceFee": false,</span></code></pre>
-          <p class="v-note">git show 0010dd8의 실제 줄입니다. 들여쓰기를 줄이고 옛 배열 다섯 줄은 한 줄로 모았으며, 설명 문구(formula) 두 줄은 뺐습니다. 구현은 팀원, 표의 값은 제 명세입니다.</p>
+          <p class="v-note"><span class="kc">git show 0010dd8의 실제 줄입니다.</span> <span class="kc">들여쓰기를 줄이고 옛 배열 다섯 줄은 한 줄로 모았으며,</span> <span class="kc">설명 문구(formula) 두 줄은 뺐습니다.</span> <span class="kc">구현은 팀원,</span> <span class="kc">표의 값은 제 명세입니다.</span></p>
         </div>
-        <figure class="v-vis"><img class="v-shot zoom" src="../assets/d9a903f9f9ad37925e86f821.webp" alt="최종 빌드 의뢰소 화면. 오늘의 의뢰에 일반 등급 제출 총 보상 1,000 G, 시계 계열 제출 1,700 G, 금은세공 계열 제출 1,700 G"><figcaption class="v-cap">제출 문서에 실린 의뢰소 화면. 1단계 일반 1,000G, 계열 1,700G가 새 표의 1단계 값입니다. 팀 프로젝트 화면, 배경은 AI 생성</figcaption></figure>
+        <figure class="v-vis"><img class="v-shot zoom" src="../assets/d9a903f9f9ad37925e86f821.webp" alt="최종 빌드 의뢰소 화면. 오늘의 의뢰에 일반 등급 제출 총 보상 1,000 G, 시계 계열 제출 1,700 G, 금은세공 계열 제출 1,700 G"><figcaption class="v-cap"><span class="kc">제출 문서에 실린 의뢰소 화면.</span> <span class="kc">1단계 일반 1,000G,</span> <span class="kc">계열 1,700G가 새 표의 1단계 값입니다.</span> <span class="kc">팀 프로젝트 화면,</span> <span class="kc">배경은 AI 생성</span></figcaption></figure>
       </div>
       <details class="v-more"><summary>같은 보고의 두 번째 문제와 확인 범위</summary><div class="in">
-        <p>같은 QA 보고에 “후반 경쟁자 예산이 20,000G로 고정돼 30,000G 이상 전설 물건이 나오면 확정적으로 이득”이라는 문제도 올렸습니다. 팀원이 같은 날 20:19에 경쟁자 자금을 상회 단계별 14,000~35,000G로 바꿨습니다(커밋 962525d). 위 경매 화면의 추정 자산 14,000G가 1단계 값입니다.</p>
-        <p>04:18 재확인 원문: “현재 의뢰 보상이 원래 가격 + 보상 이어야 하는데, 보상만 설정되어 있어서 수정 필요합니다!” 03:52 후속 커밋(26f08f6)에서 빠진 물품 기준가는 18:23 커밋(265ebb2)으로 되돌아왔습니다.</p>
+        <p>같은 QA 보고에 “후반 경쟁자 예산이 20,000G로 고정돼 30,000G 이상 전설 물건이 나오면 확정적으로 이득”이라는 문제도 올렸습니다. 팀원이 같은 날 20:19에 경쟁자 자금을 상회 단계별 14,000~35,000G로 바꿨습니다(커밋 962525d). 위 경매 화면의 추정 자산 14,000G가 1단계 값입니다.</p>
+        <p><span class="kc">04:18 재확인 원문:</span> <span class="kc">“현재 의뢰 보상이 원래 가격 + 보상 이어야 하는데,</span> <span class="kc">보상만 설정되어 있어서 수정 필요합니다!” 03:52 후속 커밋(26f08f6)에서 빠진 물품 기준가는 18:23 커밋(265ebb2)으로 되돌아왔습니다.</span></p>
       </div></details>
     </section>
 
     <section class="v-beat" id="auction-sound" data-step="사운드" data-short="명세 → AI 처리 → 판단 → 수정">
-      <h2>사운드는 <em>명세를 쓰고 AI에 맡긴 뒤</em>, 직접 들어 보고 고쳤습니다</h2>
-      <p class="v-sub">장면별 기준은 제가 정하고, 음원 찾기, 편집, 측정은 AI 도구에 맡기고, 통과와 재작업은 제가 판단했습니다.</p>
+      <h2><span class="kc">사운드는 <em>명세를 쓰고 AI에 맡긴 뒤</em>,</span> <span class="kc">직접 들어 보고 고쳤습니다</span></h2>
+      <p class="v-sub"><span class="kc">장면별 기준은 제가 정하고,</span> <span class="kc">음원 찾기,</span> <span class="kc">편집, 측정은 AI 도구에 맡기고,</span> <span class="kc">통과와 재작업은 제가 판단했습니다.</span></p>
       <div class="v-flow" style="--n:4">
         <div><b>명세, 본인</b><span>“햇빛 드는 유럽 항구의 따뜻한 상업 모험.” 장면별 음악, 효과음의 재질 기준</span></div>
         <div><b>처리, AI 도구</b><span>무료 음원 후보 찾기, CC0 효과음 편집, 36초 루프, 음량 측정</span></div>
@@ -742,15 +744,15 @@ img.zoom{cursor:zoom-in}
         </ul>
         <div class="v-two">
           <div class="v-panel">
-            <h3>도시 곡, 하룻밤에 세 번 고친 기록</h3>
+            <h3><span class="kc">도시 곡,</span> <span class="kc">하룻밤에 세 번 고친 기록</span></h3>
             <ol class="auction-vers">
-              <li><button type="button" class="auction-play auction-pill" data-a="auction-a-v34" aria-pressed="false" aria-label="도시 곡 v3.4 듣기"><span class="auction-ic"></span>v3.4</button><div><time>08.03 00:16</time><p>원곡이 다른 곡보다 가볍게 들려, 느리고 낮게 가공</p></div><audio id="auction-a-v34" src="../assets/fdc29adb0d6e83c33f67bc34.wav" preload="none" controls></audio></li>
-              <li><button type="button" class="auction-play auction-pill" data-a="auction-a-v35" aria-pressed="false" aria-label="도시 곡 v3.5 듣기"><span class="auction-ic"></span>v3.5</button><div><time>00:41</time><p>가공을 멈추고 다른 곡으로 교체</p></div><audio id="auction-a-v35" src="../assets/2ce4bf9f5c5a30c35b02ca77.wav" preload="none" controls></audio></li>
-              <li class="fin"><button type="button" class="auction-play auction-pill" data-a="auction-a-city" aria-pressed="false" aria-label="도시 곡 v3.6 최종 듣기"><span class="auction-ic"></span>v3.6</button><div><time>01:44</time><p>원곡으로 돌아가 밝게 다시 편집, 최종 게임의 도시 곡</p></div></li>
+              <li><button type="button" class="auction-play auction-pill" data-a="auction-a-v34" aria-pressed="false" aria-label="도시 곡 v3.4 듣기"><span class="auction-ic"></span>v3.4</button><div><time>08.03 00:16</time><p><span class="kc">원곡이 다른 곡보다 가볍게 들려,</span> <span class="kc">느리고 낮게 가공</span></p></div><audio id="auction-a-v34" src="../assets/fdc29adb0d6e83c33f67bc34.wav" preload="none" controls></audio></li>
+              <li><button type="button" class="auction-play auction-pill" data-a="auction-a-v35" aria-pressed="false" aria-label="도시 곡 v3.5 듣기"><span class="auction-ic"></span>v3.5</button><div><time>00:41</time><p>가공을 멈추고 다른 곡으로 교체</p></div><audio id="auction-a-v35" src="../assets/2ce4bf9f5c5a30c35b02ca77.wav" preload="none" controls></audio></li>
+              <li class="fin"><button type="button" class="auction-play auction-pill" data-a="auction-a-city" aria-pressed="false" aria-label="도시 곡 v3.6 최종 듣기"><span class="auction-ic"></span>v3.6</button><div><time>01:44</time><p><span class="kc">원곡으로 돌아가 밝게 다시 편집,</span> <span class="kc">최종 게임의 도시 곡</span></p></div></li>
             </ol>
           </div>
           <div class="v-panel">
-            <h3>경매 효과음, 수정 전과 최종</h3>
+            <h3><span class="kc">경매 효과음,</span> <span class="kc">수정 전과 최종</span></h3>
             <ul class="auction-sfx">
               <li><b>패스</b><span><button type="button" class="auction-play auction-pill old" data-a="auction-a-pass0" aria-pressed="false" aria-label="패스 효과음 수정 전 듣기"><span class="auction-ic"></span>전</button><button type="button" class="auction-play auction-pill" data-a="auction-a-pass" aria-pressed="false" aria-label="패스 효과음 최종 듣기"><span class="auction-ic"></span>최종</button></span><small>천 덮인 입찰패가 내려가며 낮게 안착</small></li>
               <li><b>낙찰 망치</b><span><button type="button" class="auction-play auction-pill old" data-a="auction-a-gavel0" aria-pressed="false" aria-label="낙찰 망치 효과음 수정 전 듣기"><span class="auction-ic"></span>전</button><button type="button" class="auction-play auction-pill" data-a="auction-a-gavel" aria-pressed="false" aria-label="낙찰 망치 효과음 최종 듣기"><span class="auction-ic"></span>최종</button></span><small>간격이 분명한 목재 망치 3타와 짧은 잔향</small></li>
@@ -761,14 +763,14 @@ img.zoom{cursor:zoom-in}
               <audio id="auction-a-gavel0" src="../assets/8a9c8b95cef9cfc182fb5ed3.wav" preload="none" controls></audio>
               <audio id="auction-a-gavel" src="../assets/fc1eed739adbcf66cbec2dcb.wav" preload="none" controls></audio>
             </div>
-            <p class="v-note">수정 전은 v3.6, 최종은 v3.6.1(08.04)입니다. 원본 WAV 그대로입니다.</p>
+            <p class="v-note"><span class="kc">수정 전은 v3.6,</span> <span class="kc">최종은 v3.6.1(08.04)입니다.</span> <span class="kc">원본 WAV 그대로입니다.</span></p>
           </div>
         </div>
       </div>
       <details class="v-more"><summary>소리 출처와 크레딧</summary><div class="in">
-        <p>배경음악은 게임 속 36초 루프의 앞 6초를 모노, 14.7kHz로 줄인 발췌입니다. 곡과 장면의 짝은 최종 audio-map.json을 따랐고, 파일 해시로 확인했습니다.</p>
+        <p><span class="kc">배경음악은 게임 속 36초 루프의 앞 6초를 모노,</span> <span class="kc">14.7kHz로 줄인 발췌입니다.</span> <span class="kc">곡과 장면의 짝은 최종 audio-map.json을 따랐고,</span> <span class="kc">파일 해시로 확인했습니다.</span></p>
         <p>"Thatched Villagers", "Midnight Tale", "March of the Spoons", "I Knew a Guy", "Devonshire Waltz Andante"(v3.5) by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0. 게임 루프, 길이, 음량에 맞춰 편집했습니다.</p>
-        <p>효과음은 OpenGameArt의 CC0 묶음을 AI 도구로 편집해, 실물 녹음에 짧은 합성음을 섞었습니다. 명세 문서(SOUND-BIBLE, 08.02) 정리에는 AI 보조를 받았습니다.</p>
+        <p><span class="kc">효과음은 OpenGameArt의 CC0 묶음을 AI 도구로 편집해,</span> <span class="kc">실물 녹음에 짧은 합성음을 섞었습니다.</span> <span class="kc">명세 문서(SOUND-BIBLE,</span> <span class="kc">08.02) 정리에는 AI 보조를 받았습니다.</span></p>
       </div></details>
     </section>
 
