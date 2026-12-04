@@ -1,0 +1,73 @@
+/* Reading marks: ink = why; correction line = the resulting decision.
+   Editorial phrases are authored in HTML so the private editor and exports retain them. */
+:root,
+[data-theme="dark"] {
+  --reading-ink: rgba(172, 183, 172, .23);
+  --reading-pen: #cd877f;
+}
+[data-theme="light"] {
+  --reading-ink: rgba(160, 179, 156, .31);
+  --reading-pen: #a65b52;
+}
+/* Cover photographs retain a dark scrim in both themes. */
+.why-hero,
+.h-feature {
+  --reading-ink: rgba(172, 183, 172, .23);
+  --reading-pen: #cd877f;
+}
+mark.reading-ink,
+mark.reading-pen {
+  display: inline;
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  white-space: inherit;
+  background: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* A level band with square ends, repeated cleanly on every wrapped line. */
+mark.reading-ink {
+  background-image: linear-gradient(var(--reading-ink), var(--reading-ink));
+  background-repeat: no-repeat;
+  background-position: 0 86%;
+  background-size: 100% .68em;
+  text-decoration: none;
+}
+/* Keep the words at body weight; the fine red line carries the emphasis. */
+mark.reading-pen {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--reading-pen);
+  text-decoration-thickness: .075em;
+  text-underline-offset: .2em;
+  text-decoration-skip-ink: none;
+}
+/* Card titles keep their hierarchy; marked summaries read like body copy. */
+.h-feature .feature-point {
+  font-weight: 400;
+}
+@media print {
+  mark.reading-ink,
+  mark.reading-pen {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+@media (forced-colors: active) {
+  mark.reading-ink {
+    background: none;
+    text-decoration: underline double;
+    text-underline-offset: .15em;
+  }
+  mark.reading-pen {
+    text-decoration-color: currentColor;
+  }
+}

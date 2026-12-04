@@ -413,9 +413,10 @@ img.zoom{cursor:zoom-in}
 .why-hero>.in{max-width:1160px;margin:auto;width:100%}.why-hero .why-question{font-size:16px;font-weight:800;color:#e5c080;margin:0 0 12px}.why-hero h1{font-size:clamp(30px,4vw,50px);line-height:1.2;max-width:none;margin:0 0 20px}.why-hero .why-start{max-width:58em;font-size:clamp(17px,1.5vw,20px);line-height:1.8;margin:0 0 24px;color:#f0eee8}.why-decisions{margin:0;border-top:1px solid #ffffff35}.why-decisions>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid #ffffff25}.why-decisions dt{font-weight:800;font-size:15px}.why-decisions dd{margin:0;font-size:16px;line-height:1.8;color:#dddcd7;max-width:58em}.why-original{margin-top:20px}.why-original>summary{cursor:pointer;font-size:14px;color:#c8c5bd;padding:8px 0}.why-context{padding-top:20px}.why-context h2{font-size:24px}.why-context .kind{margin:0 0 12px}.why-context .lead{font-size:16px}.why-context .v-facts{margin-top:18px}
 @media(max-width:650px){.v-hero.why-hero{padding-top:88px}.why-decisions>div{grid-template-columns:1fr;gap:6px;padding:16px 0}.why-hero .why-start{font-size:17px}}
 </style>
+<link rel="stylesheet" href="../assets/reading-marks.css?v=20261204">
 </head>
 <body data-p="overwatch">
-<header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">오버워치 설계 제안: 탱커의 정보 부담은 UI로, 후방 호위는 공격 영웅으로 나누는 설계</span><a class="btn" href="../downloads/오버워치_설계_제안.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero why-hero" style="--bg-img:url('../assets/ow-cover-team.webp')"><div class="in"><p class="why-question">왜 이 프로젝트를 시작했나?</p><h1>오버워치 설계 제안</h1><p class="why-start">팀원과 기술을 맞춰 쓰는 협력의 재미를 좋아했지만, 앞에서 싸우는 탱커가 뒤의 아군을 읽고 지키기 어렵다는 문제가 있었습니다. 2023년 공개글에서 시작한 문제의식을 UI와 신규 영웅 제안서로 구체화했습니다.</p><dl class="why-decisions"><div><dt>내가 맡은 기획</dt><dd>개인 작업으로 탱커의 부담을 정보 부족과 역할 집중으로 나눠 분석했습니다. 미니맵·파티 상태창·탑뷰 데스캠을 제안하고, 후방 호위를 맡는 공격 영웅 ‘룩’의 기술과 운영을 설계했습니다.</dd></div><div><dt>왜 이 판단을 중시했나?</dt><dd>아군 상황을 읽기 어렵고 지켜야 할 곳이 너무 많으면 협력의 책임이 탱커 한 명에게 쏠립니다. 필요한 정보는 UI로 전달하고 후방 호위는 다른 역할군이 나누도록, 부담의 원인마다 해결 방법을 달리했습니다.</dd></div></dl><details class="why-original"><summary>프로젝트 개요와 기록</summary><div class="why-context">
+<header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">오버워치 설계 제안: 탱커의 정보 부담은 UI로, 후방 호위는 공격 영웅으로 나누는 설계</span><a class="btn" href="../downloads/오버워치_설계_제안.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero why-hero" style="--bg-img:url('../assets/ow-cover-team.webp')"><div class="in"><p class="why-question">왜 이 프로젝트를 시작했나?</p><h1>오버워치 설계 제안</h1><p class="why-start">팀원과 기술을 맞춰 쓰는 협력의 재미를 좋아했지만, <mark class="reading-ink">앞에서 싸우는 탱커가 뒤의 아군을 읽고 지키기 어렵다는 문제</mark>가 있었습니다. 2023년 공개글에서 시작한 문제의식을 UI와 신규 영웅 제안서로 구체화했습니다.</p><dl class="why-decisions"><div><dt>내가 맡은 기획</dt><dd>개인 작업으로 <mark class="reading-pen">탱커의 부담을 정보 부족과 역할 집중으로 나눠 분석했습니다.</mark> 미니맵·파티 상태창·탑뷰 데스캠을 제안하고, <mark class="reading-pen">후방 호위를 맡는 공격 영웅 ‘룩’의 기술과 운영을 설계했습니다.</mark></dd></div><div><dt>왜 이 판단을 중시했나?</dt><dd>아군 상황을 읽기 어렵고 지켜야 할 곳이 너무 많으면 <mark class="reading-ink">협력의 책임이 탱커 한 명에게 쏠립니다.</mark> <mark class="reading-pen">필요한 정보는 UI로 전달하고 후방 호위는 다른 역할군이 나누도록</mark>, 부담의 원인마다 해결 방법을 달리했습니다.</dd></div></dl><details class="why-original"><summary>프로젝트 개요와 기록</summary><div class="why-context">
   <div class="in">
     <p class="kind"><i></i>UI, 영웅 기획 제안, 〈오버워치〉</p>
     <h2><span class="ow-nw">〈오버워치〉는</span> 다섯 명씩 두 팀이 겨루는 영웅 슈팅 게임입니다</h2>
@@ -475,7 +476,7 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" id="ow-information" data-step="이유 ①" data-short="앞에서 싸우며 뒤의 아군까지 읽어야 한다">
       <h2><span class="kc">앞을 보며 싸우는 동안,</span> <span class="kc"><em>뒤의 아군</em>은 놓치기 쉽습니다</span></h2>
-      <p class="v-sub"><span class="kc">아군의 위치와 상태를 자세히 확인하려면 교전 중인 시야를 돌려야 합니다.</span> <span class="kc">필요한 정보를 읽는 비용을 탱커 기피의 한 원인으로 봤습니다.</span></p>
+      <p class="v-sub"><span class="kc">아군의 위치와 상태를 자세히 확인하려면 교전 중인 시야를 돌려야 합니다.</span> <span class="kc"><mark class="reading-ink">필요한 정보를 읽는 비용</mark>을 탱커 기피의 한 원인으로 봤습니다.</span></p>
       <div class="v-two ow-crit">
         <ul class="ow-info" aria-label="협력에 필요한 정보 네 가지와 확인 비용">
           <li><span class="ow-cost">TAB 한 번</span><b>아군, 적군 조합</b><span>내 기본 역할이 정해집니다</span></li>
@@ -494,7 +495,7 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" id="ow-responsibility" data-step="이유 ②" data-short="둘이 나누던 일을 혼자 진다">
       <h2><span class="kc">6대6에서 탱커 둘이 나누던 일을,</span> <span class="kc">5대5에서는 <em>혼자</em> 집니다</span></h2>
-      <p class="v-sub"><span class="kc">정면을 유지하면서 후방 침투까지 막기는 어렵습니다.</span> <span class="kc">여기에 책임 집중과 영웅 교체를 위한 숙련 부담이 겹친다고 봤습니다.</span></p>
+      <p class="v-sub"><span class="kc"><mark class="reading-ink">정면을 유지하면서 후방 침투까지 막기는 어렵습니다.</mark></span> <span class="kc">여기에 책임 집중과 영웅 교체를 위한 숙련 부담이 겹친다고 봤습니다.</span></p>
       <div class="v-two ow-load">
         <div class="v-panel"><p class="ow-k">6대6, 탱커 둘</p>
           <ul><li><b>메인 탱커</b>정면 싸움, 화물</li><li><b>서브 탱커</b>전면 보조, 후방 견제</li></ul></div>
@@ -533,7 +534,7 @@ img.zoom{cursor:zoom-in}
         <footer>애런 켈러(게임 디렉터), Director’s Take, 2024.07, <a href="https://news.blizzard.com/en-us/article/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6" target="_blank" rel="noopener">원문</a></footer>
       </blockquote>
       <p class="v-note ow-exception"><span class="kc">시기마다 부족한 역할은 달랐습니다.</span> <span class="kc"><span class="kc">2022년 11월에는 지원가 수급이 문제였고,</span> <span class="kc">2024년과 2026년 7월에는 탱커 부족을 다시 언급했습니다.</span></span></p>
-      <div class="ow-reading"><h3>제가 풀고 싶은 지점</h3><p><span class="kc"><span class="kc">대기열과 보상,</span> <span class="kc">인원 조정에 더해 <strong>탱커를 맡기 부담스러운 이유</strong>를 줄여야 한다고 봤습니다.</span></span> <span class="kc">제안서는 교전 중의 정보 부담과 역할 집중에 초점을 맞췄습니다.</span></p></div>
+      <div class="ow-reading"><h3>제가 풀고 싶은 지점</h3><p><span class="kc"><span class="kc">대기열과 보상,</span> <span class="kc">인원 조정에 더해 <strong>탱커를 맡기 부담스러운 이유</strong>를 줄여야 한다고 봤습니다.</span></span> <span class="kc">제안서는 <mark class="reading-pen">교전 중의 정보 부담과 역할 집중에 초점을 맞췄습니다.</mark></span></p></div>
       <details class="v-more"><summary>공식 발언과 출처 7건</summary><div class="in"><ol class="ow-source-list">
 <li><h3>2019.07 역할별 대기열과 보상</h3><p><span class="kc">각 역할의 대기 인원에 따라 예상 대기시간을 보여 주고,</span> <span class="kc">필요한 역할에 보상을 주는 방식을 소개했습니다.</span></p><a href="https://news.blizzard.com/en-gb/article/23060961/introducing-role-queue" target="_blank" rel="noopener">Introducing Role Queue 원문 ↗</a></li>
 <li><h3>2020.02 탱커 1명, 공격 3명 실험</h3><p><span class="kc">카플란은 탱커가 팀의 기대를 짊어지는 고압적인 역할이라고 설명했습니다.</span> <span class="kc">1-3-2 실험의 목표는 대기시간 단축이었습니다.</span></p><a href="https://news.blizzard.com/en-us/article/23317715/jeff-kaplan-and-michael-heiberg-on-experimental-mode-triple-damage-and-ice-cream-economics" target="_blank" rel="noopener">Triple Damage 공식 인터뷰 원문 ↗</a></li>
@@ -542,12 +543,12 @@ img.zoom{cursor:zoom-in}
 <li><h3>2024.07 여전히 적은 탱커 대기 인원</h3><p><span class="kc">탱커로 대기하는 비율이 낮아 모든 역할이 기다리게 된다고 설명합니다.</span> <span class="kc">6대6에서는 두 탱커가 전선과 후방 보호를 나눌 수 있었다는 장점도 함께 짚었습니다.</span></p><q lang="en">players generally queue tank less, leading to longer wait times for all</q><a href="https://news.blizzard.com/en-us/article/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6" target="_blank" rel="noopener">5v5와 6v6에 관한 Director’s Take 원문 ↗</a></li>
 <li><h3>2026.07 탱커를 다시 병목으로 지목</h3><p><span class="kc">탱커 두 명을 기다리는 문제를 줄이기 위해,</span> <span class="kc">공격 역할의 일부가 탱커로 전환하거나 대기 인원에 따라 팀 구성을 바꾸는 시험을 예고했습니다.</span></p><q lang="en">Tank (which is our current bottleneck)</q><a href="https://overwatch.blizzard.com/en-us/news/24289101/director-s-take-future-formats/" target="_blank" rel="noopener">Director’s Take: Future Formats 원문 ↗</a></li>
 <li><h3>2026.11 6대6 역할 큐를 다시 시험</h3><p><span class="kc">두 대기 방식 실험이 역할 큐에 대한 기대를 충족하지 못했다고 돌아봤습니다.</span> <span class="kc"><span class="kc">5대5와 6대6을 함께 운영하며,</span> <span class="kc">2-2-2 역할 큐 경쟁전의 4주 시험을 예고했습니다.</span></span></p><a href="https://overwatch.blizzard.com/en-us/news/24316733/directors-take-5v5-and-6v6-better-together/" target="_blank" rel="noopener">Director’s Take: 5v5 and 6v6, Better Together 원문 ↗</a></li>
-      </ol><p><span class="kc">2022년 말의 다른 상황은 <a href="https://overwatch.blizzard.com/en-us/news/23875435/" target="_blank" rel="noopener">시즌 1 개발자 블로그</a>에서 다뤘습니다.</span> <span class="kc"><span class="kc">공식 기록은 문제의 반복을 보여 주는 근거이며,</span> <span class="kc">정보 부담과 역할 집중을 원인으로 연결한 부분은 제 분석입니다.</span></span></p></div></details>
+      </ol><p><span class="kc">2022년 말의 다른 상황은 <a href="https://overwatch.blizzard.com/en-us/news/23875435/" target="_blank" rel="noopener">시즌 1 개발자 블로그</a>에서 다뤘습니다.</span> <span class="kc"><span class="kc">공식 기록은 문제의 반복을 보여 주는 근거이며,</span> <span class="kc"><mark class="reading-pen">정보 부담과 역할 집중을 원인으로 연결한 부분은 제 분석입니다.</mark></span></span></p></div></details>
     </section>
 
     <section class="v-beat" id="ow-ui" data-step="해법 ①" data-short="정보 부족에: 미니맵, 파티 상태창">
       <h2><span class="kc">미니맵과 파티 상태창을 얹어,</span> <span class="kc"><em>앞을 본 채로</em> 아군을 읽게 합니다</span></h2>
-      <p class="v-sub"><span class="kc"><span class="kc">미니맵은 아군 위치를,</span> <span class="kc">파티 상태창은 피격과 궁극기 준비를 전달합니다.</span></span> <span class="kc">원본 전투 화면에 UI를 얹은 합성 시안입니다.</span></p>
+      <p class="v-sub"><span class="kc"><span class="kc"><mark class="reading-pen">미니맵은 아군 위치를,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">파티 상태창은 피격과 궁극기 준비를 전달합니다.</mark></span></span> <span class="kc">원본 전투 화면에 UI를 얹은 합성 시안입니다.</span></p>
       <figure class="v-vis ow-ba">
         <div class="ow-ba-stage" style="--cut:50%">
           <img src="../assets/6bc375dd9a91f4d2fc5bb9e3.webp" alt="제안서에 사용한 기존 전투 화면. 오른쪽 위에 미니맵과 파티 상태창을 추가하기 전입니다.">
@@ -564,14 +565,14 @@ img.zoom{cursor:zoom-in}
         <figure><img class="v-shot zoom" src="../assets/0aff53c8ef36009c7a7f594f.webp" alt="UI 제안서 10쪽. 적 시점 킬캠을 탑뷰 데스캠으로 바꾸는 전후 비교"><figcaption class="v-cap"><span class="kc">10쪽,</span> <span class="kc">탑뷰 데스캠으로 사망 원인 복기</span></figcaption></figure>
       </div>
       <details class="v-more"><summary>이 화면으로 바뀌는 판단과 예상 반론</summary><div class="in">
-        <p><span class="kc">아군 공격수를 따라 지원가가 측면으로 옮겨 갔다면,</span> <span class="kc">탱커는 지원이 줄었다는 것을 보고 진입을 늦추거나 자리를 지킬 수 있습니다.</span></p>
-        <p><span class="kc"><span class="kc">화면이 복잡해진다는 반론에는 외곽 배치,</span> <span class="kc">반투명,</span> <span class="kc">필요한 순간에만 드러나는 표시로 답했습니다.</span></span> <span class="kc"><span class="kc">정보 탐색도 실력이라는 반론에는,</span> <span class="kc">이미 음성과 실루엣으로 주는 정보를 읽기 쉽게 정리하는 것이라고 답했습니다.</span></span></p>
+        <p><span class="kc">아군 공격수를 따라 지원가가 측면으로 옮겨 갔다면,</span> <span class="kc">탱커는 <mark class="reading-ink">지원이 줄었다는 것을 보고 진입을 늦추거나 자리를 지킬 수 있습니다.</mark></span></p>
+        <p><span class="kc"><span class="kc"><mark class="reading-ink">화면이 복잡해진다는 반론</mark>에는 <mark class="reading-pen">외곽 배치,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">반투명,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">필요한 순간에만 드러나는 표시</mark>로 답했습니다.</span></span> <span class="kc"><span class="kc">정보 탐색도 실력이라는 반론에는,</span> <span class="kc">이미 음성과 실루엣으로 주는 정보를 읽기 쉽게 정리하는 것이라고 답했습니다.</span></span></p>
       </div></details>
     </section>
 
     <section class="v-beat" id="ow-share-role" data-step="해법 ②" data-short="후방 호위를 공격 역할군에">
       <h2><span class="kc">역할 과부하에는,</span> <span class="kc">후방 호위를 <em>공격 역할군</em>이 나눠 맡게 합니다</span></h2>
-      <p class="v-sub"><span class="kc">후방의 지원가를 지키는 일을 룩의 기본 운영으로 삼았습니다.</span> <span class="kc">지원가가 안전할 때는 전방 탱커에게 합류합니다.</span></p>
+      <p class="v-sub"><span class="kc"><mark class="reading-pen">후방의 지원가를 지키는 일을 룩의 기본 운영으로 삼았습니다.</mark></span> <span class="kc"><mark class="reading-pen">지원가가 안전할 때는 전방 탱커에게 합류합니다.</mark></span></p>
       <div class="v-two ow-start">
         <figure class="v-vis"><img class="v-shot zoom" src="../assets/dc099226772c2092a364e66a.webp" alt="신규 영웅 룩 콘셉트 시안. 딜러, 안티 플랭커, 팀 보호형"><figcaption class="v-cap"><span class="kc">룩 제안서 2쪽 시안,</span> <span class="kc">딜러 / 안티 플랭커 / 팀 보호형</span></figcaption></figure>
         <div class="v-panel"><p class="ow-k">룩이 맡는 일</p>
@@ -582,7 +583,7 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" id="ow-rook" data-step="룩" data-short="지킬수록 유리한 공격 영웅">
       <h2>룩은 아군을 <em>지킬수록</em> 자기 전투도 유리해지는 공격 영웅입니다</h2>
-      <p class="v-sub"><span class="kc">SHIFT로 아군에게 뛰어들어 둘 다 보호하고,</span> <span class="kc">E 패링에 성공하면 SHIFT가 돌아와 한 번 더 뛰어듭니다.</span></p>
+      <p class="v-sub"><span class="kc">SHIFT로 아군에게 뛰어들어 둘 다 보호하고,</span> <span class="kc"><mark class="reading-pen">E 패링에 성공하면 SHIFT가 돌아와 한 번 더 뛰어듭니다.</mark></span></p>
       <ol class="v-flow ow-rook-loop" style="--n:3" aria-label="룩의 호위 행동과 보상">
         <li><b>아군을 봅니다</b><span>도약 대상을 고르려면 도움이 필요한 아군을 읽어야 합니다.</span></li>
         <li><b>기술을 받아냅니다</b><span>적의 공격 시점에 맞춰 패링하고, 아군을 보호합니다.</span></li>
@@ -623,7 +624,7 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" id="ow-direction" data-step="설계 방향" data-short="역할군마다 짐을 나눌 영웅을 더한다">
       <h2><span class="kc">룩을 시작으로,</span> <span class="kc"><em>역할군마다 부담을 나눌 선택지</em>를 더하려 합니다</span></h2>
-      <p class="v-sub"><span class="kc">공격 역할군의 첫 사례가 룩입니다.</span> <span class="kc"><span class="kc">탱커가 맡기 어려운 일을 고르고,</span> <span class="kc">그 일을 수행하는 재미와 보상을 다른 역할군의 영웅에도 설계하려 합니다.</span></span></p>
+      <p class="v-sub"><span class="kc">공격 역할군의 첫 사례가 룩입니다.</span> <span class="kc"><span class="kc"><mark class="reading-ink">탱커가 맡기 어려운 일을 고르고</mark>,</span> <span class="kc"><mark class="reading-pen">그 일을 수행하는 재미와 보상을 다른 역할군의 영웅에도 설계하려 합니다.</mark></span></span></p>
       <div class="ow-share" role="table" aria-label="탱커의 일을 누가 나눠 맡는가">
         <div class="r h" role="row"><span role="columnheader">덜어 낼 부담</span><span role="columnheader">나눠 맡는 쪽</span><span role="columnheader">제안</span></div>
         <div class="r" role="row"><b role="cell">아군의 위치, 상태 읽기</b><span role="cell">화면(시스템)</span><span role="cell" class="done">미니맵, 파티 상태창<small>UI 제안서, 2026.03</small></span></div>
