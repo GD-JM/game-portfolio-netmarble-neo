@@ -380,12 +380,18 @@ img.zoom{cursor:zoom-in}
 
 .kc{display:inline-block}
 </style>
+<style>
+/* 프로젝트마다 같은 질문으로 기획 판단을 소개합니다. */
+.v-hero.why-hero{display:block;min-height:0;padding:100px clamp(20px,5vw,64px) 42px;background:linear-gradient(90deg,rgba(8,10,13,.97),rgba(8,10,13,.86)),var(--bg-img) center/cover no-repeat;color:#f4f3ef}
+.why-hero>.in{max-width:1160px;margin:auto;width:100%}.why-hero .why-question{font-size:16px;font-weight:800;color:#e5c080;margin:0 0 12px}.why-hero h1{font-size:clamp(30px,4vw,50px);line-height:1.2;max-width:none;margin:0 0 20px}.why-hero .why-start{max-width:58em;font-size:clamp(17px,1.5vw,20px);line-height:1.8;margin:0 0 24px;color:#f0eee8}.why-decisions{margin:0;border-top:1px solid #ffffff35}.why-decisions>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid #ffffff25}.why-decisions dt{font-weight:800;font-size:15px}.why-decisions dd{margin:0;font-size:16px;line-height:1.8;color:#dddcd7;max-width:58em}.why-original{margin-top:20px}.why-original>summary{cursor:pointer;font-size:14px;color:#c8c5bd;padding:8px 0}.why-context{padding-top:20px}.why-context h2{font-size:24px}.why-context .kind{margin:0 0 12px}.why-context .lead{font-size:16px}.why-context .v-facts{margin-top:18px}
+@media(max-width:650px){.v-hero.why-hero{padding-top:88px}.why-decisions>div{grid-template-columns:1fr;gap:6px;padding:16px 0}.why-hero .why-start{font-size:17px}}
+</style>
 </head>
 <body data-p="kendo">
-<header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">Samurai Kendo: 모든 수에 이유와 받아칠 답이 있고, 사슬처럼 이어지는 대전 규칙 설계</span><a class="btn" href="../downloads/Samurai_Kendo.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero kd-hero" style="--bg-img:url('../assets/b385e0f3ef298d2e375af648.webp')">
+<header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">Samurai Kendo: 모든 수에 이유와 받아칠 답이 있고, 사슬처럼 이어지는 대전 규칙 설계</span><a class="btn" href="../downloads/Samurai_Kendo.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero why-hero" style="--bg-img:url('../assets/b385e0f3ef298d2e375af648.webp')"><div class="in"><p class="why-question">왜 이 프로젝트를 시작했나?</p><h1>Samurai Kendo</h1><p class="why-start">막기나 기다리기 하나만 반복해서 이길 수 있다면 상대를 읽을 이유가 사라집니다. 모든 수에 쓸 이유와 받아칠 답이 있고, 한 번의 선택이 다음 공방으로 이어지는 1대1 검술 대전을 만들고 싶었습니다.</p><dl class="why-decisions"><div><dt>내가 맡은 기획</dt><dd>개인 프로젝트로 전투 규칙·수치·판정을 정했습니다. 구현 코드는 AI에 맡기고, 거리·체간·상성의 채택과 실제 플레이에서의 판단은 제가 맡았습니다.</dd></div><div><dt>왜 이 판단을 중시했나?</dt><dd>방어에도 공격에도 얻는 것과 내주는 것이 있어야 서로의 다음 수를 읽게 됩니다. 막으면 체간을, 물러나면 공간을 쓰도록 연결하고, 의도한 규칙이 실제 게임에서도 작동하는지를 중시했습니다.</dd></div></dl><details class="why-original"><summary>프로젝트 개요와 기록</summary><div class="why-context">
   <div class="in">
     <p class="kind"><span class="kc"><i></i>대표작, 개인,</span> <span class="kc">Unity Windows 프로토타입</span></p>
-    <h1>Samurai Kendo는 칼 한 자루로 겨루는 1대1 검술 대전입니다</h1>
+    <h2>Samurai Kendo는 칼 한 자루로 겨루는 1대1 검술 대전입니다</h2>
     <p class="lead"><span class="kc">황혼의 원형 경기장에서 베기,</span> <span class="kc">찌르기, 가드, 쳐내기,</span> <span class="kc">스텝을 골라 상대 체력 250을 0으로 만들면 한 라운드를 따고,</span> <span class="kc">세 라운드를 먼저 따면 이깁니다.</span></p>
     <dl class="v-facts">
       <div><dt>역할</dt><dd>개인, 규칙, 수치, 판정</dd></div>
@@ -396,7 +402,7 @@ img.zoom{cursor:zoom-in}
     </dl>
     <p class="kd-herocap">배경: 2026.09.18 빌드의 판정 표시 화면</p>
   </div>
-<p class="v-note"><a href="#kd-verify">AI의 수정 보고 뒤, 실제 플레이로 찾은 오류 보기 →</a></p></header>
+<p class="v-note"><a href="#kd-verify">AI의 수정 보고 뒤, 실제 플레이로 찾은 오류 보기 →</a></p></div></details></div></header>
 
 <div class="v-wrap">
   <aside class="v-spine" aria-label="기획의 핵심"><p>핵심만 이어 읽기</p><ol></ol></aside>
