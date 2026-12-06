@@ -586,6 +586,7 @@ img.zoom{cursor:zoom-in}
 .wt-history-title{margin:36px 0 20px;font-size:24px;line-height:1.5}
 #wt-phone-chat .wt-phone-mark{left:60.8%;top:30.5%;width:39.1%;height:69.3%}
 @media(max-width:760px){.wt-result{margin:24px 0 32px}.wt-result figure{padding:12px}.wt-result-qte figure{padding:0}.wt-history-title{font-size:21px}}
+.wt-sound-start{display:block;margin:12px auto 0;padding:12px 20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg2);color:var(--ink);font:inherit;line-height:1.5;cursor:pointer}.wt-sound-start[hidden]{display:none}
 </style>
 <link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
 </head>
@@ -715,11 +716,6 @@ img.zoom{cursor:zoom-in}
 <h3 class="wt-subhead">이렇게 써서 추격을 끊습니다</h3>
 <div class="wt-uses"><article><h4>1. 2층에서 뛰어내리기</h4></article><article><h4>2. 계단 옆으로 길 바꾸기</h4></article><article><h4>3. 낙하 스턴 벗어나기</h4></article><article><h4>4. 공중에서 활공하기</h4></article></div>
 <figure class="wt-film-figure wt-qte-film"><video aria-label="계단 옆으로 뛰어내려 우산을 펴고 거리로 빠지는 장면" controls="" height="784" playsinline="" poster="../assets/whostail-20261124-umbrella-escape2.jpg" preload="none" width="1280"><source src="../assets/whostail-20261124-umbrella-escape2.mp4" type="video/mp4"/><a href="../assets/whostail-20261124-umbrella-escape2.mp4">영상 파일 열기</a></video></figure>
-<h3 class="wt-subhead"><span class="kc">제출 빌드: 펼친 시간만큼 줄고,</span> <span class="kc">남은 양은 저장됩니다</span></h3>
-<p class="wt-lead">우산은 펼쳐 공중에 있는 시간만큼 잔량이 줄고, 접으면 남은 양을 다음에 이어 씁니다. 칸마다 누적 30초의 잔량을 저장하며, 아이콘 위쪽부터 시계 방향으로 어두워지는 음영으로 남은 양을 보여줍니다. 잔량이 0이 되면 해당 아이템만 사라집니다.</p>
-<figure class="v-vis wt-gauge-strip"><img alt="노란 우산 아이콘 다섯 개. 왼쪽부터 오른쪽으로 갈수록 아이콘 위쪽에서 시계 방향으로 어두운 부분이 넓어진다" class="v-shot" height="200" loading="lazy" src="../assets/whostail-m3-umbrella-gauge-strip.webp" width="1008"/></figure>
-<div class="wt-umbrella-footage"><figure class="wt-film-figure"><video aria-label="우산 활공과 잔량 표시" controls="" height="784" playsinline="" poster="../assets/whostail-20261124-umbrella-gauge.jpg" preload="none" width="1280"><source src="../assets/whostail-20261124-umbrella-gauge.mp4" type="video/mp4"/><a href="../assets/whostail-20261124-umbrella-gauge.mp4">영상 파일 열기</a></video></figure></div>
-
 </section>
 
     <section class="v-beat" id="wt-lock" data-step="③ 록온" data-short="아이템 분류와 추격용 록온 추가"><h2>추격용 아이템이 부족해<br><em>록온을 기획하고 직접 만들어 추가했습니다.</em></h2>
@@ -803,12 +799,43 @@ img.zoom{cursor:zoom-in}
   }
 
   /* 소리 없는 짧은 영상은 화면에 들어올 때만 재생 */
-  var vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(vids.length&&'IntersectionObserver' in window&&!reduce){
-    var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target; if(e.isIntersecting&&e.intersectionRatio>=.4){var p=v.play(); if(p&&p.catch) p.catch(function(){});} else v.pause();});},{threshold:.4});
-    vids.forEach(function(v){v.muted=true; v.playsInline=true; vio.observe(v);});
+  var vids=Array.from(document.querySelectorAll('video'));
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var visible=new Set();
+  var prompts=new Map();
+  function playSound(v){
+    if(document.hidden||!visible.has(v))return;
+    v.muted=false;
+    var attempt=v.play();
+    if(attempt)attempt.then(function(){prompts.get(v).hidden=true;}).catch(function(){
+      if(visible.has(v))prompts.get(v).hidden=false;
+    });
   }
+  vids.forEach(function(v){
+    v.removeAttribute('muted');v.removeAttribute('autoplay');v.muted=false;v.playsInline=true;
+    var button=document.createElement('button');
+    button.type='button';button.className='wt-sound-start';button.hidden=true;
+    button.textContent='소리와 함께 재생';
+    button.addEventListener('click',function(){playSound(v);});
+    v.insertAdjacentElement('afterend',button);prompts.set(v,button);
+    v.addEventListener('play',function(){
+      prompts.get(v).hidden=true;
+      vids.forEach(function(other){if(other!==v)other.pause();});
+    });
+  });
+  if('IntersectionObserver' in window){
+    var vio=new IntersectionObserver(function(entries){entries.forEach(function(e){
+      var v=e.target;
+      if(e.isIntersecting&&e.intersectionRatio>=.4){visible.add(v);if(!reduce)playSound(v);}
+      else{visible.delete(v);v.pause();prompts.get(v).hidden=true;}
+    });},{threshold:[0,.4]});
+    vids.forEach(function(v){vio.observe(v);});
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)vids.forEach(function(v){v.pause();});
+    else if(!reduce)visible.forEach(playSound);
+  });
+
 })();
 
 
