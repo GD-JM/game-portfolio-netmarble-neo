@@ -320,6 +320,30 @@ img.zoom{cursor:zoom-in}
 .dg-doc:hover b,.dg-doc:focus-visible b{text-decoration:underline}
 
 
+/* 개정본(2026.12): 한 회차, 판단 칩, 보스별 풀 */
+.dg-acts{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dg-acts li{padding:8px 10px;border-radius:10px;border:1px solid var(--line-soft);background:var(--card2);font:800 13.5px/1.3 SUIT,sans-serif;color:var(--ink-3);text-align:center;min-width:0;transition:background .2s,color .2s}
+.dg-acts li b{display:block;font:700 12px/1.4 SUIT,sans-serif;color:inherit;min-height:1.4em}
+.dg-acts li.on{background:var(--pc);border-color:var(--pc);color:var(--on-pc)}
+.dg-acts li.done{color:var(--ink-2)}
+.dg-run{list-style:none;margin:0 0 16px;padding:12px 14px;display:grid;gap:8px;border:1px solid var(--line-soft);border-radius:10px;background:var(--card2)}
+.dg-run[hidden]{display:none}
+.dg-run li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.dg-run li>b{font:800 13px/1.5 SUIT,sans-serif;min-width:7.6em}
+.dg-pools{display:grid;gap:16px}
+.dg-gh{font:800 13.5px/1.4 SUIT,sans-serif;color:var(--accent);margin:0 0 8px}
+.dg-gh small{font-weight:600;font-size:12.5px;color:var(--ink-3);margin-left:6px}
+.dg-j{display:inline-block;font:800 11.5px/1 SUIT,sans-serif;font-style:normal;padding:4px 8px;border-radius:999px;border:1px solid var(--jc);background:color-mix(in srgb,var(--jc) 24%,var(--card));color:var(--ink);white-space:nowrap}
+.j-b{--jc:#5b9bea}.j-g{--jc:#3fb58d}.j-y{--jc:#d9a93c}.j-p{--jc:#9b84ef}.j-r{--jc:#e06a6a}.j-o{--jc:#e8853a}
+.dg-run .dg-j{font-size:12.5px;padding:5px 9px}
+.dg-box .dg-ord{width:auto;min-width:24px;padding:0 7px;border-radius:12px}
+.dg-box .dg-pool li>b{padding-right:58px}
+.dg-box.drawn .dg-pool li{opacity:.35}
+.dg-box.drawn .dg-pool li.pick{opacity:1}
+.dg-fix[data-v="d"] .dg-fx[data-show="d"]{display:grid}
+.dg-was>p:last-child:not(.dg-k){margin:10px 0 0}
+@media (max-width:760px){.dg-acts{grid-template-columns:repeat(2,minmax(0,1fr))}.dg-run li>b{min-width:0;width:100%}}
+
 .kc{display:inline-block}
 </style>
 <style>
@@ -331,7 +355,7 @@ img.zoom{cursor:zoom-in}
 <link rel="stylesheet" href="../assets/reading-marks.css?v=20261204b">
 </head>
 <body data-p="dungeon">
-<header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">쿠크세이튼의 랜덤 박스: 외운 절차를 틀리지 않는 부담을, 역할을 스스로 판단하는 재미로 바꾸는 협동 콘텐츠 설계</span><a class="btn" href="../downloads/쿠크세이튼의_랜덤_박스.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero why-hero" style="--bg-img:url('../assets/f59e1f0802bba8975560161e.webp')"><div class="in"><p class="why-question">왜 이 프로젝트를 시작했나?</p><h1>쿠크세이튼의 랜덤 박스</h1><p class="why-start">레이드의 협동 기믹이 <mark class="reading-ink">정해진 절차를 틀리지 않아야 하는 부담</mark>으로 느껴지는 문제에서 출발했습니다. 경일게임아카데미 평가 과제로, 익힌 기믹을 활용하면서 <mark class="reading-ink">동료와 역할을 다시 판단할 수 있는</mark> 4인 협동 콘텐츠를 기획했습니다.</p><dl class="why-decisions"><div><dt>내가 맡은 기획</dt><dd>개인 과제로 원작 레이드를 분석하고, 기믹 풀·변주 방식·재시도 규칙을 29쪽 기획서로 정리했습니다. 구현 전의 콘텐츠 제안입니다.</dd></div><div><dt>왜 이 판단을 중시했나?</dt><dd>새 배치에 대응해 볼 여유가 있어야 협동이 정답 암기에 머물지 않습니다. <mark class="reading-pen">배운 규칙은 유지하고 위치와 정보 분포를 바꾸며</mark>, <mark class="reading-pen">실패한 기믹부터 다시 시도하도록 실패 부담을 줄이는</mark> 데 집중했습니다.</dd></div></dl><details class="why-original"><summary>프로젝트 개요와 기록</summary><div class="why-context">
+<header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">쿠크세이튼의 랜덤 박스: 외운 절차를 틀리지 않는 부담을, 역할을 스스로 판단하는 재미로 바꾸는 협동 콘텐츠 설계</span><a class="btn" href="../downloads/쿠크세이튼의_랜덤_박스.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero why-hero" style="--bg-img:url('../assets/f59e1f0802bba8975560161e.webp')"><div class="in"><p class="why-question">왜 이 프로젝트를 시작했나?</p><h1>쿠크세이튼의 랜덤 박스</h1><p class="why-start"><span class="kc">레이드의 협동 기믹이 <mark class="reading-ink">정해진 절차를 틀리지 않아야 하는 부담</mark>으로 느껴지는 문제에서 출발했습니다.</span> <span class="kc"><span class="kc">경일게임아카데미 평가 과제로,</span> <span class="kc">익힌 기믹을 활용하면서 <mark class="reading-ink">동료와 역할을 다시 판단할 수 있는</mark> 4인 협동 콘텐츠를 기획했습니다.</span></span></p><dl class="why-decisions"><div><dt>내가 맡은 기획</dt><dd>개인 과제로 원작 레이드를 분석하고, 기믹 풀, 변주 방식, 재시도 규칙을 29쪽 기획서로 정리했습니다(2026.07). 2026년 12월에는 발탄, 비아키스, 쿠크세이튼의 공략과 공식 자료를 다시 조사해 판정 단서를 바로잡고, 던전을 다시 설계한 55쪽 개정본을 썼습니다. 구현 전의 콘텐츠 제안입니다.</dd></div><div><dt>왜 이 판단을 중시했나?</dt><dd>새 배치에 대응해 볼 여유가 있어야 협동이 정답 암기에 머물지 않습니다. <mark class="reading-pen">배운 규칙은 유지하고 위치와 정보 분포를 바꾸며</mark>, <mark class="reading-pen">동료에게 기대는 판단은 남기고 실패 비용만 줄이는</mark> 데 집중했습니다.</dd></div></dl><details class="why-original"><summary>프로젝트 개요와 기록</summary><div class="why-context">
   <div class="in">
     
     <h2><span class="dg-nw">〈로스트아크〉는</span> 동료와 함께 보스의 기믹을 푸는 MMORPG입니다</h2>
@@ -347,20 +371,19 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" data-step="게임" data-short="레이드: 기믹마다 자리와 순서를 지킨다">
       <h2>레이드에서는 보스의 <em>기믹</em>마다 맡은 자리와 순서를 지켜야 합니다</h2>
-      <p class="v-sub"><span class="kc">발탄, 비아키스 같은 군단장 레이드는 8명이 보스의 패턴을 역할대로 나눠 풉니다.</span> <span class="kc"><span class="kc">제안은 이미 익힌 기믹만 떼어,</span> <span class="kc">쿠크세이튼의 서커스 무대에서 4명이 매주 다시 푸는 콘텐츠입니다.</span></span></p>
+      <p class="v-sub"><span class="kc"><span class="kc">발탄과 비아키스는 8명이,</span> <span class="kc">쿠크세이튼은 4명이 보스의 패턴을 역할대로 나눠 풉니다.</span></span> <span class="kc"><span class="kc">제안은 이미 익힌 기믹만 떼어,</span> <span class="kc">쿠크세이튼의 서커스 무대에서 4명이 매주 다시 푸는 콘텐츠입니다.</span></span></p>
       <div class="v-two dg-game">
         <figure class="v-vis"><img class="v-shot zoom" src="../assets/a0d75115aa7b985350f2725d.webp" alt="어둠 속에서 커다란 책이 펼쳐지고 그 안에서 종이 무대가 일어서는 장면"></figure>
         <figure class="v-vis"><img class="v-shot zoom" src="../assets/f584f78f826e9db21a15ab6a.webp" alt="펼쳐진 책 위에 붉은 막과 하트 모양 바닥의 서커스 무대가 솟은 장면"></figure>
       </div>
-      <p class="v-note"><span class="kc"><span class="kc">원작 쿠크세이튼 티저의 팝업북 장면으로,</span> <span class="kc">기획서 25쪽에 넣은 참고 장면입니다.</span></span> <span class="kc">제안은 이 연출로 콘텐츠를 엽니다.</span> <span class="kc">© Smilegate RPG</span></p>
+      <p class="v-note"><span class="kc"><span class="kc">원작 쿠크세이튼 연출의 팝업북 장면으로,</span> <span class="kc">개정본 47쪽에 넣은 참고 장면입니다.</span></span> <span class="kc">제안은 이 연출로 콘텐츠를 엽니다.</span> <span class="kc">© Smilegate RPG</span></p>
     </section>
 
     <section class="v-beat" data-step="역할" data-short="아카데미 평가 과제, 혼자 쓴 기획서">
       <h2>경일게임아카데미 <em>콘텐츠/레벨 기획 평가 과제</em>로 혼자 쓴 기획서입니다</h2>
-      
       <div class="v-two dg-role">
-        <div class="v-panel"><h3>제가 한 일</h3><ul><li>원작 레이드 분석과 문제 정의</li><li>기믹 풀, 변주 축, 재시도 규칙 설계</li><li>초안에서 최종본으로 판단 세 가지 수정</li><li>기획서 29쪽 작성</li></ul></div>
-        <a class="v-panel dg-doc" href="../docs/쿠크세이튼의_랜덤박스_기획서.pdf" target="_blank" rel="noopener"><img src="../assets/379f7525b6ed79947b1534dd.webp" alt="기획서 1쪽. 로스트아크 신규 던전 기획서, 쿠크세이튼의 랜덤 박스"><b>기획서 원문 29쪽 열기 ↗</b><span>PDF, 2026.07</span></a>
+        <div class="v-panel"><h3>제가 한 일</h3><ul><li>원작 레이드 분석과 문제 정의</li><li>기믹 풀, 변주 축, 재시도 규칙 설계</li><li>세 군단장 재조사와 던전 재설계(2026.12)</li><li>기획서 29쪽(2026.07), 개정본 55쪽(2026.12)</li></ul></div>
+        <a class="v-panel dg-doc" href="../docs/쿠크세이튼의_랜덤박스_기획서.pdf" target="_blank" rel="noopener"><img src="../assets/e094afa7d8103e59b3ef4ce0.webp" alt="개정본 1쪽. 로스트아크 신규 던전 기획서, 쿠크세이튼의 랜덤 박스"><b>기획서 개정본 55쪽 열기 ↗</b><span>PDF, 2026.12 개정(원본 2026.07)</span></a>
       </div>
     </section>
 
@@ -368,11 +391,11 @@ img.zoom{cursor:zoom-in}
       <h2><span class="kc">외운 절차를 틀리지 않는 부담을,</span> <span class="kc"><em>역할을 스스로 판단하는 재미</em>로 바꾸는 협동 콘텐츠 설계</span></h2>
       <ol class="dg-map" aria-label="이어질 장면">
         <li><span>분석</span>협동 기믹이 외운 절차의 부담으로</li>
-        <li><span>기준</span>손실은 줄이고 판단할 이유는 남긴다</li>
-        <li><span>방향</span>익힌 기믹을 새 배치로, 실패하면 그 기믹부터</li>
-        <li><span>제안</span>박스마다 기믹 2~4개, 순서는 무작위</li>
-        <li><span>다듬기</span>초안에서 최종본으로, 판단 세 가지를 고침</li>
-        <li><span>결과</span>29쪽 기획서, 구현한다면 확인할 것</li>
+        <li><span>기준</span>동료 의존은 남기고 실패 비용만 줄인다</li>
+        <li><span>방향</span>역할 판단 여섯 가지를 세 보스의 기믹으로</li>
+        <li><span>제안</span>세 막과 앵콜, 막마다 보스 하나</li>
+        <li><span>다듬기</span>초안에서 개정본까지, 판단 네 가지를 고침</li>
+        <li><span>결과</span>개정본 55쪽, 구현한다면 확인할 것</li>
       </ol>
     </section>
 
@@ -381,89 +404,106 @@ img.zoom{cursor:zoom-in}
       <p class="v-sub"><span class="kc">신호와 정답 사이에 이유가 보이지 않으면 공략을 따로 외워야 하고,</span> <span class="kc">틀릴까 봐 익숙한 절차만 따르게 됩니다.</span></p>
       <div class="v-two dg-why">
         <figure class="v-vis"><img class="v-shot zoom" src="../assets/ca60b27953e9bfadc785a0c7.webp" alt="비아키스 전투 화면. 보라 표식 셋과 빨강 표식 둘이 원으로 표시되어 있다. 캐릭터 이름은 흐리게 가렸다.">
-          <figcaption class="v-cap"><span class="kc">원작의 ‘보접빨핀’.</span> <span class="kc"><span class="kc">표식의 다수 색(보라 3, 빨강 2)⁠이 날개로 갈 순서를 정하지만,</span> <span class="kc">왜 보라면 접은 날개부터인지는 화면에 없습니다.</span></span> <span class="kc"><span class="kc">제3자 공략 영상의 화면이며,</span> <span class="kc">원 표시는 영상 제작자가,</span> <span class="kc">이름은 제가 가렸습니다.</span></span></figcaption></figure>
-        <figure class="v-vis"><img class="v-shot zoom dg-paper" src="../assets/a1254d507e4cfadeb6718059.webp" alt="기획서 3쪽 도식. 사이버 유격의 두 원인: 1 이해의 외부화, 2 연대책임의 파국성">
-          <figcaption class="v-cap"><span class="kc">기획서의 원인 도식.</span> <span class="kc"><span class="kc">②는 2026년 매칭 모드(부활 무제한)⁠가 적용된 레이드에서 줄었고,</span> <span class="kc">남은 문제는 ①,</span> <span class="kc">게임 안에 단서가 없다는 점입니다.</span></span></figcaption></figure>
+          <figcaption class="v-cap"><span class="kc">원작의 ‘보접빨핀’.</span> <span class="kc"><span class="kc">표식의 다수 색(보라 3, 빨강 2)⁠이 분신이 터지는 순서를 정하지만,</span> <span class="kc">왜 보라면 접은 날개부터인지는 화면에 없습니다.</span></span> <span class="kc"><span class="kc">제3자 공략 영상의 화면이며,</span> <span class="kc">원 표시는 영상 제작자가,</span> <span class="kc">이름은 제가 가렸습니다.</span></span></figcaption></figure>
+        <figure class="v-vis"><img class="v-shot zoom dg-paper" src="../assets/57f8720d2bfd7b06b4412352.webp" alt="개정본 3쪽 도식. 사이버 유격의 두 원인: 1 이해의 외부화, 2 연대책임의 파국성">
+          <figcaption class="v-cap"><span class="kc">기획서의 원인 도식.</span> <span class="kc"><span class="kc">②는 싱글 모드(2024)⁠와 매칭 모드(2026)⁠로 줄었고,</span> <span class="kc">남은 문제는 ①,</span> <span class="kc">게임 안에 단서가 없다는 점입니다.</span></span></figcaption></figure>
       </div>
       <details class="v-more"><summary>근거와 범위</summary><div class="in">
         <p><span class="kc">‘패턴이 시작됐다’⁠는 전조(식별 단서)⁠와 ‘그래서 무엇을 해야 하는가’(대응 단서)⁠는 다릅니다.</span> <span class="kc">전조를 알아봐도 색과 이동 순서가 왜 이어지는지 모르면 정답표를 외워야 합니다.</span></p>
-        <p><span class="kc">진단의 근거는 공략 영상,</span> <span class="kc">기사, 공식 발표입니다.</span></p>
+        <p><span class="kc">보접빨핀은 출시 한 달이 안 된 2021년 3월 기사에 이미 ‘빨3핀, 보3접’⁠이라는 암기 문구가 실렸고,</span> <span class="kc">구슬 다섯 개를 다 보지 않고 다수 색을 맞히는 ‘구슬 족보’ 글은 조회 10만 회를 넘겼습니다.</span></p>
+        <p><span class="kc">진단의 근거는 공략 글과 영상,</span> <span class="kc">기사, 공식 공지입니다.</span></p>
       </div></details>
     </section>
 
-    <section class="v-beat" data-step="기준" data-short="손실은 줄이고 판단할 이유는 남긴다">
+    <section class="v-beat" data-step="기준" data-short="동료 의존은 남기고 실패 비용만 줄인다">
       <h2><span class="kc">실패의 손실은 줄이고,</span> <span class="kc"><em>스스로 판단할 이유</em>는 남기기로 했습니다</span></h2>
-      <p class="v-sub"><span class="kc">카오스 던전보다 동료와 맞출 일은 많고,</span> <span class="kc">가디언 토벌보다 실패 부담은 낮은 자리를 목표로 했습니다.</span></p>
+      <p class="v-sub"><span class="kc"><span class="kc">카오스 던전보다 동료와 맞출 일은 많고,</span> <span class="kc">가디언 토벌보다 실패 부담은 낮은 자리를 목표로 했습니다.</span></span> <span class="kc"><span class="kc">싱글 모드가 지운 정보 중계와 동시 과제는 남기고,</span> <span class="kc">사망과 재시작만 걷어 냈습니다.</span></span></p>
       <div class="v-two">
-        <figure class="v-vis"><img class="v-shot zoom dg-paper" src="../assets/36d1887db68a89f86807441b.webp" alt="기획서 15쪽 도식. 로스트아크 콘텐츠 난이도 위치. 카오스 던전과 가디언 토벌 사이에 랜덤 박스">
+        <figure class="v-vis"><img class="v-shot zoom dg-paper" src="../assets/0010d1c11ac5b23a2d7eb923.webp" alt="개정본 18쪽 도식. 로스트아크 콘텐츠 난이도 위치. 카오스 던전과 가디언 토벌 사이에 랜덤 박스">
           <figcaption class="v-cap"><span class="kc">기획서의 콘텐츠 위치 도식.</span> <span class="kc">막대 높이는 측정값이 아니라 제 정성 평가입니다.</span></figcaption></figure>
-        <figure class="v-vis"><img class="v-shot zoom dg-paper" src="../assets/b1a907b159420735d0f9921f.webp" alt="기획서 도식. 기믹 학습 외부화 해결의 3단 시간축. 단기 매칭 모드, 중기 랜덤 박스, 장기 스토리 연동">
+        <figure class="v-vis"><img class="v-shot zoom dg-paper" src="../assets/0145eab1651c4746e6aff1b8.webp" alt="개정본 17쪽 도식. 기믹 학습 외부화 해결의 3단 시간축. 단기 싱글 모드와 매칭 모드, 중기 랜덤 박스, 장기 스토리 연동">
           <figcaption class="v-cap"><span class="kc">레이드 자체에 단서를 심는 일은 장기 처방으로 따로 뒀습니다.</span> <span class="kc">랜덤 박스는 이미 익힌 지식을 쓰는 자리입니다.</span></figcaption></figure>
       </div>
-      <details class="v-more"><summary>장기 처방과 범위를 나눈 이유</summary><div class="in">
+      <details class="v-more"><summary>장기 처방, 다른 모드와 범위를 나눈 이유</summary><div class="in">
         <p><span class="kc">장기 처방은 보스의 설정과 사전 퀘스트로 대응을 추론하게 하는 것입니다.</span> <span class="kc"><span class="kc">보스 설정,</span> <span class="kc">퀘스트, 연출,</span> <span class="kc">패턴의 학습 순서를 함께 바꿔야 해서 <mark class="reading-ink">기존 레이드에 바로 적용하기 어렵습니다.</mark></span></span></p>
-        <p><span class="kc">그동안 <mark class="reading-pen">공략을 익히며 쌓인 지식을 다시 쓸 자리</mark>가 랜덤 박스입니다.</span> <span class="kc">첫 학습의 외부 공략 의존이나 ‘더 퍼스트’⁠의 정보 비공개를 직접 없애지는 않습니다.</span></p>
+        <p>개발사가 인원 부담을 덜어 온 길은 셋입니다. 싱글 모드(2024)⁠는 동료에게 받던 정보와 동시에 하던 일을 지웠고, 매칭 모드(2026, 그림자 레이드)⁠는 부활 제한과 전멸 판정을 없앴으며, 종언의 잔영(2026)⁠은 기믹을 크게 정리했습니다. 셋 다 파티 안의 역할 판단을 연습시키지는 않아, <mark class="reading-pen">그 자리를 랜덤 박스가 맡습니다.</mark></p>
+        <p>첫 학습의 외부 공략 의존이나 ‘더 퍼스트’⁠의 정보 비공개를 직접 없애지는 않습니다.</p>
       </div></details>
     </section>
 
-    <section class="v-beat" data-step="방향" data-short="익힌 기믹을 새 배치로, 실패하면 그 기믹부터">
-      <h2><span class="kc">익힌 기믹을 <em>새 배치와 순서</em>로 만나고,</span> <span class="kc">실패하면 <em>그 기믹부터</em> 다시 합니다</span></h2>
-      <p class="v-sub"><span class="kc">딜 누적은 빼고,</span> <span class="kc">막이 바뀔 때마다 암전으로 보스의 무대를 갈아 끼웁니다.</span></p>
+    <section class="v-beat" data-step="방향" data-short="역할 판단 여섯 가지를 세 보스의 기믹으로">
+      <h2><span class="kc">세 보스의 기믹으로</span> <span class="kc"><em>역할 판단 여섯 가지</em>를 고루 연습합니다</span></h2>
+      <p class="v-sub"><span class="kc"><span class="kc">기믹마다 주로 시험하는 판단을 하나씩 붙이고,</span> <span class="kc">한 회차가 여러 판단을 거치게 뽑습니다.</span></span> <span class="kc"><span class="kc">역할은 번호가 아니라 가까운 자리,</span> <span class="kc">내 문양,</span> <span class="kc">머리 위 표식 같은 화면 상태로 정해집니다.</span></span></p>
+      <figure class="v-vis"><img class="v-shot zoom dg-paper" src="../assets/f3ca2e70d694664f6dcd26d1.webp" alt="개정본 21쪽 도식. 역할 판단 여섯 가지: 보고 알리기, 빈자리 맡기, 차례 잇기, 채워 주기, 동시에 나누기, 내 상태 읽기. 아래에 싱글 모드의 처리와 랜덤 박스의 비교">
+        <figcaption class="v-cap"><span class="kc">개정본의 역할 판단 도식.</span> <span class="kc"><span class="kc">싱글 모드는 동료에게 받던 정보를 내 아이콘으로 옮기고 동시 과제를 지웠지만,</span> <span class="kc">랜덤 박스는 그 둘을 남깁니다.</span></span></figcaption></figure>
       <div class="v-three dg-stage">
         <figure><img class="v-shot zoom" src="../assets/d5749d16eb5a55eddae34465.webp" alt="어두운 원형 무대 가운데에 스포트라이트를 받은 쿠크세이튼"><figcaption class="v-cap">암전, 스포트라이트</figcaption></figure>
         <figure><img class="v-shot zoom" src="../assets/3b8418a2d9a95a24b6eedfe0.webp" alt="불꽃과 조명이 터지는 서커스 무대에 보스가 등장하는 장면"><figcaption class="v-cap">보스 등장</figcaption></figure>
         <figure><img class="v-shot zoom" src="../assets/44b4fc1efc85c143095c9f00.webp" alt="붉은 막 앞에 홀로 선 보스와 관객 실루엣"><figcaption class="v-cap">보스 단독</figcaption></figure>
       </div>
-      <p class="v-note dg-under"><span class="kc"><span class="kc">〈로스트아크〉 원작의 쿠크세이튼 연출을 캡처한 화면으로,</span> <span class="kc">기획서 26쪽에 넣은 참고 장면입니다.</span></span> <span class="kc">© Smilegate RPG</span></p>
+      <p class="v-note dg-under"><span class="kc"><span class="kc">〈로스트아크〉 원작의 쿠크세이튼 연출을 캡처한 화면으로,</span> <span class="kc">개정본 47쪽에 넣은 참고 장면입니다.</span></span> <span class="kc">막이 바뀔 때마다 이 암전으로 보스의 무대를 갈아 끼웁니다.</span> <span class="kc">© Smilegate RPG</span></p>
       <div class="v-flow dg-flow3" style="--n:3">
         <div><b>딜 누적을 뺀다</b><span>공격 사이클에 쓰던 주의를 전조, 위치, 동료에게 돌립니다.</span></div>
-        <div><b>4인과 변주를 함께 설계</b><span>익힌 규칙은 두고, 위치, 동선, 정보 분포, 순서를 바꿉니다.</span></div>
-        <div><b>그 기믹부터 재시도</b><span>긴 구간을 반복하지 않습니다. 평시에는 시간제한, 점수, 랭킹이 없습니다.</span></div>
+        <div><b>번호 대신 화면 상태</b><span>가까운 자리, 내 문양 색, 머리 위 표식이 역할을 정합니다. 외운 번호 약속 없이도 맞춥니다.</span></div>
+        <div><b>원인을 보고 그 기믹만 다시</b><span>‘검은 구슬이 보스에 닿았습니다’처럼 원인을 보여 주고 그 인스턴스만 다시 합니다. 평시에는 시간제한, 점수, 랭킹이 없습니다.</span></div>
       </div>
       <details class="v-more"><summary>변주가 다시 외울 거리가 되지 않게</summary><div class="in">
-        <p><span class="kc"><span class="kc">바꾸는 것은 배치와 정보 분포,</span> <span class="kc">동료의 대응 상황입니다.</span></span> <span class="kc">이미 배운 신호와 정답의 관계를 새 단서 없이 뒤집지 않습니다.</span></p>
-        <p><span class="kc">카운터 간격은 대응할 수 있는 사람을 남기고,</span> <span class="kc">복합 기믹은 서로 모순되는 안전 행동을 요구하지 않아야 합니다.</span></p>
-        <p><span class="kc"><span class="kc">주간 완료 보상을 제안했지만,</span> <span class="kc"><mark class="reading-ink">보상의 필수성과 소요 시간이 또 하나의 숙제가 되지 않게</mark> 조정해야 합니다.</span></span> <span class="kc"><mark class="reading-pen">강한 변주와 기록 경쟁은 레이드 공백기 이벤트 ‘익스트림’⁠으로 뗐습니다.</mark></span></p>
+        <p><span class="kc"><span class="kc">바꾸는 것은 배치와 정보 분포,</span> <span class="kc">동료의 대응 상황입니다.</span></span> <span class="kc">이미 배운 신호와 정답의 관계를 새 단서 없이 뒤집지 않습니다.</span> <span class="kc">색과 순서를 비트는 변주는 화면에서 대응을 다시 끌어낼 수 있는 기믹(절망의 늪, 석상과 칼, 쿠크를 찾아라)⁠에만 겁니다.</span></p>
+        <p><span class="kc">원작에서 어떤 패턴을 예고하던 연출은 다른 뜻으로 쓰지 않습니다.</span> <span class="kc"><span class="kc">세이튼의 주사위는 카드 속박의 전조라 카드 속박에만 쓰고,</span> <span class="kc">박스는 DJ 쿠크의 카운트다운으로 엽니다.</span></span></p>
+        <p><span class="kc"><span class="kc">주간 완료 보상을 제안했지만,</span> <span class="kc"><mark class="reading-ink">보상의 필수성과 소요 시간이 또 하나의 숙제가 되지 않게</mark> 조정해야 합니다.</span></span> <span class="kc"><mark class="reading-pen">강한 변주와 기록 경쟁은 레이드 공백기 이벤트 ‘익스트림’⁠으로 뗐습니다.</mark> 익스트림에서는 실패를 원작의 광기 게이지로 쌓습니다.</span></p>
       </div></details>
     </section>
 
-    <section class="v-beat" data-step="제안" data-short="박스마다 기믹 2~4개, 순서는 무작위">
-      <h2>박스를 열 때마다 기믹 <em>2~4개</em>가 다른 순서로 나옵니다</h2>
-      <p class="v-sub"><span class="kc">기획서의 규칙대로 박스를 열어 봅니다.</span> <span class="kc">실패하면 그 기믹부터 다시 합니다.</span></p>
+    <section class="v-beat" data-step="제안" data-short="세 막과 앵콜, 막마다 보스 하나">
+      <h2><span class="kc">막마다 박스에서 <em>보스 한 명</em>이 나오고,</span> <span class="kc">마지막은 늘 <em>빙고</em>입니다</span></h2>
+      <p class="v-sub"><span class="kc">개정본의 뽑기 규칙대로 한 회차를 열어 봅니다.</span> <span class="kc">실패하면 원인을 보고 그 기믹부터 다시 합니다.</span></p>
       <div class="v-panel dg-box">
+        <ol class="dg-acts" aria-label="한 회차의 막">
+          <li>1막<b></b></li><li>2막<b></b></li><li>3막<b></b></li><li>앵콜<b>빙고</b></li>
+        </ol>
         <ol class="dg-steps" aria-label="한 막의 진행 단계">
-          <li data-k="dice"><b>주사위</b><span>쿠크세이튼이 던짐</span></li>
-          <li data-k="box"><b>박스</b><span>보스 등장</span></li>
-          <li data-k="dark1"><b>암전</b><span>무대를 보스 지형으로</span></li>
+          <li data-k="count"><b>카운트다운</b><span>DJ 쿠크, 커튼</span></li>
+          <li data-k="box"><b>박스</b><span>보스 한 명 등장</span></li>
+          <li data-k="dark1"><b>암전</b><span>보스의 공간으로</span></li>
           <li data-k="gim"><b>기믹</b><span>2~4개, 순서 무작위</span></li>
-          <li data-k="dark2"><b>암전</b><span>철거하고 새 박스</span></li>
+          <li data-k="dark2"><b>암전</b><span>철거하고 다음 막</span></li>
         </ol>
         <div class="dg-ctl" hidden>
-          <button type="button" class="dg-btn key" data-act="open">박스 열기</button>
+          <button type="button" class="dg-btn key" data-act="open">회차 열기</button>
           <button type="button" class="dg-btn" data-act="next" disabled>다음 단계</button>
           <button type="button" class="dg-btn" data-act="fail" disabled>이 기믹 실패</button>
         </div>
-        <p class="dg-say" aria-live="polite"><span class="kc">기믹 풀 6종입니다.</span> <span class="kc">칩은 그 기믹에 걸 수 있는 변주 축입니다.</span></p>
-        <ul class="dg-pool" aria-label="기믹 풀 6종">
-          <li><span class="dg-ord" aria-hidden="true"></span><b>안밖</b><span class="dg-src">발탄, 암기형</span>
-            <span class="dg-cue">몸이 빛나면 안, 도끼 끝이 빛나면 밖</span>
-            <span class="dg-ax"><i>V1</i><i>V4</i><i>V6</i><s title="암기형에는 규칙을 비트는 변주를 걸지 않습니다">V2, V3 불가</s></span><span class="dg-st"></span></li>
-          <li><span class="dg-ord" aria-hidden="true"></span><b>카운터 돌진</b><span class="dg-src">발탄, 피지컬형</span>
-            <span class="dg-cue">바닥 3연타 뒤 방향 고정</span>
-            <span class="dg-ax"><i>V4</i></span><span class="dg-st"></span></li>
-          <li><span class="dg-ord" aria-hidden="true"></span><b>보접빨핀</b><span class="dg-src">비아키스, 이해형</span>
-            <span class="dg-cue">표식 색 다수결 + 그림자 날개 상태</span>
-            <span class="dg-ax"><i>V1</i><i>V2</i><i>V3</i><i>V4</i><i>V6</i></span><span class="dg-st"></span></li>
-          <li><span class="dg-ord" aria-hidden="true"></span><b>빨강 / 파랑</b><span class="dg-src">발탄, 이해형</span>
-            <span class="dg-cue">보스 버프 창의 색</span>
-            <span class="dg-ax"><i>V2</i></span><span class="dg-st"></span></li>
-          <li><span class="dg-ord" aria-hidden="true"></span><b>강하 대 지형파괴</b><span class="dg-src">발탄, 피지컬 + 이해</span>
-            <span class="dg-cue">같은 점프, 준비 자세의 작은 차이</span>
-            <span class="dg-ax"><i>V4</i></span><span class="dg-st"></span></li>
-          <li><span class="dg-ord" aria-hidden="true"></span><b>중첩</b><span class="dg-src">복합</span>
-            <span class="dg-cue">두 전조가 동시에, 어느 두 기믹인지는 원문에 없음</span>
-            <span class="dg-ax"><i>V5</i></span><span class="dg-st"></span></li>
-        </ul>
+        <p class="dg-say" aria-live="polite"><span class="kc"><span class="kc">세 보스의 기믹 열세 가지와 중첩,</span> <span class="kc">앵콜 빙고입니다.</span></span> <span class="kc">칩은 주로 시험하는 판단과 걸 수 있는 변주 축입니다.</span></p>
+        <ol class="dg-run" aria-label="이번 회차" hidden></ol>
+        <div class="dg-pools">
+          <div class="dg-grp"><p class="dg-gh">발탄 막 <small>발탄의 공간</small></p>
+          <ul class="dg-pool" aria-label="발탄 막 기믹">
+            <li data-id="결속 구슬" data-boss="발탄" data-judge="차례" data-axes="V1,V4,V5,V6" data-fail="같은 색 구슬을 연달아 먹었습니다"><span class="dg-ord" aria-hidden="true"></span><b>결속 구슬</b><span class="dg-src">1관문 30줄, 15줄, 혼합형</span><span class="dg-cue">버프창의 직전 색을 읽고, 다음 색 구슬에 가까운 사람이 잇는다</span><span class="dg-ax"><em class="dg-j j-y">차례 잇기</em><i>V1</i><i>V4</i><i>V5</i><i>V6</i></span><span class="dg-st"></span></li>
+            <li data-id="원혼 구슬" data-boss="발탄" data-judge="동시" data-axes="V1,V4" data-fail="먹지 않은 구슬이 남았습니다"><span class="dg-ord" aria-hidden="true"></span><b>원혼 구슬</b><span class="dg-src">2관문 랜덤, 이해형</span><span class="dg-cue">넷이 구슬을 하나씩 먹고, 보스에 가장 가까운 사람이 카운터까지 맡는다</span><span class="dg-ax"><em class="dg-j j-r">동시에 나누기</em><i>V1</i><i>V4</i></span><span class="dg-st"></span></li>
+            <li data-id="도끼 읽기" data-boss="발탄" data-judge="차례" data-axes="V1,V4" data-fail="세 번째 카운터를 놓쳤습니다"><span class="dg-ord" aria-hidden="true"></span><b>도끼 읽기</b><span class="dg-src">2관문 랜덤, 암기, 이해, 피지컬</span><span class="dg-cue">도끼가 빛나면 바깥, 침묵 없는 3카는 셋이 차례로 카운터</span><span class="dg-ax"><em class="dg-j j-y">차례 잇기</em><i>V1</i><i>V4</i></span><span class="dg-st"></span></li>
+            <li data-id="임포스터와 지형 파괴" data-boss="발탄" data-judge="상태" data-axes="V1,V6" data-fail="지목자의 부채꼴이 숨은 사람의 기둥을 향했습니다"><span class="dg-ord" aria-hidden="true"></span><b>임포스터와 지형 파괴</b><span class="dg-src">2관문 110줄, 88줄, 이해, 피지컬</span><span class="dg-cue">붉은 예고 반대쪽으로 피하고, 지목자가 아닌 셋은 기둥 뒤로</span><span class="dg-ax"><em class="dg-j j-o">내 상태 읽기</em><i>V1</i><i>V6</i></span><span class="dg-st"></span></li>
+            <li data-id="중첩" data-boss="발탄" data-judge="차례" data-axes="V5" data-needs="결속 구슬,도끼 읽기" data-fail="안전 영역 밖의 구슬을 먹었습니다"><span class="dg-ord" aria-hidden="true"></span><b>중첩</b><span class="dg-src">발탄 막 전용, 복합</span><span class="dg-cue">안밖의 안전 영역 안에서 결속 구슬을 잇는다. 둘이 각각 나온 뒤에만</span><span class="dg-ax"><em class="dg-j j-y">차례 잇기</em><i>V5</i></span><span class="dg-st"></span></li>
+          </ul></div>
+          <div class="dg-grp"><p class="dg-gh">비아키스 막 <small>비아키스의 공간</small></p>
+          <ul class="dg-pool" aria-label="비아키스 막 기믹">
+            <li data-id="보접빨핀" data-boss="비아키스" data-judge="보고" data-axes="V1,V4,V6" data-fail="터지는 분신 곁에 없는 사람이 있었습니다"><span class="dg-ord" aria-hidden="true"></span><b>보접빨핀</b><span class="dg-src">1관문 120줄, 혼합형</span><span class="dg-cue">구슬 3개의 다수 색과 분신의 날개를 나눠 보고 알린다</span><span class="dg-ax"><em class="dg-j j-b">보고 알리기</em><i>V1</i><i>V4</i><i>V6</i><s title="외운 색과 순서의 약속은 비틀지 않습니다">V2, V3 불가</s></span><span class="dg-st"></span></li>
+            <li data-id="검빨" data-boss="비아키스" data-judge="채움" data-axes="V1,V4" data-fail="검은 구슬이 보스에 닿았습니다"><span class="dg-ord" aria-hidden="true"></span><b>검빨</b><span class="dg-src">1관문 65줄, 이해, 암기</span><span class="dg-cue">폭발 순서대로 검은 차례만 막고, 남은 한 명이 두 번 나온 분신을 채운다</span><span class="dg-ax"><em class="dg-j j-p">채워 주기</em><i>V1</i><i>V4</i></span><span class="dg-st"></span></li>
+            <li data-id="절망의 늪" data-boss="비아키스" data-judge="상태" data-axes="V1,V2,V6" data-fail="가속과 감속 장판이 겹쳤습니다"><span class="dg-ord" aria-hidden="true"></span><b>절망의 늪</b><span class="dg-src">2관문 170줄, 75줄, 이해형</span><span class="dg-cue">감속 표식을 받은 사람이 바깥에서 보스 쪽으로 다리를 놓는다</span><span class="dg-ax"><em class="dg-j j-o">내 상태 읽기</em><i>V1</i><i>V2</i><i>V6</i></span><span class="dg-st"></span></li>
+            <li data-id="석상과 칼" data-boss="비아키스" data-judge="보고" data-axes="V1,V3" data-fail="석상과 칼이 겹치지 않는 곳에 모였습니다"><span class="dg-ord" aria-hidden="true"></span><b>석상과 칼</b><span class="dg-src">2관문 150~155줄, 이해형</span><span class="dg-cue">둘은 칼만, 둘은 석상만 본다. 서로 알려 겹치는 한 곳에 모인다</span><span class="dg-ax"><em class="dg-j j-b">보고 알리기</em><i>V1</i><i>V3</i></span><span class="dg-st"></span></li>
+          </ul></div>
+          <div class="dg-grp"><p class="dg-gh">광대의 막 <small>쿠크세이튼의 카지노 판</small></p>
+          <ul class="dg-pool" aria-label="광대의 막 기믹">
+            <li data-id="세이튼을 찾아라" data-boss="쿠크세이튼" data-judge="빈자리" data-axes="V1,V4" data-fail="혼자 다른 동작을 한 분신을 보지 않은 사람이 있었습니다"><span class="dg-ord" aria-hidden="true"></span><b>세이튼을 찾아라</b><span class="dg-src">1관문 110줄, 30줄, 이해형</span><span class="dg-cue">가까운 사람이 모서리를 맡아, 혼자 다른 동작을 한 분신을 찾는다</span><span class="dg-ax"><em class="dg-j j-g">빈자리 맡기</em><i>V1</i><i>V4</i></span><span class="dg-st"></span></li>
+            <li data-id="카드 속박" data-boss="쿠크세이튼" data-judge="상태" data-axes="V1,V4" data-fail="자기 문양이 아닌 카드를 맞았습니다"><span class="dg-ord" aria-hidden="true"></span><b>카드 속박</b><span class="dg-src">1관문 세이튼의 주사위, 혼합형</span><span class="dg-cue">주사위와 내 문양으로 내가 자유인인지 감금자인지 안다</span><span class="dg-ax"><em class="dg-j j-o">내 상태 읽기</em><i>V1</i><i>V4</i></span><span class="dg-st"></span></li>
+            <li data-id="쿠크를 찾아라" data-boss="쿠크세이튼" data-judge="보고" data-axes="V1,V3" data-fail="망치 세 번 안에 쿠크를 찾지 못했습니다"><span class="dg-ord" aria-hidden="true"></span><b>쿠크를 찾아라</b><span class="dg-src">2관문 95줄, 25줄, 이해형</span><span class="dg-cue">뒤집힌 카드를 함께 보고 망치를 떨굴 다음 자리를 정한다</span><span class="dg-ax"><em class="dg-j j-b">보고 알리기</em><i>V1</i><i>V3</i></span><span class="dg-st"></span></li>
+            <li data-id="카드 미로" data-boss="쿠크세이튼" data-judge="보고" data-axes="V1,V6" data-fail="2분 30초 안에 문양을 완성하지 못했습니다"><span class="dg-ord" aria-hidden="true"></span><b>카드 미로</b><span class="dg-src">2관문 80줄, 이해형</span><span class="dg-cue">석상을 먼저 부순 한 명이 지도를 보고 셋에게 길을 부른다</span><span class="dg-ax"><em class="dg-j j-b">보고 알리기</em><i>V1</i><i>V6</i></span><span class="dg-st"></span></li>
+            <li data-id="칼날 처형식" data-boss="쿠크세이튼" data-judge="동시" data-axes="V4" data-fail="두 레버 가운데 하나를 당기지 못했습니다"><span class="dg-ord" aria-hidden="true"></span><b>칼날 처형식</b><span class="dg-src">3관문 155, 125, 80, 55줄, 이해, 피지컬</span><span class="dg-cue">안에 하나, 갇힌 하나, 레버로 구출하는 둘이 동시에 움직인다</span><span class="dg-ax"><em class="dg-j j-r">동시에 나누기</em><i>V4</i></span><span class="dg-st"></span></li>
+          </ul></div>
+          <div class="dg-grp dg-enc"><p class="dg-gh">앵콜 <small>쿠크세이튼의 빙고</small></p>
+          <ul class="dg-pool" aria-label="앵콜 기믹">
+            <li data-id="빙고" data-boss="앵콜" data-judge="보고,상태,차례" data-axes="V1" data-fail="세 번째 폭탄에 줄이 완성되지 않았습니다"><span class="dg-ord" aria-hidden="true"></span><b>빙고</b><span class="dg-src">3관문 앵콜, 매 회차 마지막</span><span class="dg-cue">폭탄을 받은 사람이 칸을 고르고 나머지가 수를 제안한다. 평시 목표 2줄</span><span class="dg-ax"><em class="dg-j j-b">보고 알리기</em><em class="dg-j j-o">내 상태 읽기</em><em class="dg-j j-y">차례 잇기</em><i>V1</i></span><span class="dg-st"></span></li>
+          </ul></div>
+        </div>
         <dl class="dg-axes" aria-label="변주 축과 그 변주가 깨뜨리는 외운 답">
           <div><dt>V1 공간</dt><dd>“3시로 가”</dd></div>
           <div><dt>V2 색, 기호</dt><dd>“보라 먼저”</dd></div>
@@ -474,20 +514,21 @@ img.zoom{cursor:zoom-in}
         </dl>
       </div>
       <details class="v-more"><summary>뽑는 규칙</summary><div class="in">
-        <p><span class="kc">따옴표는 그 변주가 깨뜨리는 외운 답입니다(기획서 6.2 표).</span> <span class="kc"><span class="kc">기획서는 박스마다 보스 한 명을 두었지만,</span> <span class="kc">지금의 기믹 풀(발탄 4, 비아키스 1, 복합 1)⁠로는 보스별로 2~4개를 채울 수 없어 이 시뮬레이션은 6종 전체에서 뽑습니다.</span></span></p>
+        <p><span class="kc"><span class="kc">같은 보스가 연달아 나오지 않고,</span> <span class="kc">막마다 기믹은 2~4개,</span> <span class="kc">세 막의 합계는 8~12개입니다.</span></span> <span class="kc"><span class="kc">같은 주 판단이 연달아 나오지 않게 순서를 정하고,</span> <span class="kc">회차 전체에서 여섯 판단 가운데 넷 이상이 나오게 합니다.</span></span></p>
+        <p><span class="kc"><span class="kc">같은 보스가 다시 나오면 앞 막에 나오지 않은 기믹부터 뽑고,</span> <span class="kc">다시 나오는 기믹은 다른 변주 축으로 냅니다.</span></span> <span class="kc">중첩(결속 구슬과 안밖)⁠은 같은 회차에서 둘이 각각 한 번씩 나온 뒤에만 나옵니다.</span> <span class="kc">따옴표는 그 변주가 깨뜨리는 외운 답입니다(개정본 6.3 표).</span></p>
       </div></details>
     </section>
 
-    <section class="v-beat" data-step="다듬기" data-short="초안에서 최종본으로, 판단 세 가지를 고침">
-      <h2><span class="kc">초안에서 최종본으로 고치며,</span> <span class="kc"><em>판단 세 가지</em>를 바꿨습니다</span></h2>
-      <p class="v-sub"><span class="kc">연습장과 부딪히는 경쟁 장치,</span> <span class="kc">잘못 줄인 원작 규칙,</span> <span class="kc">원작에서 확인되지 않은 기믹을 덜어냈습니다.</span></p>
-      <div class="v-panel dg-fix" id="dgfix" data-v="b">
-        <div class="v-seg" data-for="dgfix"><button type="button" data-v="a">운영</button><button type="button" data-v="b">보접빨핀</button><button type="button" data-v="c">기믹 풀</button></div>
+    <section class="v-beat" data-step="다듬기" data-short="초안에서 개정본까지, 판단 네 가지를 고침">
+      <h2><span class="kc">초안에서 개정본까지 고치며,</span> <span class="kc"><em>판단 네 가지</em>를 바꿨습니다</span></h2>
+      <p class="v-sub"><span class="kc">연습장과 부딪히는 경쟁 장치와 잘못 줄인 원작 규칙은 제출 전에,</span> <span class="kc">원작과 다른 판정 단서와 좁은 기믹 풀은 2026년 12월 개정에서 고쳤습니다.</span></p>
+      <div class="v-panel dg-fix" id="dgfix" data-v="c">
+        <div class="v-seg" data-for="dgfix"><button type="button" data-v="a">운영</button><button type="button" data-v="b">보접빨핀</button><button type="button" data-v="c">판정 단서</button><button type="button" data-v="d">기믹 풀</button></div>
 
         <div class="dg-fx" data-show="a">
           <div class="dg-was"><p class="dg-k">초안</p><p>제한 시간 안에 점수를 쌓는 ‘단체 줄넘기’</p>
             <ul class="dg-tags"><li class="x">제한 시간</li><li class="x">공유 콤보</li><li class="x">주간 랭킹</li></ul></div>
-          <div class="dg-now"><p class="dg-k">최종본</p><p><span class="kc">평시는 클리어만 남기고,</span> <span class="kc">랭킹은 공백기 이벤트로</span></p>
+          <div class="dg-now"><p class="dg-k">제출본(2026.07)⁠부터</p><p><span class="kc">평시는 클리어만 남기고,</span> <span class="kc">랭킹은 공백기 이벤트로</span></p>
             <ul class="dg-tags"><li class="on">기믹 단위 재시도</li><li>랭킹은 ‘익스트림’에서만</li></ul></div>
           <p class="dg-why1"><span class="kc">평시의 목적은 모르는 동료에게 설명하며 맞추는 연습장인데,</span> <span class="kc">시간과 순위가 그 여유를 빼앗았습니다.</span></p>
         </div>
@@ -495,30 +536,42 @@ img.zoom{cursor:zoom-in}
         <div class="dg-fx" data-show="b">
           <figure class="dg-was"><p class="dg-k">초안, 같은 색 찾기</p><img class="zoom" src="../assets/6cef4497ac257f3a9420f2fe.webp" alt="기획서의 V6 공간 변주 도식. 보라 징표를 받으면 보라 안전지대로 간다고 그려져 있다.">
             <figcaption>‘내 징표 색 = 가야 할 날개 색’⁠으로 줄인 도식입니다.</figcaption></figure>
-          <div class="dg-now"><p class="dg-k"><span class="kc">최종본,</span> <span class="kc">다수 색 + 날개 상태</span></p><p><span class="kc"><mark class="reading-pen">표식 색의 다수결(3 대 2)⁠과 그림자 날개 상태를 함께 알아야</mark> 이동 순서가 나옵니다.</span> <span class="kc"><span class="kc">보라가 많으면 접은 날개부터,</span> <span class="kc">빨강이 많으면 핀 날개부터입니다.</span></span></p></div>
+          <figure class="dg-now"><p class="dg-k"><span class="kc">제출본과 개정본,</span> <span class="kc">다수 색 + 날개 상태</span></p><img class="zoom" src="../assets/cbb9dab40980d9da709f1483.webp" alt="개정본 39쪽 도식. 구슬 3개로 줄인 4인 보접빨핀의 한 장면. 네 명이 구슬을 먹고 분신의 날개를 나눠 확인한다.">
+            <figcaption><span class="kc">표식 색의 다수결과 그림자 날개 상태를 함께 알아야 분신이 터지는 순서가 나옵니다.</span> <span class="kc"><span class="kc">개정본은 4인 판을 구슬 3개(2 대 1)⁠로 줄이고,</span> <span class="kc">원작 간격을 지켜 정찰을 남겼습니다.</span></span></figcaption></figure>
           <p class="dg-why1"><span class="kc">원작 규칙은 실제 화면과 대조한 뒤에 도식으로 옮깁니다.</span> <span class="kc">이 순서를 지키지 않아 틀린 도식을 그렸습니다.</span></p>
         </div>
 
         <div class="dg-fx" data-show="c">
-          <div class="dg-was"><p class="dg-k">초안, 7종</p>
-            <ul class="dg-tags"><li>안밖</li><li>카운터 돌진</li><li>보접빨핀</li><li>빨강 / 파랑</li><li>강하 대 지형파괴</li><li>중첩</li><li class="x">검빨 구슬</li></ul></div>
-          <div class="dg-now"><p class="dg-k">최종본, 6종</p><p><span class="kc">검빨 구슬을 빼고,</span> <span class="kc">보접빨핀에서 V5를 뺐습니다.</span></p></div>
-          <p class="dg-why1"><span class="kc">초안에 검빨 구슬은 ‘원전 세부 신뢰도가 낮다’⁠고 적어 두었습니다.</span> <span class="kc"><span class="kc"><mark class="reading-ink">원작에서 확인되지 않은 규칙을 섞으면,</mark></span><mark class="reading-ink"> </mark><span class="kc"><mark class="reading-ink">변주가 원작과 다른 답을 가르칩니다.</mark></span></span></p>
+          <div class="dg-was"><p class="dg-k">제출본(2026.07)</p><p>판정 단서 일부를 한 출처나 기억에 기대 적었습니다.</p>
+            <ul class="dg-tags"><li class="x">몸이 빛나면 안쪽</li><li class="x">바닥 3연타 뒤 카운터</li><li class="x">강하 대 지형파괴, 같은 점프</li><li class="x">소리로만 푸는 ‘환영의 검’</li><li class="x">분신 위치 족보</li></ul></div>
+          <div class="dg-now"><p class="dg-k">개정본(2026.12)</p><p>출처 두 곳 이상에서 확인한 문장으로 바꿨습니다.</p>
+            <ul class="dg-tags"><li class="on">도끼가 빛나면 바깥</li><li class="on">두 번 구른 직후 카운터</li><li class="on">지형 파괴는 붉은 예고</li><li class="on">석상과 칼</li><li class="on">구슬 족보, 날개는 무작위</li></ul></div>
+          <p class="dg-why1"><span class="kc">규칙을 다시 익히게 하는 던전이 틀린 규칙을 가르치면 안 됩니다.</span> <span class="kc"><mark class="reading-pen">판정 단서는 확인된 원작 문장으로만 쓰고,</mark> 출처마다 다른 값은 던전에서 정한 값으로 밝혔습니다.</span></p>
+        </div>
+
+        <div class="dg-fx" data-show="d">
+          <div class="dg-was"><p class="dg-k">제출본(2026.07), 6종</p>
+            <ul class="dg-tags"><li>안밖</li><li>카운터 돌진</li><li>보접빨핀</li><li>빨강 / 파랑</li><li>강하 대 지형파괴</li><li>중첩</li></ul>
+            <p><span class="kc">초안의 검빨 구슬은 확인하지 못해 뺐고,</span> <span class="kc">풀이 발탄에 몰려 박스마다 보스 한 명이라는 규칙을 채우기 어려웠습니다.</span></p></div>
+          <div class="dg-now"><p class="dg-k">개정본(2026.12), 13종과 앵콜</p>
+            <ul class="dg-tags"><li>결속 구슬</li><li>원혼 구슬</li><li>도끼 읽기</li><li>임포스터와 지형 파괴</li><li>보접빨핀</li><li class="on">검빨</li><li>절망의 늪</li><li>석상과 칼</li><li>세이튼을 찾아라</li><li>카드 속박</li><li>쿠크를 찾아라</li><li>카드 미로</li><li>칼날 처형식</li><li>앵콜 빙고</li></ul></div>
+          <p class="dg-why1"><span class="kc"><span class="kc">검빨은 비아키스 1관문 65줄 패턴으로 실재를 확인해 다시 넣었고,</span> <span class="kc">역할 판단 여섯 가지를 고루 시험하도록 세 보스로 넓혔습니다.</span></span> <span class="kc"><mark class="reading-ink">원작에서 확인되지 않은 규칙을 섞으면 변주가 원작과 다른 답을 가르친다는 기준은 그대로입니다.</mark></span></p>
         </div>
       </div>
     </section>
 
-    <section class="v-beat" data-step="결과" data-short="29쪽 기획서, 구현한다면 확인할 것">
-      <h2>평가 과제로 <em>29쪽 기획서</em>를 냈습니다</h2>
-      <p class="v-sub">기획서 원문은 <a href="../docs/쿠크세이튼의_랜덤박스_기획서.pdf" target="_blank" rel="noopener">PDF로 열어 볼 수 있습니다 ↗</a> 아래 표는 구현한다면 플레이로 확인할 것입니다.</p>
+    <section class="v-beat" data-step="결과" data-short="개정본 55쪽, 구현한다면 확인할 것">
+      <h2><span class="kc">평가 과제로 29쪽 기획서를 냈고,</span> <span class="kc"><em>55쪽 개정본</em>으로 다시 썼습니다</span></h2>
+      <p class="v-sub">개정본은 <a href="../docs/쿠크세이튼의_랜덤박스_기획서.pdf" target="_blank" rel="noopener">PDF로 열어 볼 수 있습니다 ↗</a> 아래 표는 구현한다면 플레이로 확인할 것입니다.</p>
       <div class="v-three dg-pages">
-        <figure><img class="v-shot zoom" src="../assets/379f7525b6ed79947b1534dd.webp" alt="기획서 1쪽. 로스트아크 신규 던전 기획서, 쿠크세이튼의 랜덤 박스"></figure>
-        <figure><img class="v-shot zoom" src="../assets/581b7a4cab14030760258f63.webp" alt="기획서 22쪽. 기믹 풀과 한 판 구성 표"></figure>
-        <figure><img class="v-shot zoom" src="../assets/61cec80c868ed401124eb4fd.webp" alt="기획서 29쪽. 정직한 한계"></figure>
+        <figure><img class="v-shot zoom" src="../assets/e094afa7d8103e59b3ef4ce0.webp" alt="개정본 1쪽. 로스트아크 신규 던전 기획서, 쿠크세이튼의 랜덤 박스"></figure>
+        <figure><img class="v-shot zoom" src="../assets/8ad655ea9e381f40bcc405ba.webp" alt="개정본 31쪽. 기믹 풀 표"></figure>
+        <figure><img class="v-shot zoom" src="../assets/761a6030b194cf140c42f697.webp" alt="개정본 51쪽. 정직한 한계"></figure>
       </div>
       <div class="dg-check" role="table" aria-label="구현한다면 확인할 것">
         <div class="r h" role="row"><span role="columnheader">설계 의도</span><span role="columnheader">확인할 플레이</span><span role="columnheader">어긋나면 고칠 것</span></div>
         <div class="r" role="row"><b role="cell">역할을 스스로 고르는가</b><span role="cell">같은 사람이 늘 이끌지 않고, 상황에 따라 분담이 바뀌는가</span><span role="cell">정보, 업무의 분포, 겸업과 보완의 여유</span></div>
+        <div class="r" role="row"><b role="cell">판단을 고루 거치는가</b><span role="cell">한 회차에서 여러 판단이 나오고, 특정 판단만 되풀이되지 않는가</span><span role="cell">기믹별 주 판단 배정, 뽑기 규칙</span></div>
         <div class="r" role="row"><b role="cell">익힌 지식을 다시 쓰는가</b><span role="cell">배운 규칙으로 새 배치를 풀고, 실패 이유를 설명하는가</span><span role="cell">변주 폭, 대응 단서, 결과 피드백</span></div>
         <div class="r" role="row"><b role="cell">협동할 여유가 있는가</b><span role="cell">재시도할 때 비난보다 설명과 다른 시도가 늘어나는가</span><span role="cell">실패 손실, 대응 시간, 보상 압박</span></div>
       </div>
@@ -598,63 +651,145 @@ img.zoom{cursor:zoom-in}
   }
 })();
 
-/* 쿠크세이튼의 랜덤 박스, 박스 열기 시뮬레이션 (원기획서 P02 [160]~[164], [176], [193]~[228], v41 modules/dungeon을 옮김) */
+/* 쿠크세이튼의 랜덤 박스, 한 회차 열기 시뮬레이션(개정본 2026.12의 6.5 뽑기 규칙과 8장 기믹 풀) */
+// <drawRun>
+function drawRun(pool, rng){
+  var R=rng||Math.random, BOSS=['발탄','비아키스','쿠크세이튼'];
+  function rnd(n){return Math.floor(R()*n);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function perms(a){if(a.length<2)return [a.slice()];var out=[];a.forEach(function(x,i){perms(a.slice(0,i).concat(a.slice(i+1))).forEach(function(p){out.push([x].concat(p));});});return out;}
+  function j0(p){return p.judge[0];}
+  function has(list,id){return list.some(function(p){return p.id===id;});}
+  var enc=pool.filter(function(p){return p.boss==='앵콜';})[0];
+  for(var t=0;t<500;t++){
+    var bosses=[BOSS[rnd(3)]];
+    while(bosses.length<3){var b=BOSS[rnd(3)];if(b!==bosses[bosses.length-1])bosses.push(b);}
+    var counts=[2+rnd(3),2+rnd(3),2+rnd(3)], sum=counts[0]+counts[1]+counts[2];
+    if(sum<8||sum>12) continue;
+    var seen={}, lastAxis={}, acts=[], prev=null, kinds={}, ok=true;
+    for(var a=0;a<3;a++){
+      var mine=pool.filter(function(p){return p.boss===bosses[a];});
+      var solo=mine.filter(function(p){return !p.needs;});
+      var chosen=shuffle(solo.filter(function(p){return !seen[p.id];})).concat(shuffle(solo.filter(function(p){return seen[p.id];}))).slice(0,counts[a]);
+      mine.filter(function(p){return p.needs;}).forEach(function(c){
+        if(chosen.length<3||R()<.5) return;
+        if(!c.needs.every(function(n){return seen[n]||has(chosen,n);})) return;
+        for(var k=chosen.length-1;k>=0;k--) if(c.needs.indexOf(chosen[k].id)<0){chosen[k]=c;return;}
+      });
+      var order=null, cands=shuffle(perms(chosen));
+      for(var q=0;q<cands.length&&!order;q++){
+        var o=cands[q], good=true, pj=prev, done={};
+        for(var key in seen) done[key]=true;
+        for(var r=0;r<o.length&&good;r++){
+          if(pj!==null&&j0(o[r])===pj) good=false;
+          if(o[r].needs&&!o[r].needs.every(function(n){return done[n];})) good=false;
+          done[o[r].id]=true; pj=j0(o[r]);
+        }
+        if(good) order=o;
+      }
+      if(!order){ok=false;break;}
+      acts.push({boss:bosses[a],picks:order.map(function(p){
+        var ax=p.axes.filter(function(x){return p.needs?x==='V5':x!=='V5';}), again=!!seen[p.id];
+        if(again&&ax.length>1) ax=ax.filter(function(x){return x!==lastAxis[p.id];});
+        var axis=ax[rnd(ax.length)];
+        seen[p.id]=true; lastAxis[p.id]=axis; kinds[j0(p)]=true;
+        return {id:p.id,axis:axis,again:again};
+      })});
+      prev=j0(order[order.length-1]);
+    }
+    if(!ok||Object.keys(kinds).length<4) continue;
+    return {acts:acts,encore:enc?{id:enc.id,axis:enc.axes[rnd(enc.axes.length)]}:null};
+  }
+  return null;
+}
+// </drawRun>
 (function(){
   var root=document.querySelector('.dg-box');
-  if(!root) return;
-  var ctl=root.querySelector('.dg-ctl'), say=root.querySelector('.dg-say'), pool=root.querySelector('.dg-pool');
-  var items=[].slice.call(pool.querySelectorAll('li')), flow={};
-  [].forEach.call(root.querySelectorAll('.dg-steps li'),function(li){flow[li.getAttribute('data-k')]=li;});
+  if(!root||typeof drawRun!=='function') return;
+  var ctl=root.querySelector('.dg-ctl'), say=root.querySelector('.dg-say'), runEl=root.querySelector('.dg-run');
+  var cards=[].slice.call(root.querySelectorAll('.dg-pool li[data-id]'));
+  var JN={'보고':'보고 알리기','빈자리':'빈자리 맡기','차례':'차례 잇기','채움':'채워 주기','동시':'동시에 나누기','상태':'내 상태 읽기'};
+  var JC={'보고':'j-b','빈자리':'j-g','차례':'j-y','채움':'j-p','동시':'j-r','상태':'j-o'};
+  var WHO={'발탄':'발탄이','비아키스':'비아키스가','쿠크세이튼':'세이튼이 직접'};
+  var SPACE={'발탄':'발탄의 공간','비아키스':'비아키스의 공간','쿠크세이튼':'쿠크세이튼의 카지노 판'};
+  var pool=cards.map(function(li){return {id:li.getAttribute('data-id'),boss:li.getAttribute('data-boss'),judge:li.getAttribute('data-judge').split(','),axes:li.getAttribute('data-axes').split(','),needs:li.hasAttribute('data-needs')?li.getAttribute('data-needs').split(','):null,fail:li.getAttribute('data-fail'),el:li};});
+  var byId={}; pool.forEach(function(p){byId[p.id]=p;});
+  var flow={}; [].forEach.call(root.querySelectorAll('.dg-steps li'),function(li){flow[li.getAttribute('data-k')]=li;});
+  var actEls=[].slice.call(root.querySelectorAll('.dg-acts li'));
   var bOpen=ctl.querySelector('[data-act="open"]'), bNext=ctl.querySelector('[data-act="next"]'), bFail=ctl.querySelector('[data-act="fail"]');
   ctl.hidden=false;
-  say.textContent='‘박스 열기’를 누르면 풀 6종에서 이번 막의 기믹을 뽑습니다.';
+  say.textContent='‘회차 열기’를 누르면 개정본의 뽑기 규칙대로 세 막과 앵콜을 뽑습니다.';
+  var run=null, steps=[], idx=-1, tries={}, retries=0, total=0;
 
-  var steps=[], idx=-1, picks=[], tries={};
-  function nameOf(li){return li.querySelector('b').textContent;}
-  function axesOf(li){return [].map.call(li.querySelectorAll('.dg-ax i:not(.cut)'),function(i){return i.textContent;}).join(', ');}
-  function setFlow(k){Object.keys(flow).forEach(function(key){flow[key].classList.toggle('on',key===k);});}
   function status(li,t){li.querySelector('.dg-st').textContent=t;}
-  function isG(s){return s.charAt(0)==='g';}
+  function setFlow(k){Object.keys(flow).forEach(function(key){flow[key].classList.toggle('on',key===k);});}
+  function chip(text,j){var s=document.createElement('span'); s.className='dg-j '+(JC[j]||''); s.textContent=text; return s;}
+  function isG(s){return s&&(s.k==='g'||s.k==='enc');}
 
   function open(){
-    var order=items.slice();
-    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)), t=order[i]; order[i]=order[j]; order[j]=t;}
-    var n=2+Math.floor(Math.random()*3);
-    picks=order.slice(0,n); tries={};
-    items.forEach(function(li){li.classList.remove('pick','now','done'); status(li,''); li.querySelector('.dg-ord').textContent='';});
-    picks.forEach(function(li,k){li.classList.add('pick'); li.querySelector('.dg-ord').textContent=String(k+1);});
-    pool.classList.add('drawn');
-    steps=['dice','box','dark1']; picks.forEach(function(li,k){steps.push('g'+k);}); steps.push('dark2');
+    run=drawRun(pool);
+    if(!run){say.textContent='규칙을 만족하는 회차를 찾지 못했습니다. 다시 눌러 주세요.'; return;}
+    steps=[]; tries={}; retries=0; total=0;
+    run.acts.forEach(function(act,a){
+      steps.push({k:'count',a:a},{k:'box',a:a},{k:'dark1',a:a});
+      act.picks.forEach(function(pk){total++; pk.no=total; steps.push({k:'g',a:a,pk:pk});});
+      steps.push({k:'dark2',a:a});
+    });
+    if(run.encore) steps.push({k:'enc',a:3,pk:run.encore});
+    steps.push({k:'end',a:3});
+    cards.forEach(function(li){li.classList.remove('pick','now','done'); li.querySelector('.dg-ord').textContent=''; status(li,'');});
+    steps.forEach(function(s){
+      if(!isG(s)) return;
+      var li=byId[s.pk.id].el, o=li.querySelector('.dg-ord'), n=s.k==='enc'?'앵콜':String(s.pk.no);
+      li.classList.add('pick'); o.textContent=o.textContent?o.textContent+', '+n:n;
+    });
+    root.classList.add('drawn');
+    actEls.forEach(function(el,i){el.querySelector('b').textContent=i<3?run.acts[i].boss:'빙고';});
+    runEl.textContent='';
+    run.acts.forEach(function(act,a){
+      var li=document.createElement('li'), h=document.createElement('b');
+      h.textContent=(a+1)+'막 '+act.boss; li.appendChild(h);
+      act.picks.forEach(function(pk){li.appendChild(chip(pk.no+' '+pk.id+' '+pk.axis+(pk.again?', 다른 변주':''),byId[pk.id].judge[0]));});
+      runEl.appendChild(li);
+    });
+    if(run.encore){var le=document.createElement('li'), he=document.createElement('b'); he.textContent='앵콜'; le.appendChild(he); le.appendChild(chip('빙고 '+run.encore.axis,'보고')); runEl.appendChild(le);}
+    runEl.hidden=false;
     idx=0; render();
-    say.textContent='주사위를 던졌습니다. 이번 막은 기믹 '+n+'개, 순서는 '+picks.map(nameOf).join(' → ')+'입니다.';
-    bOpen.textContent='박스 다시 열기';
+    say.textContent='세 막의 보스는 '+run.acts.map(function(x){return x.boss;}).join(', ')+'입니다. 기믹 '+total+'개 뒤에 앵콜 빙고가 옵니다. 칩 색은 주 판단이며, 같은 색이 이웃하지 않게 뽑았습니다.';
+    bOpen.textContent='회차 다시 열기';
   }
   function render(){
-    var s=steps[idx], g=isG(s)?+s.slice(1):-1;
-    setFlow(isG(s)?'gim':s);
-    picks.forEach(function(li,k){li.classList.toggle('now',k===g);});
+    var s=steps[idx];
+    actEls.forEach(function(el,i){el.classList.toggle('on',i===s.a&&s.k!=='end'); el.classList.toggle('done',i<s.a||s.k==='end');});
+    setFlow(s.k==='g'?'gim':(s.k==='enc'||s.k==='end')?'':s.k);
+    cards.forEach(function(li){li.classList.remove('now');});
+    if(isG(s)) byId[s.pk.id].el.classList.add('now');
     bNext.disabled=idx>=steps.length-1;
-    bFail.disabled=g<0;
+    bFail.disabled=!isG(s);
   }
   function next(){
     if(idx<0||idx>=steps.length-1) return;
     var prev=steps[idx];
-    if(isG(prev)){var pk=+prev.slice(1), pl=picks[pk]; pl.classList.add('done'); status(pl,tries[pk]?'통과, 재시도 '+tries[pk]+'회':'통과');}
+    if(isG(prev)){var pl=byId[prev.pk.id].el; pl.classList.add('done'); status(pl,tries[idx]?'통과, 재시도 '+tries[idx]+'회':'통과');}
     idx++; render();
-    var s=steps[idx];
-    if(s==='box') say.textContent='박스에서 보스가 튀어나옵니다.';
-    else if(s==='dark1') say.textContent='암전. 그동안 무대가 그 보스의 지형으로 바뀝니다.';
-    else if(s==='dark2') say.textContent='막이 끝났습니다. 다시 암전하고 무대를 걷어 새 박스로 갑니다.';
-    else{var k=+s.slice(1), li=picks[k];
-      say.textContent='기믹 '+(k+1)+' / '+picks.length+', '+nameOf(li)+', 걸 수 있는 변주 '+axesOf(li);
-      status(li,'진행 중');}
+    var s=steps[idx], act=run.acts[s.a];
+    if(s.k==='count') say.textContent=(s.a+1)+'막. DJ 쿠크가 카운트다운을 하고 커튼이 내려옵니다.';
+    else if(s.k==='box') say.textContent='랜덤 박스에서 '+WHO[act.boss]+' 튀어나옵니다.'+(act.boss==='쿠크세이튼'?' 광대의 막입니다.':'');
+    else if(s.k==='dark1') say.textContent='암전. 그동안 무대가 '+SPACE[act.boss]+'으로 바뀝니다.';
+    else if(s.k==='dark2') say.textContent=(s.a+1)+'막이 끝났습니다. 다시 암전하고 무대를 철거합니다.';
+    else if(s.k==='enc') say.textContent='앵콜. 쿠크세이튼의 빙고입니다. 폭탄을 받은 사람이 칸을 고르고, 평시 목표는 2줄입니다.';
+    else if(s.k==='end'){var kinds={}; run.acts.forEach(function(x){x.picks.forEach(function(pk){kinds[byId[pk.id].judge[0]]=1;});});
+      say.textContent='회차를 마쳤습니다. 기믹 '+total+'개와 앵콜, 재시도 '+retries+'회, 나온 주 판단 '+Object.keys(kinds).length+'가지입니다.';}
+    else{var p=byId[s.pk.id];
+      say.textContent='기믹 '+s.pk.no+' / '+total+', '+p.id+', 변주 '+s.pk.axis+(s.pk.again?'(앞 막과 다른 변주)':'')+'. 주로 시험하는 판단은 '+JN[p.judge[0]]+'입니다.';
+      status(p.el,'진행 중');}
   }
   function fail(){
-    var s=steps[idx]; if(!s||!isG(s)) return;
-    var k=+s.slice(1), li=picks[k];
-    tries[k]=(tries[k]||0)+1;
-    status(li,'실패 '+tries[k]+'회, 이 기믹부터 다시');
-    say.textContent='실패해도 막 처음으로 돌아가지 않습니다. ‘'+nameOf(li)+'’부터 다시 합니다(재시도 '+tries[k]+'회).';
+    var s=steps[idx]; if(!isG(s)) return;
+    var p=byId[s.pk.id];
+    tries[idx]=(tries[idx]||0)+1; retries++;
+    status(p.el,'실패 '+tries[idx]+'회, 이 기믹부터 다시');
+    say.textContent='원인 표시: “'+p.fail+'.” 막 처음으로 돌아가지 않고 ‘'+p.id+'’부터 다시 합니다(재시도 '+tries[idx]+'회).';
   }
   bOpen.addEventListener('click',open);
   bNext.addEventListener('click',next);
