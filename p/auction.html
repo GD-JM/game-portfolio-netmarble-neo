@@ -9,9 +9,6 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23111111'/><circle cx='8' cy='8' r='4.5' fill='%23ffffff'/></svg>">
 <style>
 /* v42 · 여러 권 공용 서식. 한 권 = 한 프로젝트 = 기획력 하나. 기본은 어둡게, 밝게로 바꿀 수 있음 */
-@font-face{font-family:SUIT;src:url('../assets/7a1971b4e54d6d797f105f2d.woff2') format('woff2');font-weight:400 500;font-display:swap}
-@font-face{font-family:SUIT;src:url('../assets/044e7df5d44e38ea371e9d80.woff2') format('woff2');font-weight:600 700;font-display:swap}
-@font-face{font-family:SUIT;src:url('../assets/a48987d6336e253c148243fd.woff2') format('woff2');font-weight:800 900;font-display:swap}
 @font-face{font-family:Arrows;src:local('Segoe UI'),local('Segoe UI Symbol'),local('Apple SD Gothic Neo'),local('Malgun Gothic');unicode-range:U+2190-21FF}
 
 :root,[data-theme="dark"]{
@@ -40,7 +37,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 Arrows,SUIT,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
   -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 img,video{max-width:100%;display:block}
 a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--pc) 70%,transparent)}
@@ -51,10 +48,10 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 /* 위 띠 */
 .v-top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:14px;height:56px;padding:0 clamp(16px,4vw,40px);
   background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-.v-top .home{font:800 15px/1 Arrows,SUIT,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.v-top .home{font:800 15px/1 "Pretendard Variable",sans-serif;text-decoration:none;letter-spacing:-.01em}
 .v-top .home b{color:var(--pc)}
 .v-top .now{font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.v-top button,.v-top a.btn{appearance:none;font:700 13px/1 Arrows,SUIT,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.v-top button,.v-top a.btn{appearance:none;font:700 13px/1 "Pretendard Variable",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .v-top button:hover,.v-top a.btn:hover{border-color:var(--ink-3)}
 .v-prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--pc)}
 
@@ -62,23 +59,23 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;padding:120px clamp(16px,6vw,72px) clamp(40px,7vh,80px);
   background:var(--shade),var(--bg-img,none) center/cover no-repeat;color:#f6f5f1;isolation:isolate}
 .v-hero .in{max-width:1080px;width:100%}
-.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 Arrows,SUIT,sans-serif;color:#e9e8e3;margin:0 0 22px}
+.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 "Pretendard Variable",sans-serif;color:#e9e8e3;margin:0 0 22px}
 .v-hero .kind i{width:28px;height:3px;background:var(--pc);display:inline-block}
-.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 Arrows,SUIT,sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
+.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 "Pretendard Variable",sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
 .v-hero .lead{font-size:clamp(16px,1.6vw,20px);line-height:1.7;max-width:40em;color:#dedcd5;margin:0 0 34px}
 .v-facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.22)}
 .v-facts div{min-width:0}
 .v-facts dt{font-size:12.5px;color:#b9b8b2;margin:0 0 4px}
-.v-facts dd{margin:0;font:800 17px/1.35 Arrows,SUIT,sans-serif;color:#fff}
+.v-facts dd{margin:0;font:800 17px/1.35 "Pretendard Variable",sans-serif;color:#fff}
 
 /* 본문: 왼쪽 논지 줄 + 오른쪽 장면 */
 .v-wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .v-spine{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:40px 0 24px}
-.v-spine p{font:800 12.5px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-3);margin:0 0 14px}
+.v-spine p{font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3);margin:0 0 14px}
 .v-spine ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
 .v-spine li a{display:block;padding:9px 0 9px 16px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--ink-3);transition:color .2s,border-color .2s}
-.v-spine li a span{display:block;font:800 11.5px/1.3 Arrows,SUIT,sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
-.v-spine li a b{display:block;font:700 13.5px/1.45 Arrows,SUIT,sans-serif}
+.v-spine li a span{display:block;font:800 11.5px/1.3 "Pretendard Variable",sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
+.v-spine li a b{display:block;font:700 13.5px/1.45 "Pretendard Variable",sans-serif}
 .v-spine li a:hover{color:var(--ink)}
 .v-spine li a[aria-current]{color:var(--ink);border-left-color:var(--pc)}
 .v-main{min-width:0}
@@ -86,7 +83,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-beat{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft);scroll-margin-top:60px}
 .v-beat:first-child{border-top:0}
 .v-step{display:none}
-.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 Arrows,SUIT,sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
+.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 "Pretendard Variable",sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
 .v-beat h2 em{font-style:normal;color:var(--accent)}
 .v-sub{font-size:17px;line-height:1.75;color:var(--ink-2);max-width:42em;margin:0 0 30px}
 .v-vis{margin:0 0 18px}
@@ -101,7 +98,7 @@ img.zoom{cursor:zoom-in}
 
 /* 더 보기 · 근거 */
 .v-more{margin:18px 0 0;border-top:1px solid var(--line-soft)}
-.v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-2)}
+.v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .v-more summary::-webkit-details-marker{display:none}
 .v-more summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .2s}
 .v-more[open] summary::before{transform:rotate(45deg)}
@@ -112,22 +109,22 @@ img.zoom{cursor:zoom-in}
 .v-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .v-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .v-panel{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
-.v-panel h3{font:800 15px/1.4 Arrows,SUIT,sans-serif;margin:0 0 12px;color:var(--ink-2)}
-.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 Arrows,SUIT,sans-serif;letter-spacing:-.015em}
-.v-quote footer{font:500 13px/1.5 Arrows,SUIT,sans-serif;color:var(--ink-3);margin-top:12px}
+.v-panel h3{font:800 15px/1.4 "Pretendard Variable",sans-serif;margin:0 0 12px;color:var(--ink-2)}
+.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 "Pretendard Variable",sans-serif;letter-spacing:-.015em}
+.v-quote footer{font:500 13px/1.5 "Pretendard Variable",sans-serif;color:var(--ink-3);margin-top:12px}
 .v-flow{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;counter-reset:f}
 .v-flow>div{position:relative;padding:18px 22px 18px 0}
-.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 Arrows,SUIT,sans-serif;margin-bottom:12px}
+.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 "Pretendard Variable",sans-serif;margin-bottom:12px}
 .v-flow>div:not(:last-child)::after{content:"";position:absolute;top:32px;left:36px;right:8px;height:1px;background:var(--line)}
-.v-flow b{display:block;font:800 16px/1.4 Arrows,SUIT,sans-serif;margin-bottom:4px}
+.v-flow b{display:block;font:800 16px/1.4 "Pretendard Variable",sans-serif;margin-bottom:4px}
 .v-flow span{font-size:13.5px;color:var(--ink-3);line-height:1.55;display:block}
 .v-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 Arrows,SUIT,sans-serif}
+.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 "Pretendard Variable",sans-serif}
 .v-chips li.on{background:var(--pc);color:var(--on-pc);border-color:transparent}
 
 /* 토글: <div class="v-seg" data-for="id"><button data-v="a">…</button></div> → #id[data-v="a"] */
 .v-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line-soft);margin:0 0 16px}
-.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 Arrows,SUIT,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
+.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 "Pretendard Variable",sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
 .v-seg button[aria-pressed="true"]{background:var(--pc);color:var(--on-pc)}
 [data-v] [data-show]{display:none}
 [data-v="a"] [data-show~="a"],[data-v="b"] [data-show~="b"],[data-v="c"] [data-show~="c"],[data-v="d"] [data-show~="d"]{display:revert}
@@ -136,32 +133,32 @@ img.zoom{cursor:zoom-in}
 .v-bars .r{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) auto;gap:14px;align-items:center;margin:10px 0}
 .v-bars .l{font-size:14px;color:var(--ink-2);line-height:1.4}
 .v-bars .t{height:30px;border-radius:6px;background:var(--card2);overflow:hidden;display:flex;gap:2px}
-.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 Arrows,SUIT,sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
+.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 "Pretendard Variable",sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
 .v-bars .t i.dim{background:color-mix(in srgb,var(--ink) 22%,var(--card2));color:var(--ink)}
 [data-v="b"] .v-bars .t i{width:var(--b,var(--a,0%))}
 [data-v="c"] .v-bars .t i{width:var(--c,var(--a,0%))}
-.v-bars b{font:900 16px/1 Arrows,SUIT,sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
-.v-big{font:900 clamp(48px,8vw,96px)/1 Arrows,SUIT,sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.v-bars b{font:900 16px/1 "Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.v-big{font:900 clamp(48px,8vw,96px)/1 "Pretendard Variable",sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
 
 /* 댓글 · 대화 */
 .v-thread{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .v-thread li{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 20px}
 .v-thread li.me{background:color-mix(in srgb,var(--pc) 13%,var(--card))}
-.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 Arrows,SUIT,sans-serif;margin-bottom:6px}
+.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 "Pretendard Variable",sans-serif;margin-bottom:6px}
 .v-thread .who em{font-style:normal;font-weight:700;color:var(--accent)}
 .v-thread .who time{font-weight:500;color:var(--ink-3);font-size:12.5px;margin-left:auto}
 .v-thread p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.7}
 
 /* 마무리 · 면접 질문 */
 .v-qa{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft)}
-.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 Arrows,SUIT,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 "Pretendard Variable",sans-serif;letter-spacing:-.03em;margin:0 0 8px}
 .v-qa ol{margin:24px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;gap:2px}
-.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 Arrows,SUIT,sans-serif}
-.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 Arrows,SUIT,sans-serif}
+.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 "Pretendard Variable",sans-serif}
+.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 "Pretendard Variable",sans-serif}
 .v-foot{max-width:1280px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 80px;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line-soft)}
 .v-foot a{display:inline-flex;flex-direction:column;gap:2px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;min-width:200px;flex:1}
 .v-foot a small{font-size:12px;color:var(--ink-3)}
-.v-foot a b{font:800 15px/1.4 Arrows,SUIT,sans-serif}
+.v-foot a b{font:800 15px/1.4 "Pretendard Variable",sans-serif}
 .v-foot a:hover{border-color:var(--pc)}
 
 @media (max-width:1040px){
@@ -192,7 +189,7 @@ img.zoom{cursor:zoom-in}
 .v-qa.own li{display:block;padding:0}
 .v-qa.own li::before{display:none}
 .v-qa.own details{border-top:1px solid var(--line-soft)}
-.v-qa.own summary{cursor:pointer;list-style:none;padding:16px 0;font:700 16px/1.6 Arrows,SUIT,sans-serif}
+.v-qa.own summary{cursor:pointer;list-style:none;padding:16px 0;font:700 16px/1.6 "Pretendard Variable",sans-serif}
 .v-qa.own summary::-webkit-details-marker{display:none}
 .v-qa.own summary::before{content:'Q';color:var(--accent);font-weight:900;margin-right:10px}
 .v-qa.own .a{padding:0 0 18px 22px;color:var(--ink-2);font-size:15px;line-height:1.7}
@@ -212,19 +209,19 @@ img.zoom{cursor:zoom-in}
 .auction-std{align-items:center}
 .auction-arc-r{padding:20px 0;border-top:1px solid var(--line-soft)}
 .auction-arc-r:first-child{border-top:0;padding-top:0}
-.auction-arc-r .k{display:inline-block;font:800 12.5px/1 SUIT,sans-serif;padding:7px 11px;border-radius:999px;background:var(--pc);color:var(--on-pc);margin-bottom:12px}
+.auction-arc-r .k{display:inline-block;font:800 12.5px/1 "Pretendard Variable",sans-serif;padding:7px 11px;border-radius:999px;background:var(--pc);color:var(--on-pc);margin-bottom:12px}
 .auction-arc-r.late .k{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 12%,transparent) 0 2px,transparent 2px 6px),var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink-2)}
-.auction-arc-r b{display:block;font:900 clamp(21px,2.3vw,28px)/1.3 SUIT,sans-serif;letter-spacing:-.025em}
+.auction-arc-r b{display:block;font:900 clamp(21px,2.3vw,28px)/1.3 "Pretendard Variable",sans-serif;letter-spacing:-.025em}
 .auction-arc-r small{display:block;font-size:14.5px;line-height:1.65;color:var(--ink-3);margin-top:8px;max-width:30em}
 
 /* 방향: 바꾸기 전 · 방향 */
 .auction-fx{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
 .auction-fx-r{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1.25fr);border-top:1px solid var(--line-soft)}
 .auction-fx-r:first-child{border-top:0}
-.auction-fx-r .k{display:flex;align-items:center;padding:20px;font:900 17px/1 SUIT,sans-serif}
+.auction-fx-r .k{display:flex;align-items:center;padding:20px;font:900 17px/1 "Pretendard Variable",sans-serif}
 .auction-fx-r>div{padding:20px 22px;min-width:0}
-.auction-fx-r small{display:block;font:700 12px/1.3 SUIT,sans-serif;color:var(--ink-3);margin-bottom:8px}
-.auction-fx-r code{display:block;font:800 16px/1.5 SUIT,sans-serif;letter-spacing:-.01em;color:var(--ink-3);overflow-wrap:anywhere}
+.auction-fx-r small{display:block;font:700 12px/1.3 "Pretendard Variable",sans-serif;color:var(--ink-3);margin-bottom:8px}
+.auction-fx-r code{display:block;font:800 16px/1.5 "Pretendard Variable",sans-serif;letter-spacing:-.01em;color:var(--ink-3);overflow-wrap:anywhere}
 .auction-fx-r .now{background:color-mix(in srgb,var(--pc) 13%,var(--card))}
 .auction-fx-r .now code{color:var(--ink)}
 .auction-fx-r .now small{color:var(--accent)}
@@ -232,14 +229,14 @@ img.zoom{cursor:zoom-in}
 /* 제안 ①: 보상 비율 표 + 4단계 순익 */
 .auction-rw .v-seg{margin-bottom:18px}
 .auction-hm{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
-.auction-hm th{font:700 12.5px/1.3 SUIT,sans-serif;color:var(--ink-3);text-align:center;padding:2px 0 4px}
+.auction-hm th{font:700 12.5px/1.3 "Pretendard Variable",sans-serif;color:var(--ink-3);text-align:center;padding:2px 0 4px}
 .auction-hm thead th:first-child{width:68px}
-.auction-hm tbody th{text-align:left;font:800 13.5px/1.2 SUIT,sans-serif;color:var(--ink);white-space:nowrap}
+.auction-hm tbody th{text-align:left;font:800 13.5px/1.2 "Pretendard Variable",sans-serif;color:var(--ink);white-space:nowrap}
 .auction-hm tbody th img{display:inline-block;width:24px;height:24px;vertical-align:middle;margin:0 6px 0 0;image-rendering:pixelated}
 .auction-hm td{--er:0px;--eb:0px;text-align:center;padding:10px 2px 8px;border-radius:7px;font-variant-numeric:tabular-nums;background:var(--card2);
   box-shadow:inset calc(-1*var(--er)) 0 0 var(--ink),inset 0 calc(-1*var(--eb)) 0 var(--ink);transition:background-color .45s,box-shadow .3s}
-.auction-hm td b{display:block;font:900 17px/1.1 SUIT,sans-serif;letter-spacing:-.01em}
-.auction-hm td small{display:block;font:700 11px/1.3 SUIT,sans-serif;color:var(--ink);margin-top:3px}
+.auction-hm td b{display:block;font:900 17px/1.1 "Pretendard Variable",sans-serif;letter-spacing:-.01em}
+.auction-hm td small{display:block;font:700 11px/1.3 "Pretendard Variable",sans-serif;color:var(--ink);margin-top:3px}
 .auction-hm td.w,.auction-hm td.flip{background:color-mix(in srgb,var(--pc) var(--ka),var(--card))}
 #auction-rw[data-v="b"] .auction-hm td.w{background:color-mix(in srgb,var(--pc) var(--kb),var(--card))}
 .auction-hm td.l,#auction-rw[data-v="b"] .auction-hm td.flip{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 13%,transparent) 0 2px,transparent 2px 7px),var(--card2)}
@@ -259,24 +256,24 @@ img.zoom{cursor:zoom-in}
 
 .auction-net{display:grid;gap:16px}
 .auction-net-r{display:grid;grid-template-columns:40px minmax(0,1fr) 92px;gap:12px;align-items:center}
-.auction-net-r .l,.auction-db-r .l{font:800 13.5px/1 SUIT,sans-serif;color:var(--ink-2)}
+.auction-net-r .l,.auction-db-r .l{font:800 13.5px/1 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .auction-net-r .t{position:relative;height:24px;border-radius:6px;background:var(--card2)}
 .auction-net-r .t i{position:absolute;left:0;top:0;bottom:0;width:var(--a);background:var(--pc);border-radius:6px;transition:width .8s cubic-bezier(.16,1,.3,1)}
 #auction-rw[data-v="b"] .auction-net-r .t i{width:var(--b)}
 .auction-net-r .t u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);margin-left:-1px;text-decoration:none}
 .auction-net-r .t u::after{content:"";position:absolute;left:-6px;top:-8px;width:10px;height:10px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--ink)}
-.auction-net-r b,.auction-db-r b{text-align:right;font:900 16px/1.2 SUIT,sans-serif;font-variant-numeric:tabular-nums}
-.auction-net-r b small,.auction-db-r b s{display:block;font:600 11.5px/1.4 SUIT,sans-serif;color:var(--ink-3)}
+.auction-net-r b,.auction-db-r b{text-align:right;font:900 16px/1.2 "Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums}
+.auction-net-r b small,.auction-db-r b s{display:block;font:600 11.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3)}
 .auction-say{margin:20px 0 0;font-size:14.5px;line-height:1.65;color:var(--ink)}
 .auction-say b{color:var(--accent)}
 
 /* 제안 ②: 가격 누설 · 세트 예약 */
 .auction-leak .v-seg{margin-bottom:22px}
 .auction-eq{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 8px;font-variant-numeric:tabular-nums}
-.auction-eq span{font:700 17px/1.4 SUIT,sans-serif;color:var(--ink-2)}
+.auction-eq span{font:700 17px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .auction-eq i{font-style:normal;color:var(--ink-3)}
-.auction-eq b{font:900 clamp(28px,3.4vw,40px)/1.1 SUIT,sans-serif;letter-spacing:-.03em;color:var(--ink)}
-.auction-eq em{align-self:center;font:800 12px/1 SUIT,sans-serif;font-style:normal;padding:6px 9px;border-radius:999px;background:var(--pc);color:var(--on-pc)}
+.auction-eq b{font:900 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.auction-eq em{align-self:center;font:800 12px/1 "Pretendard Variable",sans-serif;font-style:normal;padding:6px 9px;border-radius:999px;background:var(--pc);color:var(--on-pc)}
 .auction-eq em.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink-2)}
 .auction-eq.sub span{font-size:14px}
 .auction-eq.sub b{font-size:19px}
@@ -294,27 +291,27 @@ img.zoom{cursor:zoom-in}
 .auction-db-r .t i.f{background:var(--pc);box-shadow:0 0 0 2px var(--card)}
 .auction-db-ax{display:flex;justify-content:space-between;margin:2px 0 0;padding:0 104px 0 52px;font-size:11px;color:var(--ink-3)}
 .auction-call{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
-.auction-call-h{margin:0 0 2px;font:800 15px/1.4 SUIT,sans-serif;color:var(--ink-2)}
+.auction-call-h{margin:0 0 2px;font:800 15px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .auction-call .x,.auction-call .o{display:grid;gap:4px;padding:14px 16px;border-radius:10px;background:var(--card2)}
 .auction-call .o{background:color-mix(in srgb,var(--pc) 15%,var(--card))}
 .auction-call code{font:700 14px/1.4 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
 .auction-call .x code{color:var(--ink-3)}
 .auction-call .x span,.auction-call .o span{font-size:13.5px;color:var(--ink-2)}
 .auction-call-n{margin:0;font-size:13.5px;color:var(--ink-3)}
-.auction-call-rule{margin:auto 0 0;padding-top:16px;border-top:1px solid var(--line-soft);font:800 17px/1.5 SUIT,sans-serif;letter-spacing:-.01em}
-.auction-call-rule b{display:block;font:800 12px/1 SUIT,sans-serif;color:var(--accent);margin-bottom:8px}
+.auction-call-rule{margin:auto 0 0;padding-top:16px;border-top:1px solid var(--line-soft);font:800 17px/1.5 "Pretendard Variable",sans-serif;letter-spacing:-.01em}
+.auction-call-rule b{display:block;font:800 12px/1 "Pretendard Variable",sans-serif;color:var(--accent);margin-bottom:8px}
 
 /* 검증 ②: 13시간 28분 */
 .auction-tlw{margin:4px 0 26px}
 .auction-tl-span{position:relative;width:calc((100% + 8px) * 5 / 7 - 8px);height:12px;margin:14px 0 10px;border:2px solid var(--pc);border-bottom:0;border-radius:4px 4px 0 0}
-.auction-tl-span span{position:absolute;left:50%;top:-13px;transform:translateX(-50%);padding:0 10px;background:var(--bg);font:900 13.5px/1.6 SUIT,sans-serif;white-space:nowrap;color:var(--accent)}
+.auction-tl-span span{position:absolute;left:50%;top:-13px;transform:translateX(-50%);padding:0 10px;background:var(--bg);font:900 13.5px/1.6 "Pretendard Variable",sans-serif;white-space:nowrap;color:var(--accent)}
 .auction-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .auction-tl li{display:flex;flex-direction:column;gap:7px;min-width:0;padding:12px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line-soft)}
 .auction-tl li.tm{background:transparent;border:1px dashed var(--line)}
-.auction-tl time{font:900 13px/1.2 SUIT,sans-serif;font-variant-numeric:tabular-nums}
-.auction-tl .who{align-self:flex-start;font:800 11px/1 SUIT,sans-serif;padding:4px 7px;border-radius:999px;background:var(--pc);color:var(--on-pc)}
+.auction-tl time{font:900 13px/1.2 "Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums}
+.auction-tl .who{align-self:flex-start;font:800 11px/1 "Pretendard Variable",sans-serif;padding:4px 7px;border-radius:999px;background:var(--pc);color:var(--on-pc)}
 .auction-tl li.tm .who{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink-3)}
-.auction-tl b{font:700 13px/1.45 SUIT,sans-serif;color:var(--ink-2)}
+.auction-tl b{font:700 13px/1.45 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .auction-diff{min-width:0;overflow:hidden;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
 .auction-diff-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:0 0 10px;font-size:12px;color:var(--ink-3)}
 .auction-diff-h b{font:700 12.5px/1.4 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--ink)}
@@ -336,7 +333,7 @@ img.zoom{cursor:zoom-in}
 .auction-scene .auction-play{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:10px;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
 .auction-scene .auction-play:hover .auction-ic{transform:scale(1.06)}
 .auction-scene-b{display:grid;gap:2px;padding:11px 14px 14px}
-.auction-scene-b b{font:900 16px/1.3 SUIT,sans-serif}
+.auction-scene-b b{font:900 16px/1.3 "Pretendard Variable",sans-serif}
 .auction-scene-b>span{font-size:13.5px;color:var(--ink-2)}
 .auction-scene-b small span{white-space:nowrap}
 .auction-scene-b small{font-size:12px;color:var(--ink-3)}
@@ -347,7 +344,7 @@ img.zoom{cursor:zoom-in}
 .auction-play[aria-pressed="true"] .auction-ic{background:var(--pc);color:var(--on-pc)}
 .auction-play[aria-pressed="true"] .auction-ic::before{width:12px;height:14px;border:0;border-left:4px solid currentColor;border-right:4px solid currentColor;margin:0}
 .auction-bar{position:absolute;left:0;bottom:0;height:4px;width:var(--p,0%);background:var(--pc)}
-.auction-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font:800 13.5px/1 SUIT,sans-serif;color:var(--ink)}
+.auction-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font:800 13.5px/1 "Pretendard Variable",sans-serif;color:var(--ink)}
 .auction-pill::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--pc)}
 .auction-pill .auction-ic{width:28px;height:28px;background:var(--ink);color:var(--bg);box-shadow:none}
 .auction-pill .auction-ic::before{border-left-width:8px;border-top-width:5px;border-bottom-width:5px;margin-left:2px}
@@ -358,13 +355,13 @@ img.zoom{cursor:zoom-in}
 .auction-vers li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center;padding:12px 10px;border-top:1px solid var(--line-soft);border-radius:8px}
 .auction-vers li:first-child{border-top:0}
 .auction-vers li.fin{background:color-mix(in srgb,var(--pc) 11%,var(--card));border-top-color:transparent}
-.auction-vers time{font:800 12px/1.3 SUIT,sans-serif;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.auction-vers time{font:800 12px/1.3 "Pretendard Variable",sans-serif;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .auction-vers p{margin:2px 0 0;font-size:14px;line-height:1.55;color:var(--ink-2)}
 .auction-vers audio{grid-column:1/-1}
 .auction-sfx{list-style:none;margin:0;padding:0}
 .auction-sfx li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line-soft)}
 .auction-sfx li:first-child{border-top:0}
-.auction-sfx li>b{font:800 14.5px/1.3 SUIT,sans-serif}
+.auction-sfx li>b{font:800 14.5px/1.3 "Pretendard Variable",sans-serif}
 .auction-sfx li>span{display:flex;flex-wrap:wrap;gap:8px}
 .auction-sfx small{grid-column:2;font-size:13px;line-height:1.5;color:var(--ink-3)}
 
@@ -404,34 +401,34 @@ img.zoom{cursor:zoom-in}
 .auction-day{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .auction-day li{min-width:0}
 .auction-day img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);background:var(--card)}
-.auction-day b{display:flex;gap:8px;align-items:baseline;margin:12px 0 2px;font:800 16px/1.35 SUIT,sans-serif}
-.auction-day b small{font:800 12px/1 SUIT,sans-serif;color:var(--accent)}
+.auction-day b{display:flex;gap:8px;align-items:baseline;margin:12px 0 2px;font:800 16px/1.35 "Pretendard Variable",sans-serif}
+.auction-day b small{font:800 12px/1 "Pretendard Variable",sans-serif;color:var(--accent)}
 .auction-day span{display:block;font-size:13.5px;line-height:1.55;color:var(--ink-3)}
 .auction-yt{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:24px 0 0}
-.auction-yt a{display:inline-flex;align-items:center;padding:13px 20px;border-radius:999px;background:var(--pc);color:var(--on-pc);font:800 14.5px/1 SUIT,sans-serif;text-decoration:none}
+.auction-yt a{display:inline-flex;align-items:center;padding:13px 20px;border-radius:999px;background:var(--pc);color:var(--on-pc);font:800 14.5px/1 "Pretendard Variable",sans-serif;text-decoration:none}
 .auction-yt a:hover{filter:brightness(1.08)}
 .auction-yt span{flex:1 1 280px;font-size:13px;line-height:1.55;color:var(--ink-3)}
 .auction-role{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .auction-role>div{padding:18px 0 0;border-top:2px solid var(--line)}
 .auction-role>div:first-child{border-top-color:var(--pc)}
-.auction-role h3{font:800 15px/1.3 SUIT,sans-serif;margin:0 0 10px}
+.auction-role h3{font:800 15px/1.3 "Pretendard Variable",sans-serif;margin:0 0 10px}
 .auction-role ul{margin:0;padding:0 0 0 18px;color:var(--ink-2);font-size:14.5px;line-height:1.7}
 .auction-role li::marker{color:var(--ink-3)}
 .auction-map{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:0 32px}
 .auction-map li{border-top:1px solid var(--line-soft)}
 .auction-map a{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 0;text-decoration:none;color:var(--ink-2);font-size:15px;line-height:1.5}
-.auction-map a span{font:800 12.5px/1.3 SUIT,sans-serif;color:var(--accent)}
+.auction-map a span{font:800 12.5px/1.3 "Pretendard Variable",sans-serif;color:var(--accent)}
 .auction-map a:hover{color:var(--ink)}
 @media (max-width:1040px){.auction-day{grid-template-columns:repeat(2,minmax(0,1fr))}.auction-role{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.auction-map{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
 
 
-.auction-watch{margin:24px 0 10px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0b0b0c}.auction-watch-open{position:relative;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#0b0b0c;color:#fff}.auction-watch-open img{width:100%;height:100%;object-fit:cover;opacity:.62}.auction-watch-open>span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;background:linear-gradient(0deg,#0009,transparent)}.auction-watch-open b{font:700 clamp(16px,2vw,24px)/1.5 SUIT,sans-serif;padding:12px 20px;border-radius:30px;background:#121212db;border:1px solid #ffffff55}.auction-watch-open small{font:14px/1.5 SUIT,sans-serif}.auction-watch iframe{width:100%;height:100%;border:0}
+.auction-watch{margin:24px 0 10px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0b0b0c}.auction-watch-open{position:relative;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#0b0b0c;color:#fff}.auction-watch-open img{width:100%;height:100%;object-fit:cover;opacity:.62}.auction-watch-open>span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;background:linear-gradient(0deg,#0009,transparent)}.auction-watch-open b{font:700 clamp(16px,2vw,24px)/1.5 "Pretendard Variable",sans-serif;padding:12px 20px;border-radius:30px;background:#121212db;border:1px solid #ffffff55}.auction-watch-open small{font:14px/1.5 "Pretendard Variable",sans-serif}.auction-watch iframe{width:100%;height:100%;border:0}
 
 
 .kc{display:inline-block}
 </style>
-<link rel="stylesheet" href="../assets/reading-marks.css?v=20261204b">
+<link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
 </head>
 <body data-p="auction">
 <header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">미지의 경매장: 한 길이 다른 길을 지우지 않게, 보상과 정보의 구조를 계산으로 고치는 경제 설계</span><a class="btn" href="../downloads/미지의_경매장.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero" style="--bg-img:url('../assets/d2d80dc73053bbbb86e1733f.webp')">
@@ -554,7 +551,7 @@ img.zoom{cursor:zoom-in}
       </div>
       <details class="v-more"><summary>두 방향의 이유</summary><div class="in">
         <p><span class="kc">보상: 같은 7,500을 전설 4단계에만 남기고 나머지를 끌어내렸습니다.</span> <span class="kc">현행이 모든 등급에 주던 최고값을 가장 비싼 칸으로 옮긴 셈입니다.</span></p>
-        <p><span class="kc"><span class="kc">가격: 등급은 무료로 공개되고 시작가는 화면에 늘 보이므로,</span> <span class="kc"><mark class="reading-ink">시작가 × 2만 하면 숨은 값이 나왔습니다.</mark></span></span> <span class="kc">감정비 × 20도 같은 값이었습니다.</span> <span class="kc">그러면 감정소가 팔 것이 없습니다.</span></p>
+        <p><span class="kc"><span class="kc">가격: 등급은 무료로 공개되고 시작가는 화면에 늘 보이므로,</span> <span class="kc">시작가 × 2만 하면 숨은 값이 나왔습니다.</span></span> <span class="kc">감정비 × 20도 같은 값이었습니다.</span> <span class="kc">그러면 감정소가 팔 것이 없습니다.</span></p>
       </div></details>
     </section>
 
@@ -603,7 +600,7 @@ img.zoom{cursor:zoom-in}
               <div class="auction-net-r"><span class="l">영웅</span><span class="t"><i style="--a:32.1%;--b:23.1%"></i><u style="left:45.6%"></u></span><b><span data-show="a">+6,419</span><span data-show="b">+4,619</span><small>페어 +9,119</small></b></div>
               <div class="auction-net-r"><span class="l">전설</span><span class="t"><i style="--a:26.2%;--b:26.2%"></i><u style="left:95.2%"></u></span><b>+5,248<small>페어 +19,032</small></b></div>
             </div>
-            <p class="auction-say"><span data-show="a">현행은 등급이 오를수록 의뢰 순익이 <b>줄었습니다</b>. 가장 싼 물건이 가장 많이 법니다.</span><span data-show="b"><mark class="reading-pen">신규는 등급이 오를수록 의뢰 순익이 </mark><b><mark class="reading-pen">늘고</mark></b><mark class="reading-pen">, 영웅부터는 페어 판매가 더 큽니다.</mark></span></p>
+            <p class="auction-say"><span data-show="a">현행은 등급이 오를수록 의뢰 순익이 <b>줄었습니다</b>. 가장 싼 물건이 가장 많이 법니다.</span><span data-show="b">신규는 등급이 오를수록 의뢰 순익이 <b>늘고</b>, 영웅부터는 페어 판매가 더 큽니다.</span></p>
           </div>
         </div>
       </div>
@@ -611,7 +608,7 @@ img.zoom{cursor:zoom-in}
       <details class="v-more"><summary>값 읽는 법과 함께 정한 조건</summary><div class="in">
         <p><span class="kc">칸의 값 = (기준가 + 완료 보너스) ÷ (기준가 × 페어 배수).</span> <span class="kc"><span class="kc">페어 배수는 상회 단계별 1.25,</span> <span class="kc">1.40, 1.54, 1.68입니다.</span></span> <span class="kc"><span class="kc">신규 16칸은 설계 문서의 표와 같고,</span> <span class="kc">현행은 같은 식에 옛 보너스 3,000,</span> <span class="kc">4,500,</span> <span class="kc">6,000,</span> <span class="kc">7,500을 넣어 계산했습니다.</span></span></p>
         <p><span class="kc">순익 = 보상 − 낙찰가(10~12일차, 실제 호가 로직 4,000회 측정의 싼 날 기준).</span> <span class="kc">전설은 현행 최고값 7,500을 그대로 남겨 두 표가 같습니다.</span></p>
-        <p><span class="kc"><span class="kc">보너스는 <mark class="reading-pen">일반,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">희귀, 영웅,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">전설 등급 제출과 계열 제출(희귀 이상만)⁠의 5티어로 나눴습니다.</mark></span></span> <span class="kc">계열 의뢰에 일반을 받으면 <mark class="reading-ink">6종 모두에 가장 싼 물건을 내는 것이 정답이 되기 때문입니다.</mark></span> <span class="kc"><span class="kc">의뢰는 하루 3건 제시,</span> <span class="kc">동시 진행 3건이라,</span> <span class="kc">싼 의뢰만 반복하는 길도 막힙니다.</span></span></p>
+        <p><span class="kc"><span class="kc">보너스는 일반,</span> <span class="kc">희귀, 영웅,</span> <span class="kc">전설 등급 제출과 계열 제출(희귀 이상만)⁠의 5티어로 나눴습니다.</span></span> <span class="kc">계열 의뢰에 일반을 받으면 6종 모두에 가장 싼 물건을 내는 것이 정답이 되기 때문입니다.</span> <span class="kc"><span class="kc">의뢰는 하루 3건 제시,</span> <span class="kc">동시 진행 3건이라,</span> <span class="kc">싼 의뢰만 반복하는 길도 막힙니다.</span></span></p>
       </div></details>
     </section>
 
@@ -672,7 +669,7 @@ img.zoom{cursor:zoom-in}
         </div>
       </div>
       <details class="v-more"><summary>무엇이 바뀌었나</summary><div class="in">
-        <p>첫 명세에서는 4단계 전설 의뢰 보상을 60,800G로 잡았습니다. <mark class="reading-pen">다시 계산한 뒤 38,800G</mark>(기준가 31,300 + 7,500)로 정하고, <mark class="reading-pen">보너스를 5티어 표로 다시 짰습니다.</mark></p>
+        <p>첫 명세에서는 4단계 전설 의뢰 보상을 60,800G로 잡았습니다. 다시 계산한 뒤 38,800G(기준가 31,300 + 7,500)로 정하고, 보너스를 5티어 표로 다시 짰습니다.</p>
         <p><span class="kc">등급이 오를수록 순익이 줄어드는 역진은 두 계산 모두에서 나왔지만,</span> <span class="kc">크기가 달랐습니다.</span></p>
       </div></details>
     </section>

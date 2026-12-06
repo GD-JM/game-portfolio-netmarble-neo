@@ -9,9 +9,6 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23111111'/><circle cx='8' cy='8' r='4.5' fill='%23ffffff'/></svg>">
 <style>
 /* v42 · 여러 권 공용 서식. 한 권 = 한 프로젝트 = 기획력 하나. 기본은 어둡게, 밝게로 바꿀 수 있음 */
-@font-face{font-family:SUIT;src:url('../assets/7a1971b4e54d6d797f105f2d.woff2') format('woff2');font-weight:400 500;font-display:swap}
-@font-face{font-family:SUIT;src:url('../assets/044e7df5d44e38ea371e9d80.woff2') format('woff2');font-weight:600 700;font-display:swap}
-@font-face{font-family:SUIT;src:url('../assets/a48987d6336e253c148243fd.woff2') format('woff2');font-weight:800 900;font-display:swap}
 @font-face{font-family:Arrows;src:local('Segoe UI'),local('Segoe UI Symbol'),local('Apple SD Gothic Neo'),local('Malgun Gothic');unicode-range:U+2190-21FF}
 
 :root,[data-theme="dark"]{
@@ -40,7 +37,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 Arrows,SUIT,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
   -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 img,video{max-width:100%;display:block}
 a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--pc) 70%,transparent)}
@@ -51,10 +48,10 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 /* 위 띠 */
 .v-top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:14px;height:56px;padding:0 clamp(16px,4vw,40px);
   background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-.v-top .home{font:800 15px/1 Arrows,SUIT,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.v-top .home{font:800 15px/1 "Pretendard Variable",sans-serif;text-decoration:none;letter-spacing:-.01em}
 .v-top .home b{color:var(--pc)}
 .v-top .now{font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.v-top button,.v-top a.btn{appearance:none;font:700 13px/1 Arrows,SUIT,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.v-top button,.v-top a.btn{appearance:none;font:700 13px/1 "Pretendard Variable",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .v-top button:hover,.v-top a.btn:hover{border-color:var(--ink-3)}
 .v-prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--pc)}
 
@@ -62,23 +59,23 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;padding:120px clamp(16px,6vw,72px) clamp(40px,7vh,80px);
   background:var(--shade),var(--bg-img,none) center/cover no-repeat;color:#f6f5f1;isolation:isolate}
 .v-hero .in{max-width:1080px;width:100%}
-.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 Arrows,SUIT,sans-serif;color:#e9e8e3;margin:0 0 22px}
+.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 "Pretendard Variable",sans-serif;color:#e9e8e3;margin:0 0 22px}
 .v-hero .kind i{width:28px;height:3px;background:var(--pc);display:inline-block}
-.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 Arrows,SUIT,sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
+.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 "Pretendard Variable",sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
 .v-hero .lead{font-size:clamp(16px,1.6vw,20px);line-height:1.7;max-width:40em;color:#dedcd5;margin:0 0 34px}
 .v-facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.22)}
 .v-facts div{min-width:0}
 .v-facts dt{font-size:12.5px;color:#b9b8b2;margin:0 0 4px}
-.v-facts dd{margin:0;font:800 17px/1.35 Arrows,SUIT,sans-serif;color:#fff}
+.v-facts dd{margin:0;font:800 17px/1.35 "Pretendard Variable",sans-serif;color:#fff}
 
 /* 본문: 왼쪽 논지 줄 + 오른쪽 장면 */
 .v-wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .v-spine{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:40px 0 24px}
-.v-spine p{font:800 12.5px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-3);margin:0 0 14px}
+.v-spine p{font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3);margin:0 0 14px}
 .v-spine ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
 .v-spine li a{display:block;padding:9px 0 9px 16px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--ink-3);transition:color .2s,border-color .2s}
-.v-spine li a span{display:block;font:800 11.5px/1.3 Arrows,SUIT,sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
-.v-spine li a b{display:block;font:700 13.5px/1.45 Arrows,SUIT,sans-serif}
+.v-spine li a span{display:block;font:800 11.5px/1.3 "Pretendard Variable",sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
+.v-spine li a b{display:block;font:700 13.5px/1.45 "Pretendard Variable",sans-serif}
 .v-spine li a:hover{color:var(--ink)}
 .v-spine li a[aria-current]{color:var(--ink);border-left-color:var(--pc)}
 .v-main{min-width:0}
@@ -86,7 +83,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-beat{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft);scroll-margin-top:60px}
 .v-beat:first-child{border-top:0}
 .v-step{display:none}
-.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 Arrows,SUIT,sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
+.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 "Pretendard Variable",sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
 .v-beat h2 em{font-style:normal;color:var(--accent)}
 .v-sub{font-size:17px;line-height:1.75;color:var(--ink-2);max-width:42em;margin:0 0 30px}
 .v-vis{margin:0 0 18px}
@@ -101,7 +98,7 @@ img.zoom{cursor:zoom-in}
 
 /* 더 보기 · 근거 */
 .v-more{margin:18px 0 0;border-top:1px solid var(--line-soft)}
-.v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-2)}
+.v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .v-more summary::-webkit-details-marker{display:none}
 .v-more summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .2s}
 .v-more[open] summary::before{transform:rotate(45deg)}
@@ -112,22 +109,22 @@ img.zoom{cursor:zoom-in}
 .v-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .v-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .v-panel{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
-.v-panel h3{font:800 15px/1.4 Arrows,SUIT,sans-serif;margin:0 0 12px;color:var(--ink-2)}
-.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 Arrows,SUIT,sans-serif;letter-spacing:-.015em}
-.v-quote footer{font:500 13px/1.5 Arrows,SUIT,sans-serif;color:var(--ink-3);margin-top:12px}
+.v-panel h3{font:800 15px/1.4 "Pretendard Variable",sans-serif;margin:0 0 12px;color:var(--ink-2)}
+.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 "Pretendard Variable",sans-serif;letter-spacing:-.015em}
+.v-quote footer{font:500 13px/1.5 "Pretendard Variable",sans-serif;color:var(--ink-3);margin-top:12px}
 .v-flow{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;counter-reset:f}
 .v-flow>div{position:relative;padding:18px 22px 18px 0}
-.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 Arrows,SUIT,sans-serif;margin-bottom:12px}
+.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 "Pretendard Variable",sans-serif;margin-bottom:12px}
 .v-flow>div:not(:last-child)::after{content:"";position:absolute;top:32px;left:36px;right:8px;height:1px;background:var(--line)}
-.v-flow b{display:block;font:800 16px/1.4 Arrows,SUIT,sans-serif;margin-bottom:4px}
+.v-flow b{display:block;font:800 16px/1.4 "Pretendard Variable",sans-serif;margin-bottom:4px}
 .v-flow span{font-size:13.5px;color:var(--ink-3);line-height:1.55;display:block}
 .v-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 Arrows,SUIT,sans-serif}
+.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 "Pretendard Variable",sans-serif}
 .v-chips li.on{background:var(--pc);color:var(--on-pc);border-color:transparent}
 
 /* 토글: <div class="v-seg" data-for="id"><button data-v="a">…</button></div> → #id[data-v="a"] */
 .v-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line-soft);margin:0 0 16px}
-.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 Arrows,SUIT,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
+.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 "Pretendard Variable",sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
 .v-seg button[aria-pressed="true"]{background:var(--pc);color:var(--on-pc)}
 [data-v] [data-show]{display:none}
 [data-v="a"] [data-show~="a"],[data-v="b"] [data-show~="b"],[data-v="c"] [data-show~="c"],[data-v="d"] [data-show~="d"]{display:revert}
@@ -136,32 +133,32 @@ img.zoom{cursor:zoom-in}
 .v-bars .r{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) auto;gap:14px;align-items:center;margin:10px 0}
 .v-bars .l{font-size:14px;color:var(--ink-2);line-height:1.4}
 .v-bars .t{height:30px;border-radius:6px;background:var(--card2);overflow:hidden;display:flex;gap:2px}
-.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 Arrows,SUIT,sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
+.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 "Pretendard Variable",sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
 .v-bars .t i.dim{background:color-mix(in srgb,var(--ink) 22%,var(--card2));color:var(--ink)}
 [data-v="b"] .v-bars .t i{width:var(--b,var(--a,0%))}
 [data-v="c"] .v-bars .t i{width:var(--c,var(--a,0%))}
-.v-bars b{font:900 16px/1 Arrows,SUIT,sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
-.v-big{font:900 clamp(48px,8vw,96px)/1 Arrows,SUIT,sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.v-bars b{font:900 16px/1 "Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.v-big{font:900 clamp(48px,8vw,96px)/1 "Pretendard Variable",sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
 
 /* 댓글 · 대화 */
 .v-thread{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .v-thread li{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 20px}
 .v-thread li.me{background:color-mix(in srgb,var(--pc) 13%,var(--card))}
-.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 Arrows,SUIT,sans-serif;margin-bottom:6px}
+.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 "Pretendard Variable",sans-serif;margin-bottom:6px}
 .v-thread .who em{font-style:normal;font-weight:700;color:var(--accent)}
 .v-thread .who time{font-weight:500;color:var(--ink-3);font-size:12.5px;margin-left:auto}
 .v-thread p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.7}
 
 /* 마무리 · 면접 질문 */
 .v-qa{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft)}
-.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 Arrows,SUIT,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 "Pretendard Variable",sans-serif;letter-spacing:-.03em;margin:0 0 8px}
 .v-qa ol{margin:24px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;gap:2px}
-.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 Arrows,SUIT,sans-serif}
-.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 Arrows,SUIT,sans-serif}
+.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 "Pretendard Variable",sans-serif}
+.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 "Pretendard Variable",sans-serif}
 .v-foot{max-width:1280px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 80px;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line-soft)}
 .v-foot a{display:inline-flex;flex-direction:column;gap:2px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;min-width:200px;flex:1}
 .v-foot a small{font-size:12px;color:var(--ink-3)}
-.v-foot a b{font:800 15px/1.4 Arrows,SUIT,sans-serif}
+.v-foot a b{font:800 15px/1.4 "Pretendard Variable",sans-serif}
 .v-foot a:hover{border-color:var(--pc)}
 
 @media (max-width:1040px){
@@ -192,7 +189,7 @@ img.zoom{cursor:zoom-in}
 .v-qa.own li{display:block;padding:0}
 .v-qa.own li::before{display:none}
 .v-qa.own details{border-top:1px solid var(--line-soft)}
-.v-qa.own summary{cursor:pointer;list-style:none;padding:16px 0;font:700 16px/1.6 Arrows,SUIT,sans-serif}
+.v-qa.own summary{cursor:pointer;list-style:none;padding:16px 0;font:700 16px/1.6 "Pretendard Variable",sans-serif}
 .v-qa.own summary::-webkit-details-marker{display:none}
 .v-qa.own summary::before{content:'Q';color:var(--accent);font-weight:900;margin-right:10px}
 .v-qa.own .a{padding:0 0 18px 22px;color:var(--ink-2);font-size:15px;line-height:1.7}
@@ -207,53 +204,53 @@ img.zoom{cursor:zoom-in}
 .kd-clip{margin:0}
 .kd-clip .box{position:relative}
 .kd-clip video{aspect-ratio:720/458;object-fit:cover}
-.kd-tag{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);font:700 11.5px/1.3 SUIT,sans-serif;color:#f4f3ef;background:rgba(10,10,12,.66);padding:6px 10px;border-radius:999px;pointer-events:none}
-.kd-clip figcaption b{display:block;font:800 16px/1.4 SUIT,sans-serif;margin:12px 0 2px;letter-spacing:-.01em}
+.kd-tag{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);font:700 11.5px/1.3 "Pretendard Variable",sans-serif;color:#f4f3ef;background:rgba(10,10,12,.66);padding:6px 10px;border-radius:999px;pointer-events:none}
+.kd-clip figcaption b{display:block;font:800 16px/1.4 "Pretendard Variable",sans-serif;margin:12px 0 2px;letter-spacing:-.01em}
 .kd-clip figcaption span{display:block;font-size:13px;line-height:1.55;color:var(--ink-3);font-variant-numeric:tabular-nums}
 
 /* 분석: 공짜로 두면 정답이 되는 수 */
 .kd-four{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .kd-four img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);background:var(--card)}
-.kd-four b{display:block;font:800 17px/1.35 SUIT,sans-serif;margin:12px 0 4px;letter-spacing:-.015em}
+.kd-four b{display:block;font:800 17px/1.35 "Pretendard Variable",sans-serif;margin:12px 0 4px;letter-spacing:-.015em}
 .kd-four span{display:block;font-size:13.5px;line-height:1.55;color:var(--ink-3)}
 
 /* 기준: 얻는 것과 내주는 것 */
 .kd-ledger{border-bottom:1px solid var(--line-soft)}
 .kd-ledger .hd,.kd-ledger .r{display:grid;grid-template-columns:150px 120px minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:center}
-.kd-ledger .hd{font:700 12.5px/1.3 SUIT,sans-serif;color:var(--ink-3);padding:0 0 10px}
+.kd-ledger .hd{font:700 12.5px/1.3 "Pretendard Variable",sans-serif;color:var(--ink-3);padding:0 0 10px}
 .kd-ledger .hd .sr{position:static;width:auto;height:auto;clip:auto;visibility:hidden}
 .kd-ledger .r{padding:14px 0;border-top:1px solid var(--line-soft)}
 .kd-ledger .im img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--card)}
-.kd-ledger .r>b{font:900 21px/1.25 SUIT,sans-serif;letter-spacing:-.03em}
+.kd-ledger .r>b{font:900 21px/1.25 "Pretendard Variable",sans-serif;letter-spacing:-.03em}
 .kd-ledger .get{font-size:15px;color:var(--ink-2);line-height:1.55}
 .kd-ledger .pay{font-size:13.5px;color:var(--ink-3);line-height:1.5}
-.kd-ledger .pay em{display:block;font:900 24px/1.2 SUIT,sans-serif;font-style:normal;color:var(--accent);letter-spacing:-.03em;margin-bottom:3px}
+.kd-ledger .pay em{display:block;font:900 24px/1.2 "Pretendard Variable",sans-serif;font-style:normal;color:var(--accent);letter-spacing:-.03em;margin-bottom:3px}
 
 /* 방향 */
-.kd-phase>div em{display:inline-block;margin-top:10px;font:800 11.5px/1 SUIT,sans-serif;font-style:normal;color:var(--accent);padding:5px 9px;border:1px solid color-mix(in srgb,var(--pc) 55%,transparent);border-radius:999px}
-.kd-loop{margin:14px 0 0;font:700 14.5px/1.5 SUIT,sans-serif;color:var(--ink-2)}
+.kd-phase>div em{display:inline-block;margin-top:10px;font:800 11.5px/1 "Pretendard Variable",sans-serif;font-style:normal;color:var(--accent);padding:5px 9px;border:1px solid color-mix(in srgb,var(--pc) 55%,transparent);border-radius:999px}
+.kd-loop{margin:14px 0 0;font:700 14.5px/1.5 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .kd-loop span{color:var(--accent);margin-right:6px}
 
 /* 제안 ①: 가드 거리 */
 .kd-gap ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .kd-gap li{display:grid;grid-template-columns:118px minmax(0,1fr) 28px;gap:12px;align-items:center}
-.kd-gap .l{font:700 14px/1.3 SUIT,sans-serif}
-.kd-gap .l small{display:block;font:500 12px/1.4 SUIT,sans-serif;color:var(--ink-3);margin-top:2px}
+.kd-gap .l{font:700 14px/1.3 "Pretendard Variable",sans-serif}
+.kd-gap .l small{display:block;font:500 12px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3);margin-top:2px}
 .kd-gap .t{position:relative;height:30px;border-radius:6px;background:var(--card2)}
 .kd-gap .t .a{position:absolute;left:6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:3px;background:var(--ink-3)}
 .kd-gap .t u{position:absolute;left:60%;top:4px;bottom:4px;border-left:2px dashed var(--accent)}
 .kd-gap .t .d{position:absolute;left:calc(var(--x) * 20%);top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:color-mix(in srgb,var(--ink) 40%,var(--card2));transition:left .6s cubic-bezier(.16,1,.3,1)}
 .kd-gap li.ok .t .d{background:var(--pc);box-shadow:0 0 0 4px color-mix(in srgb,var(--pc) 25%,transparent)}
-.kd-gap li>b{font:900 16px/1 SUIT,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.kd-gap li>b{font:900 16px/1 "Pretendard Variable",sans-serif;text-align:right;font-variant-numeric:tabular-nums}
 .kd-gap li.ok>b{color:var(--accent)}
 
 /* 제안 ②: 박자별 결과 */
 .kd-beats{margin:22px 0 0}
 .kd-beats ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .kd-beats li{border-radius:10px;padding:12px 8px 12px;text-align:center;background:var(--card2);min-height:92px}
-.kd-beats .d{display:block;font:800 12.5px/1.2 SUIT,sans-serif;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-bottom:8px}
-.kd-beats b{display:block;font:900 18px/1.2 SUIT,sans-serif;letter-spacing:-.02em}
-.kd-beats small{display:block;font:500 11.5px/1.35 SUIT,sans-serif;margin-top:5px;color:var(--ink-3)}
+.kd-beats .d{display:block;font:800 12.5px/1.2 "Pretendard Variable",sans-serif;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-bottom:8px}
+.kd-beats b{display:block;font:900 18px/1.2 "Pretendard Variable",sans-serif;letter-spacing:-.02em}
+.kd-beats small{display:block;font:500 11.5px/1.35 "Pretendard Variable",sans-serif;margin-top:5px;color:var(--ink-3)}
 .kd-beats li.ok{background:var(--pc);color:var(--on-pc)}
 .kd-beats li.ok .d,.kd-beats li.ok small{color:color-mix(in srgb,var(--on-pc) 78%,transparent)}
 .kd-arcs{margin-top:22px}
@@ -266,14 +263,14 @@ img.zoom{cursor:zoom-in}
 .kd-pst.js .trk i{opacity:0;transform:scaleX(.2)}
 .kd-pst.js .trk i.on{opacity:1;transform:none}
 .kd-pst .trk u{position:absolute;left:calc(250 / 340 * 100%);top:-6px;bottom:-6px;border-left:2px dashed var(--accent);text-decoration:none}
-.kd-pst .trk u span{position:absolute;left:6px;top:-20px;font:800 11.5px/1 SUIT,sans-serif;color:var(--accent);white-space:nowrap}
+.kd-pst .trk u span{position:absolute;left:6px;top:-20px;font:800 11.5px/1 "Pretendard Variable",sans-serif;color:var(--accent);white-space:nowrap}
 .kd-pst .steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
-.kd-pst .steps li{font:800 13px/1 SUIT,sans-serif;text-align:center;padding:9px 0;border-radius:6px;background:var(--card2);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.kd-pst .steps li{font:800 13px/1 "Pretendard Variable",sans-serif;text-align:center;padding:9px 0;border-radius:6px;background:var(--card2);color:var(--ink-3);font-variant-numeric:tabular-nums}
 .kd-pst .steps li.x{color:var(--ink)}
 .kd-pst.js .steps li.on{background:color-mix(in srgb,var(--pc) 22%,var(--card2));color:var(--ink)}
 .kd-pst.js .steps li.x.on{background:var(--ink);color:var(--bg)}
 .kd-pst .ctl{display:flex;gap:8px;margin:16px 0 0}
-.kd-pst .ctl button{appearance:none;font:800 14px/1 SUIT,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:11px 18px;cursor:pointer}
+.kd-pst .ctl button{appearance:none;font:800 14px/1 "Pretendard Variable",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:11px 18px;cursor:pointer}
 .kd-pst .ctl button.key{background:var(--pc);color:var(--on-pc);border-color:transparent}
 .kd-pst .ctl button:disabled{opacity:.45;cursor:default}
 .kd-pst .out{margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--ink-2);min-height:3.2em}
@@ -281,11 +278,11 @@ img.zoom{cursor:zoom-in}
 /* 검증: 검사 범위 · 장면 값 */
 .kd-cov ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .kd-cov li{display:grid;grid-template-columns:92px minmax(0,1fr) 58px;gap:10px;align-items:center}
-.kd-cov .d{font:600 12.5px/1.2 SUIT,sans-serif;color:var(--ink-3);white-space:nowrap}
+.kd-cov .d{font:600 12.5px/1.2 "Pretendard Variable",sans-serif;color:var(--ink-3);white-space:nowrap}
 .kd-cov .t{display:flex;gap:2px;height:14px;border-radius:4px;background:var(--card2);overflow:hidden}
 .kd-cov .t i{display:block;height:100%;width:calc(var(--w) / 468 * 100%);background:color-mix(in srgb,var(--pc) 70%,var(--card2));border-radius:3px}
 .kd-cov .t i.ng{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 45%,transparent) 0 4px,transparent 4px 8px)}
-.kd-cov li>b{font:800 13px/1 SUIT,sans-serif;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kd-cov li>b{font:800 13px/1 "Pretendard Variable",sans-serif;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kd-cov li.first .d,.kd-cov li.last .d{color:var(--ink);font-weight:800}
 .kd-cov li.last .t i{background:var(--pc)}
 .kd-cov li.last>b{color:var(--accent);font-size:15px}
@@ -305,7 +302,7 @@ img.zoom{cursor:zoom-in}
 .kd-split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 22px}
 .kd-split>div{padding:18px 0 0;border-top:2px solid var(--line)}
 .kd-split>div:first-child{border-top-color:var(--pc)}
-.kd-split h3{font:800 15px/1.3 SUIT,sans-serif;margin:0 0 10px}
+.kd-split h3{font:800 15px/1.3 "Pretendard Variable",sans-serif;margin:0 0 10px}
 .kd-split ul{margin:0;padding:0 0 0 18px;color:var(--ink-2);font-size:14.5px;line-height:1.7}
 .kd-split li::marker{color:var(--ink-3)}
 .kd-left li{font-weight:600;color:var(--ink-2)}
@@ -340,20 +337,20 @@ img.zoom{cursor:zoom-in}
 .kd-out figcaption b{color:var(--ink);font-weight:800;margin-right:6px}
 .kd-rule{display:flex;flex-wrap:wrap;gap:14px 44px;margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--line-soft)}
 .kd-rule dt{font-size:12.5px;color:var(--ink-3)}
-.kd-rule dd{margin:2px 0 0;font:900 30px/1.1 SUIT,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kd-rule dd{margin:2px 0 0;font:900 30px/1.1 "Pretendard Variable",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .kd-rule div:first-child dd{color:var(--accent)}
 .kd-role{margin:0}
 .kd-map{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:0 32px}
 .kd-map li{border-top:1px solid var(--line-soft)}
 .kd-map a{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 0;text-decoration:none;color:var(--ink-2);font-size:15px;line-height:1.5}
-.kd-map a span{font:800 12.5px/1.3 SUIT,sans-serif;color:var(--accent)}
+.kd-map a span{font:800 12.5px/1.3 "Pretendard Variable",sans-serif;color:var(--accent)}
 .kd-map a:hover{color:var(--ink)}
 @media (max-width:1040px){.kd-game{grid-template-columns:minmax(0,1fr)}.kd-out{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.kd-map{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.kd-rule{gap:12px 28px}.kd-rule dd{font-size:24px}}
 
 .kd-chain{margin:34px 0 10px;padding:26px clamp(16px,3vw,30px);border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .kd-chain h3{font-size:19px;line-height:1.5;margin:0 0 18px}.kd-chain-picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.kd-chain-picks button{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px/1.4 Arrows,SUIT,sans-serif;cursor:pointer;min-height:44px}.kd-chain-picks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.kd-chain-picks button{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px/1.4 "Pretendard Variable",sans-serif;cursor:pointer;min-height:44px}.kd-chain-picks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .kd-chain-ring{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:0;padding:0}
 .kd-chain-ring li{position:relative;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg);transition:border-color .2s,background-color .2s}
 .kd-chain-ring li:not(:last-child)::after{content:'←';position:absolute;right:-23px;top:48%;font-size:22px;color:var(--ink-3)}
@@ -380,7 +377,7 @@ img.zoom{cursor:zoom-in}
 
 .kc{display:inline-block}
 </style>
-<link rel="stylesheet" href="../assets/reading-marks.css?v=20261204b">
+<link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
 </head>
 <body data-p="kendo">
 <header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">Samurai Kendo: 모든 수에 이유와 받아칠 답이 있고, 사슬처럼 이어지는 대전 규칙 설계</span><a class="btn" href="../downloads/Samurai_Kendo.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero kd-hero" style="--bg-img:url('../assets/b385e0f3ef298d2e375af648.webp')">
@@ -475,14 +472,14 @@ img.zoom{cursor:zoom-in}
       <p class="v-note"><span class="kc"><span class="kc">흰 선은 그 순간 실제로 맞는 범위이고,</span> <span class="kc">방향은 휘두르기 시작할 때 고정됩니다.</span></span> <span class="kc"><span class="kc">바로 베면 돌기 전에 닿고,</span> <span class="kc">어설프게 늦추면 이미 돈 뒤라 빗나가고,</span> <span class="kc">충분히 늦추면 돌아간 쪽으로 다시 겨눠 닿습니다.</span></span> <span class="kc">판정 표시 규칙은 제가 정하고 구현은 AI가 했습니다(2026.09.18 화면).</span></p>
       <details class="v-more"><summary>재생 조건과 판단</summary><div class="in">
         <p><span class="kc"><span class="kc">4박자 × 4거리 × 벽,</span> <span class="kc">가운데 × 막은 뒤,</span> <span class="kc">맞은 뒤 × 공격자 지연 6 × 방어자 지연 3 × 후속 3 × 좌우 2 × 선수 교환 2 = 13,824회.</span></span> <span class="kc">공격자가 기다리기만 하는 4,608회는 모두 피해 0이라 뺐습니다.</span></p>
-        <p><span class="kc">재생 검사 코드는 AI가 작성했습니다.</span> <span class="kc">성공한 박자만 보고 확정 탈출로 만들지 않고 <mark class="reading-pen">실패하는 박자를 남긴 판단</mark>은 제가 했습니다.</span> <span class="kc"><span class="kc">공격자는 벽을 지킬지 박자를 흔들지,</span> <span class="kc">방어자는 더 버틸지 옆으로 돌지를 서로 읽게 됩니다.</span></span> <span class="kc">영상은 10월 빌드에서 같은 조건으로 찍었고 결과가 같았습니다.</span></p>
+        <p><span class="kc">재생 검사 코드는 AI가 작성했습니다.</span> <span class="kc">성공한 박자만 보고 확정 탈출로 만들지 않고 실패하는 박자를 남긴 판단은 제가 했습니다.</span> <span class="kc"><span class="kc">공격자는 벽을 지킬지 박자를 흔들지,</span> <span class="kc">방어자는 더 버틸지 옆으로 돌지를 서로 읽게 됩니다.</span></span> <span class="kc">영상은 10월 빌드에서 같은 조건으로 찍었고 결과가 같았습니다.</span></p>
       </div></details>
 </div></details>
     </section>
 
     <section class="v-beat" id="kd-show" data-step="보여 줄 것" data-short="사슬처럼 이어지는 대전 규칙">
       <h2><span class="kc">모든 수에 이유와 받아칠 답이 있고,</span> <span class="kc">그 답들이 <em>사슬처럼 이어지는</em> 대전 규칙</span></h2>
-      <p class="v-sub"><span class="kc"><span class="kc">전진 공격은 기다리기를,</span> <span class="kc">미리 깔아 둔 공격은 전진 공격을,</span> <span class="kc">기다리기는 미리 깐 공격의 헛침을 이깁니다.</span></span> <span class="kc"><span class="kc">가드, 쳐내기,</span> <span class="kc">스텝에도 각자 대가를 걸어,</span> <span class="kc"><mark class="reading-pen">어떤 수도 공짜 정답이 되지 않게</mark> 규칙 전체를 처음부터 끝까지 설계했습니다.</span></span></p>
+      <p class="v-sub"><span class="kc"><span class="kc">전진 공격은 기다리기를,</span> <span class="kc">미리 깔아 둔 공격은 전진 공격을,</span> <span class="kc">기다리기는 미리 깐 공격의 헛침을 이깁니다.</span></span> <span class="kc"><span class="kc">가드, 쳐내기,</span> <span class="kc">스텝에도 각자 대가를 걸어,</span> <span class="kc">어떤 수도 공짜 정답이 되지 않게 규칙 전체를 처음부터 끝까지 설계했습니다.</span></span></p>
       <div class="kd-chain" id="kd-chain">
         <h3><span class="kc">상대가 반복하는 수를 고르면,</span> <span class="kc">받아칠 답이 보입니다</span></h3>
         <div class="kd-chain-picks" role="group" aria-label="상대가 반복하는 수">
@@ -496,7 +493,7 @@ img.zoom{cursor:zoom-in}
           <li data-move="wait" class="opponent"><span class="kd-chain-role">상대의 수</span><b>기다리기</b><p>먼저 내민 칼이<br>헛친 뒤를 칩니다</p><small>대가: 전진 공격에 잡힙니다</small></li>
         </ol>
         <p class="kd-chain-result" aria-live="polite"><span class="kc"><b>기다리면 → 전진 공격.</b> 다만 상대가 진입을 읽고 미리 공격하면,</span> <span class="kc">들어가는 쪽이 잡힙니다.</span></p>
-        <details class="v-more"><summary>왜 보고 반응하면 이기게 두지 않았나요?</summary><div class="in"><p><span class="kc">이 순환은 중거리에서의 설계 의도입니다.</span> <span class="kc"><span class="kc"><mark class="reading-pen">전진 공격은 횡이동만으로 피할 수 없게 하고</mark>,</span> <span class="kc">조금 느리게 시작하도록 했습니다.</span></span> <span class="kc"><span class="kc">대신 들어오는 것을 본 뒤 공격해서는 늦고,</span> <span class="kc"><mark class="reading-pen">미리 내밀어야 이기게 해 예측할 이유를 남겼습니다.</mark></span></span></p><p><span class="kc">출처: 설계 의도 문서 “중립 3각”.</span> <span class="kc">거리와 선입력 조건을 생략한 모든 상황의 승패표가 아닙니다.</span></p></div></details>
+        <details class="v-more"><summary>왜 보고 반응하면 이기게 두지 않았나요?</summary><div class="in"><p><span class="kc">이 순환은 중거리에서의 설계 의도입니다.</span> <span class="kc"><span class="kc">전진 공격은 횡이동만으로 피할 수 없게 하고,</span> <span class="kc">조금 느리게 시작하도록 했습니다.</span></span> <span class="kc"><span class="kc">대신 들어오는 것을 본 뒤 공격해서는 늦고,</span> <span class="kc">미리 내밀어야 이기게 해 예측할 이유를 남겼습니다.</span></span></p><p><span class="kc">출처: 설계 의도 문서 “중립 3각”.</span> <span class="kc">거리와 선입력 조건을 생략한 모든 상황의 승패표가 아닙니다.</span></p></div></details>
       </div>
 
       <ol class="kd-map" aria-label="이어질 장면">
@@ -513,7 +510,7 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" id="kd-analysis" data-step="분석" data-short="늘 안전한 수가 있으면 읽을 이유가 없다">
       <h2><span class="kc">늘 안전한 수가 하나 있으면,</span> <span class="kc">상대를 <em>읽을 이유</em>가 없어집니다</span></h2>
-      <p class="v-sub"><span class="kc"><span class="kc">막기만,</span> <span class="kc">기다리기만 해도 지지 않으면 대전은 반응 속도 싸움이 됩니다.</span></span> <span class="kc"><span class="kc">제가 원한 건 <mark class="reading-ink">상대의 습관,</mark></span><mark class="reading-ink"> </mark><span class="kc"><mark class="reading-ink">거리, 남은 자원을 읽고 수를 바꾸는 대전</mark>이었습니다.</span></span></p>
+      <p class="v-sub"><span class="kc"><span class="kc">막기만,</span> <span class="kc">기다리기만 해도 지지 않으면 대전은 반응 속도 싸움이 됩니다.</span></span> <span class="kc"><span class="kc">제가 원한 건 상대의 습관,</span> <span class="kc">거리, 남은 자원을 읽고 수를 바꾸는 대전이었습니다.</span></span></p>
       <figure class="v-vis">
         <ul class="kd-four" aria-label="공짜로 두면 정답이 되는 수 네 가지">
           <li><img src="../assets/b1d58b82656de9521d0f726e.webp" alt="칼이 가드에 막히는 순간"><b>막기만 한다</b><span>계속 막아도 손해가 없으면, 막는 게 정답입니다.</span></li>
@@ -551,10 +548,10 @@ img.zoom{cursor:zoom-in}
       </div>
       <p class="v-note"><span class="kc">왼쪽 화면은 맞거나 막은 순간에서 20틱(1/3초) 뒤입니다.</span> <span class="kc"><span class="kc">막은 쪽은 밀려나고,</span> <span class="kc">맞힌 쪽은 따라붙습니다.</span></span> <span class="kc">맞아서는 거리를 벌 수 없게 한 것입니다.</span></p>
       <details class="v-more"><summary>나머지 수에 건 대가</summary><div class="in">
-        <p><span class="kc"><span class="kc"><b>후퇴</b>: <mark class="reading-pen">백스텝 3,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">전진 스텝 4로 두었습니다.</mark></span></span> <span class="kc"><mark class="reading-ink">물러나는 쪽이 쫓는 쪽보다 빠르면 압박 자체가 성립하지 않기 때문입니다.</mark></span> <span class="kc">한 번은 피해도 계속 쫓기면 잡힙니다.</span></p>
+        <p><span class="kc"><span class="kc"><b>후퇴</b>: 백스텝 3,</span> <span class="kc">전진 스텝 4로 두었습니다.</span></span> <span class="kc">물러나는 쪽이 쫓는 쪽보다 빠르면 압박 자체가 성립하지 않기 때문입니다.</span> <span class="kc">한 번은 피해도 계속 쫓기면 잡힙니다.</span></p>
         <p><span class="kc"><span class="kc"><b>쳐내기(패링)</b>: 칼을 보고 누르면 늦도록,</span> <span class="kc">가드를 뗐다 다시 눌러 미리 깔아 둬야 나갑니다.</span></span> <span class="kc">이동 직후에는 나가지 않습니다.</span></p>
         <p><span class="kc"><b>기다리기</b>: 전진 공격이 기다리기를,</span> <span class="kc">미리 깔아 둔 공격이 전진 공격을,</span> <span class="kc">기다리기가 미리 깐 공격의 헛침을 이기게 순환시켰습니다.</span></p>
-        <p><span class="kc"><span class="kc"><b>잃는 크기</b>: <mark class="reading-pen">일반 명중은 20,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">쳐내기를 빗나가 맞으면 클린히트 50</mark>입니다.</span></span> <span class="kc"><mark class="reading-ink">반격하다 맞는 것과 쳐내다 맞는 것의 손실이 같으면 쳐내기만 반복하는 방어가 정답이 됩니다.</mark></span></p>
+        <p><span class="kc"><span class="kc"><b>잃는 크기</b>: 일반 명중은 20,</span> <span class="kc">쳐내기를 빗나가 맞으면 클린히트 50입니다.</span></span> <span class="kc">반격하다 맞는 것과 쳐내다 맞는 것의 손실이 같으면 쳐내기만 반복하는 방어가 정답이 됩니다.</span></p>
         <p><span class="kc">원칙은 제 설계 의도 문서에,</span> <span class="kc">거리 값은 2026.09.20 거리 기준 문서에 있습니다.</span></p>
       </div></details>
     </section>
@@ -599,7 +596,7 @@ img.zoom{cursor:zoom-in}
       </div>
       <details class="v-more"><summary>거리 기준과 사거리</summary><div class="in">
         <p><span class="kc">간격 = 1 + 가드 횟수 × 1(벽은 밀림을 막습니다).</span> <span class="kc">가드는 체간을 내고 시간을 사서 탈출할 기회를 만드는 선택이 됩니다.</span></p>
-        <p><span class="kc">AI 작업 중 전진찌르기 사거리가 5.5에서 5로 바뀌어 있었습니다.</span> <span class="kc"><span class="kc">세 번 막은 뒤(거리 4) 물러나는 상대를 잡으려면 <mark class="reading-pen">5.5가 필요해 되돌렸고</mark>,</span> <span class="kc">조금 늦게 눌러도 닿는 여유로 남겼습니다(결정 기록 D-093 → D-106 → D-143).</span></span></p>
+        <p><span class="kc">AI 작업 중 전진찌르기 사거리가 5.5에서 5로 바뀌어 있었습니다.</span> <span class="kc"><span class="kc">세 번 막은 뒤(거리 4) 물러나는 상대를 잡으려면 5.5가 필요해 되돌렸고,</span> <span class="kc">조금 늦게 눌러도 닿는 여유로 남겼습니다(결정 기록 D-093 → D-106 → D-143).</span></span></p>
       </div></details>
     </section>
 
@@ -607,7 +604,7 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" id="kd-p3" data-step="체간 설계" data-short="체간 250: 여섯 번째 가드에 붕괴">
       <h2><span class="kc">체간: 다섯 번은 버티고,</span> <span class="kc"><em>여섯 번째 가드</em>에 무너집니다</span></h2>
-      <p class="v-sub"><span class="kc"><mark class="reading-pen">막을 때마다 쌓이는 양이 1.5배씩 커져</mark> 막기만 하는 방어에는 끝이 있습니다.</span> <span class="kc"><span class="kc">끝이 가까울수록 막을지,</span> <span class="kc">쳐낼지,</span> <span class="kc">이중공격일지를 서로 읽게 됩니다.</span></span></p>
+      <p class="v-sub"><span class="kc">막을 때마다 쌓이는 양이 1.5배씩 커져 막기만 하는 방어에는 끝이 있습니다.</span> <span class="kc"><span class="kc">끝이 가까울수록 막을지,</span> <span class="kc">쳐낼지,</span> <span class="kc">이중공격일지를 서로 읽게 됩니다.</span></span></p>
       <div class="v-two">
         <div class="v-panel kd-pst" id="kd-pst">
           <h3>체간 0에서 연속으로 막을 때, 한도 250</h3>
@@ -633,13 +630,13 @@ img.zoom{cursor:zoom-in}
       </div>
       <details class="v-more"><summary>수치를 정한 방법</summary><div class="in">
         <p><span class="kc"><span class="kc">체력 250,</span> <span class="kc">체간 250,</span> <span class="kc">첫 증가 16,</span> <span class="kc">1.5배를 초기값으로 채택했습니다(D-050).</span></span> <span class="kc"><span class="kc">다섯 번째 211,</span> <span class="kc">여섯 번째 332.5라서 “여섯 번 버틴다”⁠가 아니라 “여섯 번째에 무너진다”⁠로 기록했습니다(D-079).</span></span> <span class="kc"><span class="kc">연속 가드가 끊기거나 중간 회복,</span> <span class="kc">피격이 끼면 다른 계산입니다.</span></span></p>
-        <p>이중공격은 쳐내기 성공을 함정으로 만드는 기술입니다. 첫 칼을 쳐내면 빈틈이 보이지만, 회전 2타가 그 쳐내기를 처벌합니다. 대신 <mark class="reading-pen">첫 칼을 막은 뒤 반격찌르기를 내면 회전 틈이 끊깁니다.</mark> 이중공격도 늘 통하는 수가 되지 않게 한 것입니다(2026.09.17 제가 다시 확인한 의도). 영상은 10월 빌드의 입력 재생입니다.</p>
+        <p>이중공격은 쳐내기 성공을 함정으로 만드는 기술입니다. 첫 칼을 쳐내면 빈틈이 보이지만, 회전 2타가 그 쳐내기를 처벌합니다. 대신 첫 칼을 막은 뒤 반격찌르기를 내면 회전 틈이 끊깁니다. 이중공격도 늘 통하는 수가 되지 않게 한 것입니다(2026.09.17 제가 다시 확인한 의도). 영상은 10월 빌드의 입력 재생입니다.</p>
       </div></details>
     </section>
 
     <section class="v-beat" id="kd-verify" data-step="검증" data-short="검사 72 → 468회, 직접 돌려 본 결과로 판정">
       <h2><span class="kc">검사가 통과해도,</span> <span class="kc"><em>게임에서 직접 돌려 본 결과</em>로 판정했습니다</span></h2>
-      <p class="v-sub"><span class="kc">제가 감사를 요청해 실제 입력을 재생하는 검사를 72회에서 468회로 넓혔고,</span> <span class="kc"><mark class="reading-ink">그 검사도 놓친 장면 파일의 옛 값 8개</mark>는 <mark class="reading-pen">직접 플레이해서 찾았습니다.</mark></span></p>
+      <p class="v-sub"><span class="kc">제가 감사를 요청해 실제 입력을 재생하는 검사를 72회에서 468회로 넓혔고,</span> <span class="kc">그 검사도 놓친 장면 파일의 옛 값 8개는 직접 플레이해서 찾았습니다.</span></p>
       <div class="v-two">
         <div class="v-panel kd-cov">
           <h3><span class="kc">입력 재생 검사가 넓어진 기록,</span> <span class="kc">회차 = 장면 × 4박자</span></h3>
@@ -685,14 +682,14 @@ img.zoom{cursor:zoom-in}
       <blockquote class="v-quote kd-q">“돌렸어 해보니 안고쳐진 거 많은데? 검증하고 하나씩 다 고쳐 다시”
         <footer>직접 플레이한 뒤 제가 AI에 보낸 말, 결정 기록 D-155, 2026.09.17</footer></blockquote>
       <details class="v-more"><summary>고친 것과 바꾼 기준</summary><div class="in">
-        <p><span class="kc"><span class="kc">Unity가 장면 파일에 값을 따로 저장해,</span> <span class="kc"><mark class="reading-ink">코드를 고쳐도 게임은 옛 값으로 돌고 있었습니다.</mark></span></span> <span class="kc">에러도 경고도 없었습니다.</span> <span class="kc"><span class="kc">AI가 장면의 값 24곳,</span> <span class="kc">참조 17곳을 고치고,</span> <span class="kc">코드 기본값이 바뀌면 장면 값을 되돌리는 장치와 장면 검증 도구를 넣었습니다.</span></span></p>
-        <p><span class="kc">그 뒤로 ‘고쳤다’⁠는 <mark class="reading-pen">게임이 그 값을 들고 도는 것을 확인했을 때만</mark> 씁니다.</span> <span class="kc"><span class="kc">감사 요청,</span> <span class="kc">직접 플레이,</span> <span class="kc">판정은 제가,</span> <span class="kc">검사 코드 작성과 수정은 AI가 했습니다.</span></span> <span class="kc"><mark class="reading-pen">계산이 통과하는 것과 재미가 검증되는 것은 별개로 다뤘습니다.</mark></span></p>
+        <p><span class="kc"><span class="kc">Unity가 장면 파일에 값을 따로 저장해,</span> <span class="kc">코드를 고쳐도 게임은 옛 값으로 돌고 있었습니다.</span></span> <span class="kc">에러도 경고도 없었습니다.</span> <span class="kc"><span class="kc">AI가 장면의 값 24곳,</span> <span class="kc">참조 17곳을 고치고,</span> <span class="kc">코드 기본값이 바뀌면 장면 값을 되돌리는 장치와 장면 검증 도구를 넣었습니다.</span></span></p>
+        <p><span class="kc">그 뒤로 ‘고쳤다’⁠는 게임이 그 값을 들고 도는 것을 확인했을 때만 씁니다.</span> <span class="kc"><span class="kc">감사 요청,</span> <span class="kc">직접 플레이,</span> <span class="kc">판정은 제가,</span> <span class="kc">검사 코드 작성과 수정은 AI가 했습니다.</span></span> <span class="kc">계산이 통과하는 것과 재미가 검증되는 것은 별개로 다뤘습니다.</span></p>
       </div></details>
     </section>
 
     <section class="v-beat" id="kd-result" data-step="결과" data-short="13일의 대전, 12월 말 itch.io 공개">
       <h2>13일 동안 규칙이 <em>사슬처럼 이어지는 대전</em>을 붙어 볼 수 있게 만들었습니다</h2>
-      <p class="v-sub"><span class="kc"><span class="kc">Windows 프로토타입,</span> <span class="kc">AI 상대 세 난이도,</span> <span class="kc">튜토리얼까지 만들고,</span> <span class="kc">직접 플레이하며 고쳤습니다.</span></span> <span class="kc"><span class="kc">에셋을 채워 2026년 12월 말 itch.io에 공개하고,</span> <span class="kc"><mark class="reading-pen">처음 해 보는 사람들의 피드백을 받을 예정입니다.</mark></span></span></p>
+      <p class="v-sub"><span class="kc"><span class="kc">Windows 프로토타입,</span> <span class="kc">AI 상대 세 난이도,</span> <span class="kc">튜토리얼까지 만들고,</span> <span class="kc">직접 플레이하며 고쳤습니다.</span></span> <span class="kc"><span class="kc">에셋을 채워 2026년 12월 말 itch.io에 공개하고,</span> <span class="kc">처음 해 보는 사람들의 피드백을 받을 예정입니다.</span></span></p>
       <div class="v-two kd-res">
         <figure class="v-vis"><img class="v-shot zoom" src="../assets/1cbb244921635e78da95af32.webp" alt="튜토리얼 선택 화면. 기본 5단계와 원하는 기술만 고르는 심화 목록"><figcaption class="v-cap">기본 5단계를 마치면 대전으로 넘어가고, 심화는 원하는 기술만 골라 배웁니다.</figcaption></figure>
         <figure class="v-vis"><img class="v-shot zoom" src="../assets/55787b49ee10d089a4b6bd12.webp" alt="황혼의 원형 경기장에서 칼을 들고 공방 중인 두 검객"><figcaption class="v-cap"><span class="kc">프로토타입 화면,</span> <span class="kc">의상, 담장,</span> <span class="kc">문은 AI가 작성한 생성 코드,</span> <span class="kc">골격, 동작,</span> <span class="kc">칼은 이전부터 갖고 있던 에셋,</span> <span class="kc">나무는 Kenney CC0입니다.</span></figcaption></figure>

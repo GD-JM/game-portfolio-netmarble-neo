@@ -9,9 +9,6 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23111111'/><circle cx='8' cy='8' r='4.5' fill='%23ffffff'/></svg>">
 <style>
 /* v42 · 여러 권 공용 서식. 한 권 = 한 프로젝트 = 기획력 하나. 기본은 어둡게, 밝게로 바꿀 수 있음 */
-@font-face{font-family:SUIT;src:url('../assets/7a1971b4e54d6d797f105f2d.woff2') format('woff2');font-weight:400 500;font-display:swap}
-@font-face{font-family:SUIT;src:url('../assets/044e7df5d44e38ea371e9d80.woff2') format('woff2');font-weight:600 700;font-display:swap}
-@font-face{font-family:SUIT;src:url('../assets/a48987d6336e253c148243fd.woff2') format('woff2');font-weight:800 900;font-display:swap}
 @font-face{font-family:Arrows;src:local('Segoe UI'),local('Segoe UI Symbol'),local('Apple SD Gothic Neo'),local('Malgun Gothic');unicode-range:U+2190-21FF}
 
 :root,[data-theme="dark"]{
@@ -40,7 +37,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 Arrows,SUIT,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
   -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 img,video{max-width:100%;display:block}
 a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--pc) 70%,transparent)}
@@ -51,10 +48,10 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 /* 위 띠 */
 .v-top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:14px;height:56px;padding:0 clamp(16px,4vw,40px);
   background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-.v-top .home{font:800 15px/1 Arrows,SUIT,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.v-top .home{font:800 15px/1 "Pretendard Variable",sans-serif;text-decoration:none;letter-spacing:-.01em}
 .v-top .home b{color:var(--pc)}
 .v-top .now{font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.v-top button,.v-top a.btn{appearance:none;font:700 13px/1 Arrows,SUIT,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.v-top button,.v-top a.btn{appearance:none;font:700 13px/1 "Pretendard Variable",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .v-top button:hover,.v-top a.btn:hover{border-color:var(--ink-3)}
 .v-prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--pc)}
 
@@ -62,23 +59,23 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;padding:120px clamp(16px,6vw,72px) clamp(40px,7vh,80px);
   background:var(--shade),var(--bg-img,none) center/cover no-repeat;color:#f6f5f1;isolation:isolate}
 .v-hero .in{max-width:1080px;width:100%}
-.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 Arrows,SUIT,sans-serif;color:#e9e8e3;margin:0 0 22px}
+.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 "Pretendard Variable",sans-serif;color:#e9e8e3;margin:0 0 22px}
 .v-hero .kind i{width:28px;height:3px;background:var(--pc);display:inline-block}
-.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 Arrows,SUIT,sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
+.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 "Pretendard Variable",sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
 .v-hero .lead{font-size:clamp(16px,1.6vw,20px);line-height:1.7;max-width:40em;color:#dedcd5;margin:0 0 34px}
 .v-facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.22)}
 .v-facts div{min-width:0}
 .v-facts dt{font-size:12.5px;color:#b9b8b2;margin:0 0 4px}
-.v-facts dd{margin:0;font:800 17px/1.35 Arrows,SUIT,sans-serif;color:#fff}
+.v-facts dd{margin:0;font:800 17px/1.35 "Pretendard Variable",sans-serif;color:#fff}
 
 /* 본문: 왼쪽 논지 줄 + 오른쪽 장면 */
 .v-wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .v-spine{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:40px 0 24px}
-.v-spine p{font:800 12.5px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-3);margin:0 0 14px}
+.v-spine p{font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3);margin:0 0 14px}
 .v-spine ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
 .v-spine li a{display:block;padding:9px 0 9px 16px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--ink-3);transition:color .2s,border-color .2s}
-.v-spine li a span{display:block;font:800 11.5px/1.3 Arrows,SUIT,sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
-.v-spine li a b{display:block;font:700 13.5px/1.45 Arrows,SUIT,sans-serif}
+.v-spine li a span{display:block;font:800 11.5px/1.3 "Pretendard Variable",sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
+.v-spine li a b{display:block;font:700 13.5px/1.45 "Pretendard Variable",sans-serif}
 .v-spine li a:hover{color:var(--ink)}
 .v-spine li a[aria-current]{color:var(--ink);border-left-color:var(--pc)}
 .v-main{min-width:0}
@@ -86,7 +83,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-beat{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft);scroll-margin-top:60px}
 .v-beat:first-child{border-top:0}
 .v-step{display:none}
-.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 Arrows,SUIT,sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
+.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 "Pretendard Variable",sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
 .v-beat h2 em{font-style:normal;color:var(--accent)}
 .v-sub{font-size:17px;line-height:1.75;color:var(--ink-2);max-width:42em;margin:0 0 30px}
 .v-vis{margin:0 0 18px}
@@ -101,7 +98,7 @@ img.zoom{cursor:zoom-in}
 
 /* 더 보기 · 근거 */
 .v-more{margin:18px 0 0;border-top:1px solid var(--line-soft)}
-.v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-2)}
+.v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .v-more summary::-webkit-details-marker{display:none}
 .v-more summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .2s}
 .v-more[open] summary::before{transform:rotate(45deg)}
@@ -112,22 +109,22 @@ img.zoom{cursor:zoom-in}
 .v-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .v-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .v-panel{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
-.v-panel h3{font:800 15px/1.4 Arrows,SUIT,sans-serif;margin:0 0 12px;color:var(--ink-2)}
-.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 Arrows,SUIT,sans-serif;letter-spacing:-.015em}
-.v-quote footer{font:500 13px/1.5 Arrows,SUIT,sans-serif;color:var(--ink-3);margin-top:12px}
+.v-panel h3{font:800 15px/1.4 "Pretendard Variable",sans-serif;margin:0 0 12px;color:var(--ink-2)}
+.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 "Pretendard Variable",sans-serif;letter-spacing:-.015em}
+.v-quote footer{font:500 13px/1.5 "Pretendard Variable",sans-serif;color:var(--ink-3);margin-top:12px}
 .v-flow{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;counter-reset:f}
 .v-flow>div{position:relative;padding:18px 22px 18px 0}
-.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 Arrows,SUIT,sans-serif;margin-bottom:12px}
+.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 "Pretendard Variable",sans-serif;margin-bottom:12px}
 .v-flow>div:not(:last-child)::after{content:"";position:absolute;top:32px;left:36px;right:8px;height:1px;background:var(--line)}
-.v-flow b{display:block;font:800 16px/1.4 Arrows,SUIT,sans-serif;margin-bottom:4px}
+.v-flow b{display:block;font:800 16px/1.4 "Pretendard Variable",sans-serif;margin-bottom:4px}
 .v-flow span{font-size:13.5px;color:var(--ink-3);line-height:1.55;display:block}
 .v-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 Arrows,SUIT,sans-serif}
+.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 "Pretendard Variable",sans-serif}
 .v-chips li.on{background:var(--pc);color:var(--on-pc);border-color:transparent}
 
 /* 토글: <div class="v-seg" data-for="id"><button data-v="a">…</button></div> → #id[data-v="a"] */
 .v-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line-soft);margin:0 0 16px}
-.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 Arrows,SUIT,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
+.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 "Pretendard Variable",sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
 .v-seg button[aria-pressed="true"]{background:var(--pc);color:var(--on-pc)}
 [data-v] [data-show]{display:none}
 [data-v="a"] [data-show~="a"],[data-v="b"] [data-show~="b"],[data-v="c"] [data-show~="c"],[data-v="d"] [data-show~="d"]{display:revert}
@@ -136,32 +133,32 @@ img.zoom{cursor:zoom-in}
 .v-bars .r{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) auto;gap:14px;align-items:center;margin:10px 0}
 .v-bars .l{font-size:14px;color:var(--ink-2);line-height:1.4}
 .v-bars .t{height:30px;border-radius:6px;background:var(--card2);overflow:hidden;display:flex;gap:2px}
-.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 Arrows,SUIT,sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
+.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 "Pretendard Variable",sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
 .v-bars .t i.dim{background:color-mix(in srgb,var(--ink) 22%,var(--card2));color:var(--ink)}
 [data-v="b"] .v-bars .t i{width:var(--b,var(--a,0%))}
 [data-v="c"] .v-bars .t i{width:var(--c,var(--a,0%))}
-.v-bars b{font:900 16px/1 Arrows,SUIT,sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
-.v-big{font:900 clamp(48px,8vw,96px)/1 Arrows,SUIT,sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.v-bars b{font:900 16px/1 "Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.v-big{font:900 clamp(48px,8vw,96px)/1 "Pretendard Variable",sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
 
 /* 댓글 · 대화 */
 .v-thread{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .v-thread li{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 20px}
 .v-thread li.me{background:color-mix(in srgb,var(--pc) 13%,var(--card))}
-.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 Arrows,SUIT,sans-serif;margin-bottom:6px}
+.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 "Pretendard Variable",sans-serif;margin-bottom:6px}
 .v-thread .who em{font-style:normal;font-weight:700;color:var(--accent)}
 .v-thread .who time{font-weight:500;color:var(--ink-3);font-size:12.5px;margin-left:auto}
 .v-thread p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.7}
 
 /* 마무리 · 면접 질문 */
 .v-qa{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft)}
-.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 Arrows,SUIT,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 "Pretendard Variable",sans-serif;letter-spacing:-.03em;margin:0 0 8px}
 .v-qa ol{margin:24px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;gap:2px}
-.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 Arrows,SUIT,sans-serif}
-.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 Arrows,SUIT,sans-serif}
+.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 "Pretendard Variable",sans-serif}
+.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 "Pretendard Variable",sans-serif}
 .v-foot{max-width:1280px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 80px;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line-soft)}
 .v-foot a{display:inline-flex;flex-direction:column;gap:2px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;min-width:200px;flex:1}
 .v-foot a small{font-size:12px;color:var(--ink-3)}
-.v-foot a b{font:800 15px/1.4 Arrows,SUIT,sans-serif}
+.v-foot a b{font:800 15px/1.4 "Pretendard Variable",sans-serif}
 .v-foot a:hover{border-color:var(--pc)}
 
 @media (max-width:1040px){
@@ -192,7 +189,7 @@ img.zoom{cursor:zoom-in}
 .v-qa.own li{display:block;padding:0}
 .v-qa.own li::before{display:none}
 .v-qa.own details{border-top:1px solid var(--line-soft)}
-.v-qa.own summary{cursor:pointer;list-style:none;padding:16px 0;font:700 16px/1.6 Arrows,SUIT,sans-serif}
+.v-qa.own summary{cursor:pointer;list-style:none;padding:16px 0;font:700 16px/1.6 "Pretendard Variable",sans-serif}
 .v-qa.own summary::-webkit-details-marker{display:none}
 .v-qa.own summary::before{content:'Q';color:var(--accent);font-weight:900;margin-right:10px}
 .v-qa.own .a{padding:0 0 18px 22px;color:var(--ink-2);font-size:15px;line-height:1.7}
@@ -215,29 +212,29 @@ img.zoom{cursor:zoom-in}
 .dg-box [hidden]{display:none!important}
 .dg-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;counter-reset:fl}
 .dg-steps li{padding:10px 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--card2);counter-increment:fl;min-width:0;transition:background .2s,border-color .2s}
-.dg-steps b{display:block;font:800 14px/1.35 SUIT,sans-serif}
+.dg-steps b{display:block;font:800 14px/1.35 "Pretendard Variable",sans-serif}
 .dg-steps b::before{content:counter(fl) " ";color:var(--ink-3);font-weight:700}
 .dg-steps span{display:block;font-size:12px;line-height:1.45;color:var(--ink-3);margin-top:2px}
 .dg-steps li.on{background:var(--pc);border-color:var(--pc)}
 .dg-steps li.on b,.dg-steps li.on b::before,.dg-steps li.on span{color:var(--on-pc)}
 .dg-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.dg-btn{appearance:none;font:700 14px/1 SUIT,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:11px 16px;cursor:pointer}
+.dg-btn{appearance:none;font:700 14px/1 "Pretendard Variable",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:11px 16px;cursor:pointer}
 .dg-btn:hover{border-color:var(--ink-3)}
 .dg-btn.key{background:var(--pc);color:var(--on-pc);border-color:transparent}
 .dg-btn[disabled]{opacity:.4;cursor:not-allowed}
-.dg-say{font:700 15px/1.6 SUIT,sans-serif;margin:0 0 16px;min-height:3.2em}
+.dg-say{font:700 15px/1.6 "Pretendard Variable",sans-serif;margin:0 0 16px;min-height:3.2em}
 .dg-pool{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dg-pool li{position:relative;display:flex;flex-direction:column;gap:3px;padding:14px 14px 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--card2);min-width:0;transition:opacity .25s,box-shadow .2s}
-.dg-pool li>b{font:900 15.5px/1.35 SUIT,sans-serif;padding-right:30px}
-.dg-src{font:700 12px/1.4 SUIT,sans-serif;color:var(--accent)}
+.dg-pool li>b{font:900 15.5px/1.35 "Pretendard Variable",sans-serif;padding-right:30px}
+.dg-src{font:700 12px/1.4 "Pretendard Variable",sans-serif;color:var(--accent)}
 .dg-cue{font-size:13px;line-height:1.5;color:var(--ink-2)}
 .dg-ax{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.dg-ax i,.dg-ax s{font:800 11.5px/1 SUIT,sans-serif;padding:4px 7px;border-radius:5px}
+.dg-ax i,.dg-ax s{font:800 11.5px/1 "Pretendard Variable",sans-serif;padding:4px 7px;border-radius:5px}
 .dg-ax i{font-style:normal;background:color-mix(in srgb,var(--pc) 18%,var(--card));border:1px solid color-mix(in srgb,var(--pc) 50%,transparent)}
 .dg-ax i.cut{background:none;border-style:dashed;color:var(--ink-3);text-decoration:line-through}
 .dg-ax s{text-decoration:none;color:var(--ink-3);border:1px dashed var(--line)}
-.dg-ord{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;display:none;place-items:center;font:900 13px/1 SUIT,sans-serif;background:var(--pc);color:var(--on-pc)}
-.dg-st{font:700 12px/1.4 SUIT,sans-serif;color:var(--ink-3);margin-top:2px}
+.dg-ord{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;display:none;place-items:center;font:900 13px/1 "Pretendard Variable",sans-serif;background:var(--pc);color:var(--on-pc)}
+.dg-st{font:700 12px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3);margin-top:2px}
 .dg-st:empty{display:none}
 .dg-pool.drawn li{opacity:.35}
 .dg-pool.drawn li.pick{opacity:1}
@@ -246,7 +243,7 @@ img.zoom{cursor:zoom-in}
 .dg-pool li.done .dg-st{color:var(--ink-2)}
 .dg-axes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:18px 0 0}
 .dg-axes div{border-top:2px solid var(--pc);padding-top:6px;min-width:0}
-.dg-axes dt{font:800 12.5px/1.4 SUIT,sans-serif}
+.dg-axes dt{font:800 12.5px/1.4 "Pretendard Variable",sans-serif}
 .dg-axes dd{margin:2px 0 0;font-size:12.5px;color:var(--ink-3)}
 
 /* 검증: 고친 판단 세 가지 (한 번에 하나) */
@@ -255,26 +252,26 @@ img.zoom{cursor:zoom-in}
 .dg-fx{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;align-items:start}
 .dg-was,.dg-now{margin:0;padding:16px 18px;border-radius:12px;background:var(--card2);min-width:0}
 .dg-now{background:color-mix(in srgb,var(--pc) 13%,var(--card))}
-.dg-k{font:800 12.5px/1.4 SUIT,sans-serif;color:var(--accent);margin:0 0 8px}
+.dg-k{font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--accent);margin:0 0 8px}
 .dg-was>p:not(.dg-k),.dg-now>p:not(.dg-k){margin:0 0 10px;font-size:15px;line-height:1.6;color:var(--ink-2)}
 .dg-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.dg-tags li{padding:7px 11px;border-radius:999px;border:1px solid var(--line);font:700 13px/1.2 SUIT,sans-serif}
+.dg-tags li{padding:7px 11px;border-radius:999px;border:1px solid var(--line);font:700 13px/1.2 "Pretendard Variable",sans-serif}
 .dg-tags li.x{text-decoration:line-through;color:var(--ink-3);border-style:dashed}
 .dg-tags li.on{background:var(--pc);color:var(--on-pc);border-color:transparent}
 .dg-fx img{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:8px;background:#f7f8f3}
 .dg-fx figcaption{font-size:13px;line-height:1.55;color:var(--ink-3);margin-top:8px}
-.dg-why1{grid-column:1/-1;margin:2px 0 0;font:700 15.5px/1.65 SUIT,sans-serif;color:var(--ink)}
+.dg-why1{grid-column:1/-1;margin:2px 0 0;font:700 15.5px/1.65 "Pretendard Variable",sans-serif;color:var(--ink)}
 
 /* 결과: 원기획서 쪽 · 확인할 것 */
 .dg-pages{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .dg-check{margin:28px 0 0;border-top:2px solid var(--pc)}
 .dg-check .r{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
-.dg-check .r.h span{font:800 12.5px/1.4 SUIT,sans-serif;color:var(--ink-3)}
-.dg-check b{font:800 15px/1.5 SUIT,sans-serif}
+.dg-check .r.h span{font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3)}
+.dg-check b{font:800 15px/1.5 "Pretendard Variable",sans-serif}
 .dg-check .r:not(.h) span{font-size:14.5px;line-height:1.6;color:var(--ink-2)}
 .dg-errata{list-style:none;margin:0;padding:0}
 .dg-errata li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line-soft);font-size:14.5px;line-height:1.6}
-.dg-errata b{font:800 13.5px/1.6 SUIT,sans-serif;color:var(--ink)}
+.dg-errata b{font:800 13.5px/1.6 "Pretendard Variable",sans-serif;color:var(--ink)}
 
 @media (max-width:1040px){
   .dg-pool{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -306,8 +303,8 @@ img.zoom{cursor:zoom-in}
 .dg-role ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.75}
 .dg-role .v-panel:first-child{background:color-mix(in srgb,var(--pc) 12%,var(--card))}
 .dg-map{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:28px;border-top:2px solid var(--pc)}
-.dg-map li{break-inside:avoid;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft);font:700 15.5px/1.55 SUIT,sans-serif}
-.dg-map span{font:800 12.5px/1.95 SUIT,sans-serif;color:var(--accent)}
+.dg-map li{break-inside:avoid;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft);font:700 15.5px/1.55 "Pretendard Variable",sans-serif}
+.dg-map span{font:800 12.5px/1.95 "Pretendard Variable",sans-serif;color:var(--accent)}
 @media (max-width:760px){.dg-map{columns:1}}
 .dg-game img{aspect-ratio:2.15/1;object-fit:cover;background:#000}
 .dg-nw{white-space:nowrap}
@@ -322,18 +319,18 @@ img.zoom{cursor:zoom-in}
 
 /* 한 회차 구성: 한 회차, 판단 칩, 보스별 풀 */
 .dg-acts{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.dg-acts li{padding:8px 10px;border-radius:10px;border:1px solid var(--line-soft);background:var(--card2);font:800 13.5px/1.3 SUIT,sans-serif;color:var(--ink-3);text-align:center;min-width:0;transition:background .2s,color .2s}
-.dg-acts li b{display:block;font:700 12px/1.4 SUIT,sans-serif;color:inherit;min-height:1.4em}
+.dg-acts li{padding:8px 10px;border-radius:10px;border:1px solid var(--line-soft);background:var(--card2);font:800 13.5px/1.3 "Pretendard Variable",sans-serif;color:var(--ink-3);text-align:center;min-width:0;transition:background .2s,color .2s}
+.dg-acts li b{display:block;font:700 12px/1.4 "Pretendard Variable",sans-serif;color:inherit;min-height:1.4em}
 .dg-acts li.on{background:var(--pc);border-color:var(--pc);color:var(--on-pc)}
 .dg-acts li.done{color:var(--ink-2)}
 .dg-run{list-style:none;margin:0 0 16px;padding:12px 14px;display:grid;gap:8px;border:1px solid var(--line-soft);border-radius:10px;background:var(--card2)}
 .dg-run[hidden]{display:none}
 .dg-run li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
-.dg-run li>b{font:800 13px/1.5 SUIT,sans-serif;min-width:7.6em}
+.dg-run li>b{font:800 13px/1.5 "Pretendard Variable",sans-serif;min-width:7.6em}
 .dg-pools{display:grid;gap:16px}
-.dg-gh{font:800 13.5px/1.4 SUIT,sans-serif;color:var(--accent);margin:0 0 8px}
+.dg-gh{font:800 13.5px/1.4 "Pretendard Variable",sans-serif;color:var(--accent);margin:0 0 8px}
 .dg-gh small{font-weight:600;font-size:12.5px;color:var(--ink-3);margin-left:6px}
-.dg-j{display:inline-block;font:800 11.5px/1 SUIT,sans-serif;font-style:normal;padding:4px 8px;border-radius:999px;border:1px solid var(--jc);background:color-mix(in srgb,var(--jc) 24%,var(--card));color:var(--ink);white-space:nowrap}
+.dg-j{display:inline-block;font:800 11.5px/1 "Pretendard Variable",sans-serif;font-style:normal;padding:4px 8px;border-radius:999px;border:1px solid var(--jc);background:color-mix(in srgb,var(--jc) 24%,var(--card));color:var(--ink);white-space:nowrap}
 .j-b{--jc:#5b9bea}.j-g{--jc:#3fb58d}.j-y{--jc:#d9a93c}.j-p{--jc:#9b84ef}.j-r{--jc:#e06a6a}.j-o{--jc:#e8853a}
 .dg-run .dg-j{font-size:12.5px;padding:5px 9px}
 .dg-box .dg-ord{width:auto;min-width:24px;padding:0 7px;border-radius:12px}
@@ -346,7 +343,7 @@ img.zoom{cursor:zoom-in}
 
 .kc{display:inline-block}
 </style>
-<link rel="stylesheet" href="../assets/reading-marks.css?v=20261204b">
+<link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
 </head>
 <body data-p="dungeon">
 <header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">쿠크세이튼의 랜덤 박스: 외운 절차를 틀리지 않는 부담을, 역할을 스스로 판단하는 재미로 바꾸는 협동 콘텐츠 설계</span><a class="btn" href="../downloads/쿠크세이튼의_랜덤_박스.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero" style="--bg-img:url('../assets/f59e1f0802bba8975560161e.webp')">
@@ -419,8 +416,8 @@ img.zoom{cursor:zoom-in}
           <figcaption class="v-cap"><span class="kc">레이드 자체에 단서를 심는 일은 장기 처방으로 따로 뒀습니다.</span> <span class="kc">랜덤 박스는 이미 익힌 지식을 쓰는 자리입니다.</span></figcaption></figure>
       </div>
       <details class="v-more"><summary>장기 처방, 다른 모드와 범위를 나눈 이유</summary><div class="in">
-        <p><span class="kc">장기 처방은 보스의 설정과 사전 퀘스트로 대응을 추론하게 하는 것입니다.</span> <span class="kc"><span class="kc">보스 설정,</span> <span class="kc">퀘스트, 연출,</span> <span class="kc">패턴의 학습 순서를 함께 바꿔야 해서 <mark class="reading-ink">기존 레이드에 바로 적용하기 어렵습니다.</mark></span></span></p>
-        <p>개발사가 인원 부담을 덜어 온 길은 셋입니다. 싱글 모드(2024)⁠는 동료에게 받던 정보와 동시에 하던 일을 지웠고, 매칭 모드(2026, 그림자 레이드)⁠는 부활 제한과 전멸 판정을 없앴으며, 종언의 잔영(2026)⁠은 기믹을 크게 정리했습니다. 셋 다 파티 안의 역할 판단을 연습시키지는 않아, <mark class="reading-pen">그 자리를 랜덤 박스가 맡습니다.</mark></p>
+        <p><span class="kc">장기 처방은 보스의 설정과 사전 퀘스트로 대응을 추론하게 하는 것입니다.</span> <span class="kc"><span class="kc">보스 설정,</span> <span class="kc">퀘스트, 연출,</span> <span class="kc">패턴의 학습 순서를 함께 바꿔야 해서 기존 레이드에 바로 적용하기 어렵습니다.</span></span></p>
+        <p>개발사가 인원 부담을 덜어 온 길은 셋입니다. 싱글 모드(2024)⁠는 동료에게 받던 정보와 동시에 하던 일을 지웠고, 매칭 모드(2026, 그림자 레이드)⁠는 부활 제한과 전멸 판정을 없앴으며, 종언의 잔영(2026)⁠은 기믹을 크게 정리했습니다. 셋 다 파티 안의 역할 판단을 연습시키지는 않아, 그 자리를 랜덤 박스가 맡습니다.</p>
         <p>첫 학습의 외부 공략 의존이나 ‘더 퍼스트’⁠의 정보 비공개를 직접 없애지는 않습니다.</p>
       </div></details>
     </section>
@@ -444,7 +441,7 @@ img.zoom{cursor:zoom-in}
       <details class="v-more"><summary>변주가 다시 외울 거리가 되지 않게</summary><div class="in">
         <p><span class="kc"><span class="kc">바꾸는 것은 배치와 정보 분포,</span> <span class="kc">동료의 대응 상황입니다.</span></span> <span class="kc">이미 배운 신호와 정답의 관계를 새 단서 없이 뒤집지 않습니다.</span> <span class="kc">색과 순서를 비트는 변주는 화면에서 대응을 다시 끌어낼 수 있는 기믹(절망의 늪, 석상과 칼, 쿠크를 찾아라)⁠에만 겁니다.</span></p>
         <p><span class="kc">원작에서 어떤 패턴을 예고하던 연출은 다른 뜻으로 쓰지 않습니다.</span> <span class="kc"><span class="kc">세이튼의 주사위는 카드 속박의 전조라 카드 속박에만 쓰고,</span> <span class="kc">박스는 DJ 쿠크의 카운트다운으로 엽니다.</span></span></p>
-        <p><span class="kc"><span class="kc">주간 완료 보상을 제안했지만,</span> <span class="kc"><mark class="reading-ink">보상의 필수성과 소요 시간이 또 하나의 숙제가 되지 않게</mark> 조정해야 합니다.</span></span> <span class="kc"><mark class="reading-pen">강한 변주와 기록 경쟁은 레이드 공백기 이벤트 ‘익스트림’⁠으로 뗐습니다.</mark> 익스트림에서는 실패를 원작의 광기 게이지로 쌓습니다.</span></p>
+        <p><span class="kc"><span class="kc">주간 완료 보상을 제안했지만,</span> <span class="kc">보상의 필수성과 소요 시간이 또 하나의 숙제가 되지 않게 조정해야 합니다.</span></span> <span class="kc">강한 변주와 기록 경쟁은 레이드 공백기 이벤트 ‘익스트림’⁠으로 뗐습니다. 익스트림에서는 실패를 원작의 광기 게이지로 쌓습니다.</span></p>
       </div></details>
     </section>
 
@@ -540,7 +537,7 @@ img.zoom{cursor:zoom-in}
             <ul class="dg-tags"><li class="x">몸이 빛나면 안쪽</li><li class="x">바닥 3연타 뒤 카운터</li><li class="x">강하 대 지형파괴, 같은 점프</li><li class="x">소리로만 푸는 ‘환영의 검’</li><li class="x">분신 위치 족보</li></ul></div>
           <div class="dg-now"><p class="dg-k">확인한 판정 단서</p><p>출처 두 곳 이상에서 확인한 설명을 기준으로 삼았습니다.</p>
             <ul class="dg-tags"><li class="on">도끼가 빛나면 바깥</li><li class="on">두 번 구른 직후 카운터</li><li class="on">지형 파괴는 붉은 예고</li><li class="on">석상과 칼</li><li class="on">구슬 족보, 날개는 무작위</li></ul></div>
-          <p class="dg-why1"><span class="kc">규칙을 다시 익히게 하는 던전이 틀린 규칙을 가르치면 안 됩니다.</span> <span class="kc"><mark class="reading-pen">판정 단서는 확인된 원작 문장으로만 쓰고,</mark> 출처마다 다른 값은 던전에서 정한 값으로 밝혔습니다.</span></p>
+          <p class="dg-why1"><span class="kc">규칙을 다시 익히게 하는 던전이 틀린 규칙을 가르치면 안 됩니다.</span> <span class="kc">판정 단서는 확인된 원작 문장으로만 쓰고, 출처마다 다른 값은 던전에서 정한 값으로 밝혔습니다.</span></p>
         </div>
 
         <div class="dg-fx" data-show="d">
@@ -549,7 +546,7 @@ img.zoom{cursor:zoom-in}
             <p><span class="kc">기믹 풀이 발탄에 몰리면,</span> <span class="kc">막마다 보스 한 명을 뽑고 여러 역할 판단을 거치게 하기 어렵습니다.</span></p></div>
           <div class="dg-now"><p class="dg-k">세 보스의 기믹 13종과 앵콜</p>
             <ul class="dg-tags"><li>결속 구슬</li><li>원혼 구슬</li><li>도끼 읽기</li><li>임포스터와 지형 파괴</li><li>보접빨핀</li><li class="on">검빨</li><li>절망의 늪</li><li>석상과 칼</li><li>세이튼을 찾아라</li><li>카드 속박</li><li>쿠크를 찾아라</li><li>카드 미로</li><li>칼날 처형식</li><li>앵콜 빙고</li></ul></div>
-          <p class="dg-why1"><span class="kc"><span class="kc">검빨은 비아키스 1관문 65줄 패턴을 바탕으로 구성하고,</span> <span class="kc">역할 판단 여섯 가지를 고루 시험하도록 세 보스의 기믹을 배치했습니다.</span></span> <span class="kc"><mark class="reading-ink">원작에서 확인되지 않은 규칙을 섞으면 변주가 원작과 다른 답을 가르치므로, 확인한 규칙만 사용합니다.</mark></span></p>
+          <p class="dg-why1"><span class="kc"><span class="kc">검빨은 비아키스 1관문 65줄 패턴을 바탕으로 구성하고,</span> <span class="kc">역할 판단 여섯 가지를 고루 시험하도록 세 보스의 기믹을 배치했습니다.</span></span> <span class="kc">원작에서 확인되지 않은 규칙을 섞으면 변주가 원작과 다른 답을 가르치므로, 확인한 규칙만 사용합니다.</span></p>
         </div>
       </div>
     </section>
