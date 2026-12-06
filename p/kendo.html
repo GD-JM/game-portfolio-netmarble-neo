@@ -382,13 +382,13 @@ img.zoom{cursor:zoom-in}
 <body data-p="kendo">
 <header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">Samurai Kendo: 모든 수에 이유와 받아칠 답이 있고, 사슬처럼 이어지는 대전 규칙 설계</span><a class="btn" href="../downloads/Samurai_Kendo.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero kd-hero" style="--bg-img:url('../assets/b385e0f3ef298d2e375af648.webp')">
   <div class="in">
-    
+
     <h1>Samurai Kendo는 칼 한 자루로 겨루는 1대1 검술 대전입니다</h1>
     <p class="lead"><span class="kc">황혼의 원형 경기장에서 베기,</span> <span class="kc">찌르기, 가드, 쳐내기,</span> <span class="kc">스텝을 골라 상대 체력 250을 0으로 만들면 한 라운드를 따고,</span> <span class="kc">세 라운드를 먼저 따면 이깁니다.</span></p>
-    
-    
+
+
   </div>
-<p class="v-note"><a href="#kd-verify">AI의 수정 보고 뒤, 실제 플레이로 찾은 오류 보기 →</a></p></header>
+<p class="v-cap"><a href="#kd-verify">플레이 검수 사례 보기 →</a></p></header>
 
 <div class="v-wrap">
   <aside class="v-spine" aria-label="기획의 핵심"><p>핵심만 이어 읽기</p><ol></ol></aside>
@@ -400,7 +400,7 @@ img.zoom{cursor:zoom-in}
       <div class="kd-game">
         <figure class="kd-clip">
           <div class="box"><video class="v-shot" src="../assets/cff9a5652fdfd62b17676d8f.mp4" data-auto loop muted playsinline preload="metadata" aria-label="첫 칼이 맞은 뒤 공격자가 따라붙고 다음 칼은 막히는 입력 재생 영상"></video><span class="kd-tag">입력 재생, 소리 없음</span></div>
-          <figcaption><b>한 번의 교환</b><span>첫 칼 명중(체력 250 → 230), 공격자가 따라붙고 다음 칼은 가드, 10월 빌드(2026.10.02 – 03)</span></figcaption>
+          <figcaption class="v-cap">한 번의 교환</figcaption>
         </figure>
         <div class="kd-out">
           <figure><img class="v-shot zoom" src="../assets/b385e0f3ef298d2e375af648.webp" alt="칼이 가드에 막혀 노란 고리와 불꽃이 표시된 순간"><figcaption><b>막으면</b>불꽃이 튀고 체간이 쌓입니다</figcaption></figure>
@@ -413,12 +413,12 @@ img.zoom{cursor:zoom-in}
         <div><dt>일반 명중</dt><dd>−20</dd></div>
         <div><dt>쳐내다 맞으면</dt><dd>−50</dd></div>
       </dl>
-      
+
     </section>
 
     <section class="v-beat" id="kd-role" data-step="역할" data-short="혼자 13일, 규칙은 제가, 코드는 AI">
       <h2><span class="kc">혼자 13일 동안,</span> <span class="kc"><em>규칙과 수치는 제가</em> 정하고 코드는 AI가 작성했습니다</span></h2>
-      
+
       <div class="kd-split kd-role">
         <div><h3>제가 정한 것</h3><ul>
           <li>행동마다 얻는 것과 내주는 것, 상성의 규칙</li>
@@ -451,7 +451,7 @@ img.zoom{cursor:zoom-in}
   <div class="kd-replay-status"><div><span>방어자 체력</span><strong data-r="hp">250 / 250</strong><meter data-r="meter" min="0" max="250" value="250" aria-label="방어자 체력"></meter></div><div><span>공격자</span><b data-r="attacker">대기</b></div><div><span>방어자</span><b data-r="defender">가드</b></div></div>
   <div class="kd-replay-jumps" role="group" aria-label="주요 순간으로 이동"><span>멈춰서 비교</span><button type="button" data-jump="guard">첫 가드</button><button type="button" data-jump="step">옆으로 피하기</button><button type="button" data-jump="result">후속 결과</button></div>
   <p class="kd-replay-result" aria-live="polite"><span class="kc">첫 가드 뒤 같은 스텝을 씁니다.</span> <span class="kc">공격자의 다음 칼을 바꿔 보세요.</span></p>
-  <p class="v-note"><span class="kc">체력과 상태는 이 촬영 때 함께 저장한 기록입니다.</span> <span class="kc"><span class="kc">아래 표시는 이해를 돕기 위해 포트폴리오에서 덧붙였으며,</span> <span class="kc">게임 내 HUD가 아닙니다.</span></span> <span class="kc"><span class="kc">정해진 입력을 재생한 장면으로,</span> <span class="kc">사람 간 대전이나 PC 성능 측정 영상은 아닙니다.</span></span></p>
+  <p class="v-cap">정해진 입력을 재생한 화면</p>
 </div>
 <details class="v-more"><summary>다른 박자까지 비교한 결과와 판정 범위</summary><div class="in">      <div class="v-panel kd-beats">
         <h3><span class="kc">벽 앞 거리 1,</span> <span class="kc">막은 직후 옆으로 돌 때,</span> <span class="kc">공격자가 다음 칼을 늦춘 시간별 결과</span></h3>
@@ -463,13 +463,13 @@ img.zoom{cursor:zoom-in}
           <li class="hit"><span class="d">0.75T</span><b>맞음</b><small>자리 바뀜</small></li>
           <li class="hit"><span class="d">1T</span><b>맞음</b><small>자리 바뀜</small></li>
         </ol>
-        <p class="v-note"><span class="kc"><span class="kc">칸마다 박자,</span> <span class="kc">좌우, 선수를 바꿔 16번 재생했고,</span> <span class="kc">16번 모두 같은 결과였습니다.</span></span> <span class="kc">T는 스텝 한 번의 시간입니다.</span> <span class="kc">2026.09.20 전투 로직의 입력 재생 결과입니다.</span></p>
+
       </div>
       <div class="v-two kd-arcs">
         <figure class="v-vis"><img class="v-shot" src="../assets/d9a3bf17b0f6f6be8d77a2e8.webp" alt="횡베기의 넓은 부채꼴 판정선"><figcaption class="v-cap"><b>횡베기, 넓은 부채꼴</b> 0.125T까지는 연속 횡베기가 나갑니다.</figcaption></figure>
         <figure class="v-vis"><img class="v-shot" src="../assets/e855f6283ba8985ab4ee0c3d.webp" alt="종베기의 좁은 부채꼴 판정선"><figcaption class="v-cap"><b>종베기, 좁은 부채꼴</b> 그보다 늦추면 종베기로 바뀝니다.</figcaption></figure>
       </div>
-      <p class="v-note"><span class="kc"><span class="kc">흰 선은 그 순간 실제로 맞는 범위이고,</span> <span class="kc">방향은 휘두르기 시작할 때 고정됩니다.</span></span> <span class="kc"><span class="kc">바로 베면 돌기 전에 닿고,</span> <span class="kc">어설프게 늦추면 이미 돈 뒤라 빗나가고,</span> <span class="kc">충분히 늦추면 돌아간 쪽으로 다시 겨눠 닿습니다.</span></span> <span class="kc">판정 표시 규칙은 제가 정하고 구현은 AI가 했습니다(2026.09.18 화면).</span></p>
+
       <details class="v-more"><summary>재생 조건과 판단</summary><div class="in">
         <p><span class="kc"><span class="kc">4박자 × 4거리 × 벽,</span> <span class="kc">가운데 × 막은 뒤,</span> <span class="kc">맞은 뒤 × 공격자 지연 6 × 방어자 지연 3 × 후속 3 × 좌우 2 × 선수 교환 2 = 13,824회.</span></span> <span class="kc">공격자가 기다리기만 하는 4,608회는 모두 피해 0이라 뺐습니다.</span></p>
         <p><span class="kc">재생 검사 코드는 AI가 작성했습니다.</span> <span class="kc">성공한 박자만 보고 확정 탈출로 만들지 않고 실패하는 박자를 남긴 판단은 제가 했습니다.</span> <span class="kc"><span class="kc">공격자는 벽을 지킬지 박자를 흔들지,</span> <span class="kc">방어자는 더 버틸지 옆으로 돌지를 서로 읽게 됩니다.</span></span> <span class="kc">영상은 10월 빌드에서 같은 조건으로 찍었고 결과가 같았습니다.</span></p>
@@ -518,7 +518,7 @@ img.zoom{cursor:zoom-in}
           <li><img src="../assets/b86a402590a3ac1b927c19f6.webp" alt="경기장 문 앞에서 거리를 두고 마주 선 두 검객"><b>기다린다</b><span>들어오는 상대를 보고 치면 되니, 먼저 움직일 이유가 없습니다.</span></li>
           <li><img src="../assets/c80f083b478b50a9e764502c.webp" alt="패링으로 상대의 칼을 쳐내는 순간"><b>보고 쳐낸다</b><span>칼을 보고 쳐낼 수 있으면, 예측할 필요가 없습니다.</span></li>
         </ul>
-        <figcaption class="v-cap"><span class="kc">공짜로 두면 정답이 되는 수 네 가지.</span> <span class="kc">제 설계 의도 문서에서 처음부터 막으려 한 것들입니다.</span> <span class="kc"><span class="kc">화면은 2026.09.18 프로토타입이며,</span> <span class="kc">실제 판정을 거친 순간을 AI가 렌더링했습니다.</span></span></figcaption>
+
       </figure>
     </section>
 
@@ -546,7 +546,7 @@ img.zoom{cursor:zoom-in}
           <span role="cell" class="pay"><em>시간, 자원</em>이동 시간과 스텝 스택이 듭니다</span>
         </div>
       </div>
-      <p class="v-note"><span class="kc">왼쪽 화면은 맞거나 막은 순간에서 20틱(1/3초) 뒤입니다.</span> <span class="kc"><span class="kc">막은 쪽은 밀려나고,</span> <span class="kc">맞힌 쪽은 따라붙습니다.</span></span> <span class="kc">맞아서는 거리를 벌 수 없게 한 것입니다.</span></p>
+
       <details class="v-more"><summary>나머지 수에 건 대가</summary><div class="in">
         <p><span class="kc"><span class="kc"><b>후퇴</b>: 백스텝 3,</span> <span class="kc">전진 스텝 4로 두었습니다.</span></span> <span class="kc">물러나는 쪽이 쫓는 쪽보다 빠르면 압박 자체가 성립하지 않기 때문입니다.</span> <span class="kc">한 번은 피해도 계속 쫓기면 잡힙니다.</span></p>
         <p><span class="kc"><span class="kc"><b>쳐내기(패링)</b>: 칼을 보고 누르면 늦도록,</span> <span class="kc">가드를 뗐다 다시 눌러 미리 깔아 둬야 나갑니다.</span></span> <span class="kc">이동 직후에는 나가지 않습니다.</span></p>
@@ -591,7 +591,7 @@ img.zoom{cursor:zoom-in}
             <li class="ok"><span class="l">2회 가드<small>물러나 피할 수 있음</small></span><span class="t"><i class="a"></i><u></u><i class="d" style="--x:3"></i></span><b>3</b></li>
             <li class="ok"><span class="l">3회 가드<small>제자리 공격이 안 닿음</small></span><span class="t"><i class="a"></i><u></u><i class="d" style="--x:4"></i></span><b>4</b></li>
           </ol>
-          <p class="v-note">벽과 추가 이동이 없는 기본 교환입니다. 정해 둔 입력을 재생한 장면입니다.</p>
+          <p class="v-cap">정해진 입력을 재생한 화면</p>
         </div>
       </div>
       <details class="v-more"><summary>거리 기준과 사거리</summary><div class="in">
@@ -600,7 +600,7 @@ img.zoom{cursor:zoom-in}
       </div></details>
     </section>
 
-    
+
 
     <section class="v-beat" id="kd-p3" data-step="체간 설계" data-short="체간 250: 여섯 번째 가드에 붕괴">
       <h2><span class="kc">체간: 다섯 번은 버티고,</span> <span class="kc"><em>여섯 번째 가드</em>에 무너집니다</span></h2>
@@ -652,14 +652,14 @@ img.zoom{cursor:zoom-in}
             <li><span class="d">9.20</span><span class="t"><i style="--w:396"></i></span><b>396</b></li>
             <li class="last"><span class="d">9.20 마지막</span><span class="t"><i style="--w:468"></i></span><b>468</b></li>
           </ol>
-          <p class="v-note"><span class="kc"><span class="kc">첫 감사에서 20회만 통과(실패 52)⁠했고,</span> <span class="kc">그 뒤로는 매번 모두 통과했습니다.</span></span> <span class="kc">통과율이 아니라 확인하는 범위가 넓어진 기록입니다.</span> <span class="kc">한 장면을 네 박자(1T = 36, 44, 54, 72틱)⁠로 반복해 센 회차라 독립된 검사 개수는 아닙니다.</span></p>
+
         </div>
         <div class="v-panel kd-scene" id="kd-scene" data-v="a">
           <h3><span class="kc">2026.09.17 오후,</span> <span class="kc">AI가 ‘고쳤다’⁠고 보고한 뒤</span></h3>
           <div class="v-seg" data-for="kd-scene"><button type="button" data-v="a">검사가 본 값</button><button type="button" data-v="b">게임이 들고 돈 값</button></div>
           <div data-show="a">
             <p class="v-big">61 / 61</p>
-            <p class="v-note"><span class="kc"><span class="kc">설계 규칙 검사 모두 통과,</span> <span class="kc">컴파일 오류 0.</span></span> <span class="kc">그런데 검사들은 코드에 적힌 기본값만 읽고 있었습니다.</span></p>
+
           </div>
           <div data-show="b" class="kd-tw">
             <table>
@@ -691,8 +691,8 @@ img.zoom{cursor:zoom-in}
       <h2>13일 동안 규칙이 <em>사슬처럼 이어지는 대전</em>을 붙어 볼 수 있게 만들었습니다</h2>
       <p class="v-sub"><span class="kc"><span class="kc">Windows 프로토타입,</span> <span class="kc">AI 상대 세 난이도,</span> <span class="kc">튜토리얼까지 만들고,</span> <span class="kc">직접 플레이하며 고쳤습니다.</span></span> <span class="kc"><span class="kc">에셋을 채워 2026년 12월 말 itch.io에 공개하고,</span> <span class="kc">처음 해 보는 사람들의 피드백을 받을 예정입니다.</span></span></p>
       <div class="v-two kd-res">
-        <figure class="v-vis"><img class="v-shot zoom" src="../assets/1cbb244921635e78da95af32.webp" alt="튜토리얼 선택 화면. 기본 5단계와 원하는 기술만 고르는 심화 목록"><figcaption class="v-cap">기본 5단계를 마치면 대전으로 넘어가고, 심화는 원하는 기술만 골라 배웁니다.</figcaption></figure>
-        <figure class="v-vis"><img class="v-shot zoom" src="../assets/55787b49ee10d089a4b6bd12.webp" alt="황혼의 원형 경기장에서 칼을 들고 공방 중인 두 검객"><figcaption class="v-cap"><span class="kc">프로토타입 화면,</span> <span class="kc">의상, 담장,</span> <span class="kc">문은 AI가 작성한 생성 코드,</span> <span class="kc">골격, 동작,</span> <span class="kc">칼은 이전부터 갖고 있던 에셋,</span> <span class="kc">나무는 Kenney CC0입니다.</span></figcaption></figure>
+        <figure class="v-vis"><img class="v-shot zoom" src="../assets/1cbb244921635e78da95af32.webp" alt="튜토리얼 선택 화면. 기본 5단계와 원하는 기술만 고르는 심화 목록"></figure>
+        <figure class="v-vis"><img class="v-shot zoom" src="../assets/55787b49ee10d089a4b6bd12.webp" alt="황혼의 원형 경기장에서 칼을 들고 공방 중인 두 검객"><figcaption class="v-cap">나무 에셋: Kenney CC0</figcaption></figure>
       </div>
       <ul class="v-chips kd-left" aria-label="다음 단계"><li>에셋 채우기</li><li>2026.12 말 itch.io 공개</li><li>외부 대전 피드백</li></ul>
     </section>
