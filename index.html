@@ -9,9 +9,6 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23111111'/><circle cx='8' cy='8' r='4.5' fill='%23ffffff'/></svg>">
 <style>
 /* v42 · 여러 권 공용 서식. 한 권 = 한 프로젝트 = 기획력 하나. 기본은 어둡게, 밝게로 바꿀 수 있음 */
-@font-face{font-family:SUIT;src:url('assets/7a1971b4e54d6d797f105f2d.woff2') format('woff2');font-weight:400 500;font-display:swap}
-@font-face{font-family:SUIT;src:url('assets/044e7df5d44e38ea371e9d80.woff2') format('woff2');font-weight:600 700;font-display:swap}
-@font-face{font-family:SUIT;src:url('assets/a48987d6336e253c148243fd.woff2') format('woff2');font-weight:800 900;font-display:swap}
 @font-face{font-family:Arrows;src:local('Segoe UI'),local('Segoe UI Symbol'),local('Apple SD Gothic Neo'),local('Malgun Gothic');unicode-range:U+2190-21FF}
 
 :root,[data-theme="dark"]{
@@ -40,7 +37,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 Arrows,SUIT,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
   -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 img,video{max-width:100%;display:block}
 a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--pc) 70%,transparent)}
@@ -51,10 +48,10 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 /* 위 띠 */
 .v-top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:14px;height:56px;padding:0 clamp(16px,4vw,40px);
   background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-.v-top .home{font:800 15px/1 Arrows,SUIT,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.v-top .home{font:800 15px/1 "Pretendard Variable",sans-serif;text-decoration:none;letter-spacing:-.01em}
 .v-top .home b{color:var(--pc)}
 .v-top .now{font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.v-top button,.v-top a.btn{appearance:none;font:700 13px/1 Arrows,SUIT,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.v-top button,.v-top a.btn{appearance:none;font:700 13px/1 "Pretendard Variable",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .v-top button:hover,.v-top a.btn:hover{border-color:var(--ink-3)}
 .v-prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--pc)}
 
@@ -62,23 +59,23 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;padding:120px clamp(16px,6vw,72px) clamp(40px,7vh,80px);
   background:var(--shade),var(--bg-img,none) center/cover no-repeat;color:#f6f5f1;isolation:isolate}
 .v-hero .in{max-width:1080px;width:100%}
-.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 Arrows,SUIT,sans-serif;color:#e9e8e3;margin:0 0 22px}
+.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 "Pretendard Variable",sans-serif;color:#e9e8e3;margin:0 0 22px}
 .v-hero .kind i{width:28px;height:3px;background:var(--pc);display:inline-block}
-.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 Arrows,SUIT,sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
+.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 "Pretendard Variable",sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
 .v-hero .lead{font-size:clamp(16px,1.6vw,20px);line-height:1.7;max-width:40em;color:#dedcd5;margin:0 0 34px}
 .v-facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.22)}
 .v-facts div{min-width:0}
 .v-facts dt{font-size:12.5px;color:#b9b8b2;margin:0 0 4px}
-.v-facts dd{margin:0;font:800 17px/1.35 Arrows,SUIT,sans-serif;color:#fff}
+.v-facts dd{margin:0;font:800 17px/1.35 "Pretendard Variable",sans-serif;color:#fff}
 
 /* 본문: 왼쪽 논지 줄 + 오른쪽 장면 */
 .v-wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .v-spine{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:40px 0 24px}
-.v-spine p{font:800 12.5px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-3);margin:0 0 14px}
+.v-spine p{font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3);margin:0 0 14px}
 .v-spine ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
 .v-spine li a{display:block;padding:9px 0 9px 16px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--ink-3);transition:color .2s,border-color .2s}
-.v-spine li a span{display:block;font:800 11.5px/1.3 Arrows,SUIT,sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
-.v-spine li a b{display:block;font:700 13.5px/1.45 Arrows,SUIT,sans-serif}
+.v-spine li a span{display:block;font:800 11.5px/1.3 "Pretendard Variable",sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
+.v-spine li a b{display:block;font:700 13.5px/1.45 "Pretendard Variable",sans-serif}
 .v-spine li a:hover{color:var(--ink)}
 .v-spine li a[aria-current]{color:var(--ink);border-left-color:var(--pc)}
 .v-main{min-width:0}
@@ -86,7 +83,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-beat{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft);scroll-margin-top:60px}
 .v-beat:first-child{border-top:0}
 .v-step{display:none}
-.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 Arrows,SUIT,sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
+.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 "Pretendard Variable",sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
 .v-beat h2 em{font-style:normal;color:var(--accent)}
 .v-sub{font-size:17px;line-height:1.75;color:var(--ink-2);max-width:42em;margin:0 0 30px}
 .v-vis{margin:0 0 18px}
@@ -101,7 +98,7 @@ img.zoom{cursor:zoom-in}
 
 /* 더 보기 · 근거 */
 .v-more{margin:18px 0 0;border-top:1px solid var(--line-soft)}
-.v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-2)}
+.v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .v-more summary::-webkit-details-marker{display:none}
 .v-more summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .2s}
 .v-more[open] summary::before{transform:rotate(45deg)}
@@ -112,22 +109,22 @@ img.zoom{cursor:zoom-in}
 .v-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .v-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .v-panel{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
-.v-panel h3{font:800 15px/1.4 Arrows,SUIT,sans-serif;margin:0 0 12px;color:var(--ink-2)}
-.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 Arrows,SUIT,sans-serif;letter-spacing:-.015em}
-.v-quote footer{font:500 13px/1.5 Arrows,SUIT,sans-serif;color:var(--ink-3);margin-top:12px}
+.v-panel h3{font:800 15px/1.4 "Pretendard Variable",sans-serif;margin:0 0 12px;color:var(--ink-2)}
+.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 "Pretendard Variable",sans-serif;letter-spacing:-.015em}
+.v-quote footer{font:500 13px/1.5 "Pretendard Variable",sans-serif;color:var(--ink-3);margin-top:12px}
 .v-flow{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;counter-reset:f}
 .v-flow>div{position:relative;padding:18px 22px 18px 0}
-.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 Arrows,SUIT,sans-serif;margin-bottom:12px}
+.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 "Pretendard Variable",sans-serif;margin-bottom:12px}
 .v-flow>div:not(:last-child)::after{content:"";position:absolute;top:32px;left:36px;right:8px;height:1px;background:var(--line)}
-.v-flow b{display:block;font:800 16px/1.4 Arrows,SUIT,sans-serif;margin-bottom:4px}
+.v-flow b{display:block;font:800 16px/1.4 "Pretendard Variable",sans-serif;margin-bottom:4px}
 .v-flow span{font-size:13.5px;color:var(--ink-3);line-height:1.55;display:block}
 .v-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 Arrows,SUIT,sans-serif}
+.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 "Pretendard Variable",sans-serif}
 .v-chips li.on{background:var(--pc);color:var(--on-pc);border-color:transparent}
 
 /* 토글: <div class="v-seg" data-for="id"><button data-v="a">…</button></div> → #id[data-v="a"] */
 .v-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line-soft);margin:0 0 16px}
-.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 Arrows,SUIT,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
+.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 "Pretendard Variable",sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
 .v-seg button[aria-pressed="true"]{background:var(--pc);color:var(--on-pc)}
 [data-v] [data-show]{display:none}
 [data-v="a"] [data-show~="a"],[data-v="b"] [data-show~="b"],[data-v="c"] [data-show~="c"],[data-v="d"] [data-show~="d"]{display:revert}
@@ -136,32 +133,32 @@ img.zoom{cursor:zoom-in}
 .v-bars .r{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) auto;gap:14px;align-items:center;margin:10px 0}
 .v-bars .l{font-size:14px;color:var(--ink-2);line-height:1.4}
 .v-bars .t{height:30px;border-radius:6px;background:var(--card2);overflow:hidden;display:flex;gap:2px}
-.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 Arrows,SUIT,sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
+.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 "Pretendard Variable",sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
 .v-bars .t i.dim{background:color-mix(in srgb,var(--ink) 22%,var(--card2));color:var(--ink)}
 [data-v="b"] .v-bars .t i{width:var(--b,var(--a,0%))}
 [data-v="c"] .v-bars .t i{width:var(--c,var(--a,0%))}
-.v-bars b{font:900 16px/1 Arrows,SUIT,sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
-.v-big{font:900 clamp(48px,8vw,96px)/1 Arrows,SUIT,sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.v-bars b{font:900 16px/1 "Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.v-big{font:900 clamp(48px,8vw,96px)/1 "Pretendard Variable",sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
 
 /* 댓글 · 대화 */
 .v-thread{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .v-thread li{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 20px}
 .v-thread li.me{background:color-mix(in srgb,var(--pc) 13%,var(--card))}
-.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 Arrows,SUIT,sans-serif;margin-bottom:6px}
+.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 "Pretendard Variable",sans-serif;margin-bottom:6px}
 .v-thread .who em{font-style:normal;font-weight:700;color:var(--accent)}
 .v-thread .who time{font-weight:500;color:var(--ink-3);font-size:12.5px;margin-left:auto}
 .v-thread p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.7}
 
 /* 마무리 · 면접 질문 */
 .v-qa{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft)}
-.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 Arrows,SUIT,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 "Pretendard Variable",sans-serif;letter-spacing:-.03em;margin:0 0 8px}
 .v-qa ol{margin:24px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;gap:2px}
-.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 Arrows,SUIT,sans-serif}
-.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 Arrows,SUIT,sans-serif}
+.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 "Pretendard Variable",sans-serif}
+.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 "Pretendard Variable",sans-serif}
 .v-foot{max-width:1280px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 80px;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line-soft)}
 .v-foot a{display:inline-flex;flex-direction:column;gap:2px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;min-width:200px;flex:1}
 .v-foot a small{font-size:12px;color:var(--ink-3)}
-.v-foot a b{font:800 15px/1.4 Arrows,SUIT,sans-serif}
+.v-foot a b{font:800 15px/1.4 "Pretendard Variable",sans-serif}
 .v-foot a:hover{border-color:var(--pc)}
 
 @media (max-width:1040px){
@@ -192,7 +189,7 @@ img.zoom{cursor:zoom-in}
 .v-qa.own li{display:block;padding:0}
 .v-qa.own li::before{display:none}
 .v-qa.own details{border-top:1px solid var(--line-soft)}
-.v-qa.own summary{cursor:pointer;list-style:none;padding:16px 0;font:700 16px/1.6 Arrows,SUIT,sans-serif}
+.v-qa.own summary{cursor:pointer;list-style:none;padding:16px 0;font:700 16px/1.6 "Pretendard Variable",sans-serif}
 .v-qa.own summary::-webkit-details-marker{display:none}
 .v-qa.own summary::before{content:'Q';color:var(--accent);font-weight:900;margin-right:10px}
 .v-qa.own .a{padding:0 0 18px 22px;color:var(--ink-2);font-size:15px;line-height:1.7}
@@ -202,19 +199,19 @@ img.zoom{cursor:zoom-in}
 
 .h-main{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,44px) 72px}
 .h-hero{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:48px;align-items:center;padding:104px 0 44px}
-.h-hero h1{font:850 clamp(30px,4.3vw,54px)/1.18 SUIT,sans-serif;letter-spacing:-.035em;margin:0 0 20px;max-width:17em;text-wrap:balance}
+.h-hero h1{font:850 clamp(30px,4.3vw,54px)/1.18 "Pretendard Variable",sans-serif;letter-spacing:-.035em;margin:0 0 20px;max-width:17em;text-wrap:balance}
 .h-lead{max-width:40em;color:var(--ink-2);font-size:16px;line-height:1.8;margin:0 0 20px}
 .h-photo{margin:0;align-self:start}.h-photo img{width:180px;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
 .h-cv{margin:0;display:grid;gap:8px}.h-cv>div{display:grid;grid-template-columns:44px 1fr;gap:12px;font-size:14px;line-height:1.6}.h-cv dt{color:var(--ink-3)}.h-cv dd{margin:0;color:var(--ink-2)}
 .h-jump{display:flex;flex-wrap:wrap;gap:24px;margin:20px 0 0}.h-jump a{padding:10px 0;min-height:44px;text-underline-offset:6px;font-size:14px;font-weight:750}
 .h-chapter{border-top:1px solid var(--line);scroll-margin-top:72px}.h-chapter:last-child{border-bottom:1px solid var(--line)}
 .h-chapter>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;min-height:110px}
-.h-chapter>summary::-webkit-details-marker{display:none}.h-chapter>summary h2{font:850 clamp(26px,3vw,36px)/1.2 SUIT,sans-serif;letter-spacing:-.03em;margin:0 0 8px}.chapter-desc{font-size:15px;color:var(--ink-2)}
+.h-chapter>summary::-webkit-details-marker{display:none}.h-chapter>summary h2{font:850 clamp(26px,3vw,36px)/1.2 "Pretendard Variable",sans-serif;letter-spacing:-.03em;margin:0 0 8px}.chapter-desc{font-size:15px;color:var(--ink-2)}
 .chapter-action{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-3);white-space:nowrap}.chapter-action svg{transition:transform .2s}.when-open{display:none}.h-chapter[open]>summary .when-open{display:inline}.h-chapter[open]>summary .when-closed{display:none}.h-chapter[open]>summary svg{transform:rotate(180deg)}
 .chapter-body{padding:0 0 44px}.h-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
 .h-card{grid-column:span 2;position:relative;display:flex;align-items:flex-end;min-height:360px;border-radius:12px;overflow:hidden;text-decoration:none;color:#f6f5f1;background:#111;isolation:isolate}
 .h-card .h-img{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0001 15%,#000e 100%),var(--bg-img) center/cover no-repeat;transition:transform .5s cubic-bezier(.16,1,.3,1)}.h-card:hover .h-img,.h-card:focus-visible .h-img{transform:scale(1.035)}
-.h-b{display:flex;flex-direction:column;gap:8px;padding:26px}.h-b b{font:850 27px/1.2 SUIT,sans-serif;letter-spacing:-.025em}.h-b span{font-size:15px;line-height:1.6;color:#f1efea}.h-b small{font-size:12px;line-height:1.5;color:#e0ddd7}.h-b em{font-style:normal;font-size:12px;color:#d3d1ca}.h-grid>.h-card:nth-child(n+4){grid-column:span 3;min-height:260px}.h-grid>.h-card:nth-child(n+4) .h-b{max-width:30em}
+.h-b{display:flex;flex-direction:column;gap:8px;padding:26px}.h-b b{font:850 27px/1.2 "Pretendard Variable",sans-serif;letter-spacing:-.025em}.h-b span{font-size:15px;line-height:1.6;color:#f1efea}.h-b small{font-size:12px;line-height:1.5;color:#e0ddd7}.h-b em{font-style:normal;font-size:12px;color:#d3d1ca}.h-grid>.h-card:nth-child(n+4){grid-column:span 3;min-height:260px}.h-grid>.h-card:nth-child(n+4) .h-b{max-width:30em}
 .h-extra{margin-top:44px}.h-extra>h3{font-size:23px;letter-spacing:-.025em;margin:0 0 8px}.h-extra>p{margin:0 0 22px;color:var(--ink-2);font-size:15px}.h-extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.h-extra-grid>.h-card{grid-column:auto;min-height:250px}.h-extra-grid .h-b b{font-size:24px}.h-archive{display:inline-block;margin-top:24px;padding:12px 0;font-size:14px;color:var(--ink-2)}
 .h-essay{max-width:720px;margin:8px auto 20px}.h-essay h3{font-size:clamp(25px,3vw,36px);line-height:1.4;letter-spacing:-.025em;margin:0 0 24px}.h-essay p{font-size:17px;line-height:1.95;color:var(--ink-2);margin:0 0 28px}.h-essay h4{font-size:18px;margin:32px 0 12px}.h-essay>a{display:inline-block;margin-top:12px;padding:10px 0;font-weight:750}
 @media(max-width:900px){.h-hero{grid-template-columns:minmax(0,1fr) 140px;gap:24px}.h-photo img{width:140px}.h-card,.h-grid>.h-card:nth-child(n+4){grid-column:span 3;min-height:300px}.h-grid>.h-card:last-child{grid-column:1/-1;min-height:220px}.h-b{padding:22px}.h-b b{font-size:24px}}
@@ -223,14 +220,14 @@ img.zoom{cursor:zoom-in}
 
 /* v45 · 팀 프로젝트 회고 */
 .h-retro{padding:clamp(56px,9vh,96px) 0;border-bottom:1px solid var(--line-soft)}
-.h-retro h2{font:900 clamp(24px,3vw,38px)/1.2 Arrows,SUIT,sans-serif;letter-spacing:-.035em;margin:0 0 10px}
+.h-retro h2{font:900 clamp(24px,3vw,38px)/1.2 "Pretendard Variable",sans-serif;letter-spacing:-.035em;margin:0 0 10px}
 .h-rt{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:rt}
 .h-rt li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(18px,3vw,36px);padding:26px 0;border-top:1px solid var(--line-soft);align-items:start}
 .h-rt li:first-child{border-top:2px solid var(--ink)}
 .h-rt img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--card)}
-.h-rt .when{margin:0 0 6px;font:700 13px/1.5 Arrows,SUIT,sans-serif;color:var(--ink-3)}
+.h-rt .when{margin:0 0 6px;font:700 13px/1.5 "Pretendard Variable",sans-serif;color:var(--ink-3)}
 .h-rt .when em{font-style:normal;color:var(--ink);font-weight:800}
-.h-rt b{display:block;font:900 clamp(18px,2vw,23px)/1.4 Arrows,SUIT,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.h-rt b{display:block;font:900 clamp(18px,2vw,23px)/1.4 "Pretendard Variable",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
 .h-rt span{display:block;font-size:15px;line-height:1.7;color:var(--ink-2)}
 .h-rt q{display:block;margin:14px 0 4px;padding:12px 16px;border-radius:10px;background:var(--card);font-size:15px;line-height:1.65;color:var(--ink)}
 .h-rt small{display:block;font-size:12.5px;color:var(--ink-3)}
@@ -243,7 +240,7 @@ img.zoom{cursor:zoom-in}
 .h-rt>li{grid-template-columns:minmax(0,280px) minmax(0,1fr);padding:30px 0;gap:clamp(22px,4vw,48px)}
 .h-rt figure{margin:0}
 .h-rt figure>figcaption{font-size:12px;line-height:1.6;color:var(--ink-3);margin-top:8px}
-.h-rt h3{font:850 clamp(21px,2.3vw,29px)/1.35 Arrows,SUIT,sans-serif;letter-spacing:-.035em;margin:4px 0 12px}
+.h-rt h3{font:850 clamp(21px,2.3vw,29px)/1.35 "Pretendard Variable",sans-serif;letter-spacing:-.035em;margin:4px 0 12px}
 .h-rt .rt-lesson{font-size:16px;line-height:1.75;color:var(--ink-2);max-width:42em;margin:0 0 16px;word-break:keep-all;overflow-wrap:break-word}
 .rt-evidence{border-top:1px solid var(--line-soft);margin:0 0 6px}
 .rt-evidence>summary{cursor:pointer;font-size:14px;font-weight:750;padding:14px 24px 14px 0;color:var(--ink);min-height:46px}
@@ -293,7 +290,7 @@ img.zoom{cursor:zoom-in}
 
 /* 2026-11-28 툴 활용능력(실제 앱 아이콘) */
 .h-tools{padding-top:26px}
-.h-tools h2{font:800 22px/1.3 SUIT,sans-serif;color:var(--ink);letter-spacing:-.03em;margin:0}
+.h-tools h2{font:800 22px/1.3 "Pretendard Variable",sans-serif;color:var(--ink);letter-spacing:-.03em;margin:0}
 .h-tools dl{grid-column:2/-1;margin:0;display:grid;gap:12px}
 .h-tools dl>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
 .h-tools-note{grid-column:2/-1}
@@ -302,13 +299,13 @@ img.zoom{cursor:zoom-in}
 .ti{position:relative;flex:none;width:40px;height:40px;display:grid;place-items:center;text-decoration:none}
 .ti img{width:40px;height:40px;display:block}
 .ti.tb{width:36px;height:36px;margin:2px;border-radius:9px;background:var(--c);color:#fff}
-.ti.tb>span{font:800 15px/1 SUIT,"Microsoft YaHei","Malgun Gothic",sans-serif;letter-spacing:-.03em}
+.ti.tb>span{font:800 15px/1 "Pretendard Variable","Microsoft YaHei","Malgun Gothic",sans-serif;letter-spacing:-.03em}
 .ti.sm>span{font-size:12.5px}
 a.ti{transition:transform .15s}
 a.ti:hover{transform:translateY(-2px)}
 a.ti:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
 .ti::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);white-space:nowrap;
-  padding:5px 9px;border-radius:6px;background:var(--ink);color:var(--bg);font:600 12px/1.3 SUIT,sans-serif;letter-spacing:0;
+  padding:5px 9px;border-radius:6px;background:var(--ink);color:var(--bg);font:600 12px/1.3 "Pretendard Variable",sans-serif;letter-spacing:0;
   opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;z-index:5}
 .ti:hover::after,a.ti:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 .h-tools-note{margin:-14px 0 0;font-size:12.5px;color:var(--ink-3)}
@@ -318,14 +315,14 @@ a.ti:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius
 
 .kc{display:inline-block}
 </style>
-<link rel="stylesheet" href="assets/reading-marks.css?v=20261204b">
+<link rel="stylesheet" href="assets/portfolio-typography.css?v=1">
 </head>
 <body data-p="" class="hub">
 <header class="v-top"><a class="home" href="index.html">이재민<b>.</b></a><span class="now">게임 기획 포트폴리오</span>
   <a class="btn" href="downloads/이재민_넷마블네오_포트폴리오.pdf" download>PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button></header>
 <main class="h-main"><section class="h-hero">
-  <h1>만들고 싶은 재미를 정하고,<br>AI와 함께 플레이로 만듭니다</h1>
-  <p class="h-lead"><span class="kc">규칙과 판단 기준은 제가 정합니다.</span> <span class="kc"><span class="kc">AI에 구현을 맡기고,</span> <span class="kc">실제로 플레이하며 의도와 다른 결과를 고칩니다.</span></span></p>
+  <h1><span class="kc">"왜?"가</span> <span class="kc">분명한 기획자.</span><br>이재민입니다.</h1>
+  <p class="h-lead">- 기획의도를 명시하여 팀원간의 논리적 소통 가능성에 기여합니다.</p>
 </section>
 <section class="h-resume" id="resume" aria-label="이재민 이력">
   <div class="h-identity"><h2>이재민</h2><p>게임 기획<br><span>게임 기획, AI 협업, 프로토타입 제작</span></p></div>
@@ -339,7 +336,7 @@ a.ti:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius
 </section>
 <section class="h-resume h-tools" id="tools" aria-labelledby="tools-h"><h2 id="tools-h">툴 활용능력</h2><dl><div><dt>협업</dt><dd><a class="ti" href="https://app.notion.com/p/3-344387995e3c80029d3bee7af0e69259" target="_blank" rel="noopener" aria-label="Notion, 조별과제 배경설정 문서" data-tip="Notion, 조별과제 배경설정 문서"><img src="assets/tool-notion.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></a><a class="ti" href="docs/nangman-jira.html" aria-label="Jira, 후즈테일 이슈 30개" data-tip="Jira, 후즈테일 이슈 30개"><img src="assets/tool-jira.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></a><a class="ti" href="docs/nangman-confluence.html" aria-label="Confluence, 후즈테일 기획 문서 8개" data-tip="Confluence, 후즈테일 기획 문서 8개"><img src="assets/tool-confluence.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></a><a class="ti" href="https://github.com/GD-JM/darkest-dungeon-rebalance" target="_blank" rel="noopener" aria-label="GitHub, 다키스트 모드 저장소" data-tip="GitHub, 다키스트 모드 저장소"><img src="assets/tool-github.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></a></dd></div><div><dt>제작</dt><dd><a class="ti" href="p/whostail.html#wt-figma" aria-label="Figma, 후즈테일 UI 명세" data-tip="Figma, 후즈테일 UI 명세"><img src="assets/tool-figma.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></a><a class="ti" href="p/whostail.html" aria-label="Unity, 후즈테일, Samurai Kendo" data-tip="Unity, 후즈테일, Samurai Kendo"><img src="assets/tool-unity.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></a></dd></div><div><dt>구글</dt><dd><a class="ti" href="p/whostail.html#wt-survey" aria-label="Google Forms, 시연 설문 M1~M3" data-tip="Google Forms, 시연 설문 M1~M3"><img src="assets/tool-forms.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></a><a class="ti" href="https://docs.google.com/document/d/1Y0_7Ob-Poc5bpJ8H2IBVHvIVvHJecI_Yt7Gx-DFKMFw/edit?tab=t.0" target="_blank" rel="noopener" aria-label="Google Docs, SOS 장비 기획서" data-tip="Google Docs, SOS 장비 기획서"><img src="assets/tool-docs.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></a><a class="ti" href="https://docs.google.com/spreadsheets/d/1VuA7Z5vQ4OJ-GKL3Jf3OHiW_n7tQlJ4APz_S20uvtAQ/edit?gid=0#gid=0" target="_blank" rel="noopener" aria-label="Google Sheets, 1팀 주간 작업 기록" data-tip="Google Sheets, 1팀 주간 작업 기록"><img src="assets/tool-sheets.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></a></dd></div><div><dt>AI</dt><dd><span class="ti" role="img" aria-label="Codex" data-tip="Codex"><img src="assets/tool-codex.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="ti" role="img" aria-label="Claude Code" data-tip="Claude Code"><img src="assets/tool-claude.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="ti" role="img" aria-label="Ollama" data-tip="Ollama"><img src="assets/tool-ollama.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="ti" role="img" aria-label="Hermes Agent" data-tip="Hermes Agent"><img src="assets/tool-hermes.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="ti" role="img" aria-label="Antigravity" data-tip="Antigravity"><img src="assets/tool-antigravity.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="ti" role="img" aria-label="Orca" data-tip="Orca"><img src="assets/tool-orca.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span></dd></div><div><dt>오피스</dt><dd><span class="ti" role="img" aria-label="Excel" data-tip="Excel"><img src="assets/tool-excel.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="ti" role="img" aria-label="Word" data-tip="Word"><img src="assets/tool-word.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="ti" role="img" aria-label="PowerPoint" data-tip="PowerPoint"><img src="assets/tool-powerpoint.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="ti tb sm" role="img" style="--c:#0f766e" aria-label="컴퓨터활용능력 2급, 문서 작성, 기획서와 명세서" data-tip="컴퓨터활용능력 2급, 문서 작성, 기획서와 명세서"><span aria-hidden="true">2급</span></span></dd></div><div><dt>어학</dt><dd><span class="ti tb " role="img" style="--c:#DE2910" aria-label="중국어, 일상회화, HSK 5급(과거 취득)" data-tip="중국어, 일상회화, HSK 5급(과거 취득)"><span aria-hidden="true">中</span></span><span class="ti tb sm" role="img" style="--c:#1F3A93" aria-label="영어, 일상 독해, 청해, 회화" data-tip="영어, 일상 독해, 청해, 회화"><span aria-hidden="true">EN</span></span></dd></div></dl><p class="h-tools-note"><span class="kc">아이콘에 마우스를 올리면 이름이 보이고,</span> <span class="kc">누르면 그 도구로 만든 결과물로 이동합니다.</span></p></section>
 <nav class="h-jump" aria-label="첫 화면 바로 가기"><a href="#tools">툴 활용능력</a><a href="#projects">프로젝트</a><a href="#retrospective">회고</a><a href="#about">자기소개서</a></nav>
-<details class="h-chapter" id="projects" open><summary><span><h2>프로젝트</h2><span class="chapter-desc">혼자 만든 전투, 공개한 모드, 팀으로 완성한 게임</span></span><span class="chapter-action" aria-hidden="true"><span class="when-closed">펼치기</span><span class="when-open">접기</span><svg viewBox="0 0 24 24" width="24" height="24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="chapter-body"><h3 class="h-group-title">메인 프로젝트</h3><div class="h-featured"><a class="h-feature" data-p="darkest" href="p/darkest.html" style="--bg-img:url('assets/a3b81aba8a78d367dfd5fba8.webp')"><span class="feature-image" aria-hidden="true"></span><span class="feature-body"><b>Darkest Refined</b><span class="feature-point">잘 쓰지 않던 영웅과 기술에<br>다시 고를 이유를 만들었습니다.</span></span></a><a class="h-feature" data-p="whostail" href="p/whostail.html" style="--bg-img:url('assets/whostail-20261124-play.jpg')"><span class="feature-image" aria-hidden="true"></span><span class="feature-body"><b>Who's Tail</b><span class="feature-point">의도가 구현까지 이어지도록<br>UI와 아이템을 설계합니다.</span></span></a><a class="h-feature" data-p="kendo" href="p/kendo.html" style="--bg-img:url('assets/b385e0f3ef298d2e375af648.webp')"><span class="feature-image" aria-hidden="true"></span><span class="feature-body"><b>Samurai Kendo</b><span class="feature-point">규칙은 제가 정하고,<br>구현은 AI와 완성했습니다.</span></span></a></div><h3 class="h-group-title h-secondary-title">서브 프로젝트</h3><div class="h-featured"><a class="h-feature" data-p="auction" href="p/auction.html" style="--bg-img:url('assets/d2d80dc73053bbbb86e1733f.webp')"><span class="feature-image" aria-hidden="true"></span><span class="feature-body"><b>미지의 경매장</b><span class="feature-point">한 길이 다른 길을 지우지 않게, 보상과 정보의 구조를 계산으로 고치는 경제 설계</span></span></a><a class="h-feature" data-p="dungeon" href="p/dungeon.html" style="--bg-img:url('assets/f59e1f0802bba8975560161e.webp')"><span class="feature-image" aria-hidden="true"></span><span class="feature-body"><b>쿠크세이튼의 랜덤 박스</b><span class="feature-point">외운 절차를 틀리지 않는 부담을, 역할을 스스로 판단하는 재미로 바꾸는 협동 콘텐츠 설계</span></span></a><a class="h-feature" data-p="overwatch" href="p/overwatch.html" style="--bg-img:url('assets/ow-cover-team.webp')"><span class="feature-image" aria-hidden="true"></span><span class="feature-body"><b>오버워치 설계 제안</b><span class="feature-point">탱커의 정보 부담은 UI로, 후방 호위는 공격 영웅으로 나누는 설계</span></span></a><a class="h-card" data-p="ai" href="p/ai.html" style="display:none;--bg-img:url('assets/58ab4c6b6619d4a830638c56.webp')"><span class="h-img"></span><span class="h-b"><small>개인 도구, 팀 제작 사례</small><b>AI와 만든 작업 도구</b><span>반복 작업은 맡기고, 판단의 기준을 남기는 설계</span><em>원문과 실제 결과물로 보기</em></span></a></div><div class="h-extra" hidden><a class="h-archive" href="downloads/이재민_넷마블네오_포트폴리오.pdf" download>전체 포트폴리오 PDF 다운로드</a></div></div></details><details class="h-chapter" id="retrospective" ><summary><span><h2>회고</h2><span class="chapter-desc">팀이 완주하도록, 제 역할도 바꿔 왔습니다</span></span><span class="chapter-action" aria-hidden="true"><span class="when-closed">펼치기</span><span class="when-open">접기</span><svg viewBox="0 0 24 24" width="24" height="24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="chapter-body"><ol class="h-rt">
+<details class="h-chapter" id="projects" open><summary><span><h2>프로젝트</h2><span class="chapter-desc">혼자 만든 전투, 공개한 모드, 팀으로 완성한 게임</span></span><span class="chapter-action" aria-hidden="true"><span class="when-closed">펼치기</span><span class="when-open">접기</span><svg viewBox="0 0 24 24" width="24" height="24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="chapter-body"><h3 class="h-group-title">메인 프로젝트</h3><div class="h-featured"><a class="h-feature" data-p="darkest" href="p/darkest.html" style="--bg-img:url('assets/a3b81aba8a78d367dfd5fba8.webp')"><span class="feature-image" aria-hidden="true"></span><span class="feature-body"><b>Darkest Refined</b><span class="feature-point"><span class="feature-line">&lt;다키스트 던전&gt; 스팀 창작마당</span><span class="feature-line">20개의 모든 영웅 스킬 리밸런스 및 리워크 작업</span></span></span></a><a class="h-feature" data-p="whostail" href="p/whostail.html" style="--bg-img:url('assets/whostail-20261124-play.jpg')"><span class="feature-image" aria-hidden="true"></span><span class="feature-body"><b>Who&#x27;s Tail</b><span class="feature-point"><span class="feature-line">AI 활용 유니티 팀 프로젝트</span><span class="feature-line">멀티 협동 꼬리잡기 추리/추격전 게임</span></span></span></a><a class="h-feature" data-p="kendo" href="p/kendo.html" style="--bg-img:url('assets/b385e0f3ef298d2e375af648.webp')"><span class="feature-image" aria-hidden="true"></span><span class="feature-body"><b>SAMURAI KENDO</b><span class="feature-point"><span class="feature-line">유니티 개인 프로젝트</span><span class="feature-line">1:1 검술 대전 격투 게임</span></span></span></a></div><h3 class="h-group-title h-secondary-title">서브 프로젝트</h3><div class="h-featured"><a class="h-feature" data-p="auction" href="p/auction.html" style="--bg-img:url('assets/d2d80dc73053bbbb86e1733f.webp')"><span class="feature-image" aria-hidden="true"></span><span class="feature-body"><b>미지의 경매장</b><span class="feature-point"><span class="feature-line">NHN AI 해커톤 3인 팀 프로젝트</span><span class="feature-line">- 정해진 예산 내에서 물건의 가치를 추리하여 이윤을 남기는 경매,경영 게임</span></span></span></a><a class="h-feature" data-p="dungeon" href="p/dungeon.html" style="--bg-img:url('assets/f59e1f0802bba8975560161e.webp')"><span class="feature-image" aria-hidden="true"></span><span class="feature-body"><b>쿠크세이튼의 랜덤박스</b><span class="feature-point"><span class="feature-line">로스트아크 신규 던전 기획 제안서</span><span class="feature-line">- RPG의 재미를 복원하는 협동 컨텐츠 설계</span></span></span></a><a class="h-feature" data-p="overwatch" href="p/overwatch.html" style="--bg-img:url('assets/ow-cover-team.webp')"><span class="feature-image" aria-hidden="true"></span><span class="feature-body"><b>오버워치 설계 제안</b><span class="feature-point"><span class="feature-line">- UI 기획 제안과 그 배경</span><span class="feature-line">- 영웅 추가 기획 제안과 그 배경</span></span></span></a><a class="h-card" data-p="ai" href="p/ai.html" style="display:none;--bg-img:url('assets/58ab4c6b6619d4a830638c56.webp')"><span class="h-img"></span><span class="h-b"><small>개인 도구, 팀 제작 사례</small><b>AI와 만든 작업 도구</b><span>반복 작업은 맡기고, 판단의 기준을 남기는 설계</span><em>원문과 실제 결과물로 보기</em></span></a></div><div class="h-extra" hidden><a class="h-archive" href="downloads/이재민_넷마블네오_포트폴리오.pdf" download>전체 포트폴리오 PDF 다운로드</a></div></div></details><details class="h-chapter" id="retrospective" ><summary><span><h2>회고</h2><span class="chapter-desc">팀이 완주하도록, 제 역할도 바꿔 왔습니다</span></span><span class="chapter-action" aria-hidden="true"><span class="when-closed">펼치기</span><span class="when-open">접기</span><svg viewBox="0 0 24 24" width="24" height="24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="chapter-body"><ol class="h-rt">
       <li id="retro-vn">
         <figure><img class="zoom" src="assets/4d13da6d29c73eee1829a3b5.webp" alt="교수님 좋아하게 돼버렸어 Unity 빌드의 타이틀 화면"></figure>
         <div>
@@ -348,7 +345,7 @@ a.ti:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius
           <p class="rt-lesson"><span class="kc">일주일에 너무 많은 설정을 담으려 했습니다.</span> <span class="kc"><span class="kc">기획의 욕심과 구현 시간을 함께 보고,</span> <span class="kc">덜어낼 선을 정하는 것도 팀장의 일임을 배웠습니다.</span></span></p>
           <details class="rt-evidence"><summary>회고록에서 이 판단이 나온 대목</summary><div>
             <blockquote>나 스스로 일주일 프로젝트에서 담을 수 없는 기획을 설계한 것.</blockquote>
-            <p><span class="kc">회고록은 “프로젝트 규모에 걸맞지 않은 기획”⁠을 핵심 오류로 적었습니다.</span> <span class="kc"><span class="kc">후반부에 수정할 시간을 남기려면 <mark class="reading-pen">최소 결과물을 먼저 만들고</mark>,</span> <span class="kc">이후 완성도를 높여야 한다고 정리했습니다.</span></span></p>
+            <p><span class="kc">회고록은 “프로젝트 규모에 걸맞지 않은 기획”⁠을 핵심 오류로 적었습니다.</span> <span class="kc"><span class="kc">후반부에 수정할 시간을 남기려면 최소 결과물을 먼저 만들고,</span> <span class="kc">이후 완성도를 높여야 한다고 정리했습니다.</span></span></p>
             <img class="zoom rt-page" src="assets/bacd153d2a60c0c09beb833e.webp" alt="비주얼 노벨 개인 회고록 7쪽, 일주일에 담을 수 없는 기획을 설계했다는 원문">
             
             <a href="docs/vn-retrospective-full.pdf" download>PDF 받기 ↓</a>
@@ -361,7 +358,7 @@ a.ti:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius
         <div>
           <p class="when">2026.05–06 / SOS / 시나리오, 세계관 → PM</p>
           <h3>제 안을 밀기보다,<br>팀의 작업이 이어지게 했습니다</h3>
-          <p class="rt-lesson"><span class="kc"><mark class="reading-ink">제 시나리오가 기존 작업과 충돌해</mark> <mark class="reading-pen">사과하고 철회했습니다.</mark></span> <span class="kc"><span class="kc">이후 <mark class="reading-pen">회의 진행,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">문서의 충돌 정리,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">일정 공유</mark>를 맡아 팀원들의 적극성이 결과물로 이어지도록 도왔습니다.</span></span></p>
+          <p class="rt-lesson"><span class="kc">제 시나리오가 기존 작업과 충돌해 사과하고 철회했습니다.</span> <span class="kc"><span class="kc">이후 회의 진행,</span> <span class="kc">문서의 충돌 정리,</span> <span class="kc">일정 공유를 맡아 팀원들의 적극성이 결과물로 이어지도록 도왔습니다.</span></span></p>
           <details class="rt-evidence"><summary>PM으로 역할을 바꾼 실제 작업 일지</summary><div>
             <blockquote>각자의 작업물을 계속 읽으며 이해되지 않는 부분 기존 문서와 충돌하는 부분을 댓글로 달아서 회의 때 합의 및 해결하려고 노력했다.</blockquote>
             <p><span class="kc">5월 31일에는 PM으로 역할을 바꿨다고,</span> <span class="kc">6월 1~8일에는 의제 추출,</span> <span class="kc">회의 주관,</span> <span class="kc">충돌 부분 표시,</span> <span class="kc">마일스톤 공유를 했다고 기록했습니다.</span></p>
@@ -400,15 +397,15 @@ a.ti:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius
       </li>
     </ol></div></details><details class="h-chapter" id="about" ><summary><span><h2>자기소개서</h2><span class="chapter-desc">제가 좋아하는 재미와 일하는 방식</span></span><span class="chapter-action" aria-hidden="true"><span class="when-closed">펼치기</span><span class="when-open">접기</span><svg viewBox="0 0 24 24" width="24" height="24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="chapter-body"><article class="h-essay">
 <h3>잘해지는 데 천장이 없고,<br>정해진 답도 없는 게임을 좋아합니다</h3>
-<p><span class="kc">철권에서 재미있었던 것은 <mark class="reading-ink">같은 상황을 사람마다 다르게 해석한다는 점</mark>이었습니다.</span> <span class="kc"><span class="kc"><mark class="reading-pen">상대가 왜 그 선택을 했는지,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">다음에는 어떻게 이길 수 있을지</mark> 떠오르면 노트에 적었습니다.</span></span> <span class="kc"><span class="kc">집에 와서 연습 모드로 확인하고,</span> <span class="kc">다시 그 상대를 만나 제 생각을 시험하는 과정이 즐거웠습니다.</span></span></p>
-<p><span class="kc">이제는 그런 재미를 만드는 쪽에서 일하고 싶습니다.</span> <span class="kc"><span class="kc">플레이어가 <mark class="reading-ink">규칙을 이해할수록 새로운 선택을 발견하고</mark>,</span> <span class="kc">자기만의 방법을 만들어 갈 수 있는 전투가 제가 만들고 싶은 게임입니다.</span></span></p>
+<p><span class="kc">철권에서 재미있었던 것은 같은 상황을 사람마다 다르게 해석한다는 점이었습니다.</span> <span class="kc"><span class="kc">상대가 왜 그 선택을 했는지,</span> <span class="kc">다음에는 어떻게 이길 수 있을지 떠오르면 노트에 적었습니다.</span></span> <span class="kc"><span class="kc">집에 와서 연습 모드로 확인하고,</span> <span class="kc">다시 그 상대를 만나 제 생각을 시험하는 과정이 즐거웠습니다.</span></span></p>
+<p><span class="kc">이제는 그런 재미를 만드는 쪽에서 일하고 싶습니다.</span> <span class="kc"><span class="kc">플레이어가 규칙을 이해할수록 새로운 선택을 발견하고,</span> <span class="kc">자기만의 방법을 만들어 갈 수 있는 전투가 제가 만들고 싶은 게임입니다.</span></span></p>
 <h4>만족할 때까지 고치는 일이 즐겁습니다</h4>
-<p>대학 시절 글쓰기 수업에서 <mark class="reading-pen">한두 페이지짜리 과제를 몇백 번씩 고쳐 쓰며</mark> 밤을 새웠습니다. <mark class="reading-ink">남들과 다른 생각을 논리적으로 담아내고 싶었습니다.</mark> 누가 시킨 일이 아니어도 제 기준을 채우기 위해 자발적으로 했던 일이고, 그 과정 자체가 즐거웠습니다. 한 문장씩 고쳐 쓰던 경험을 통해, 새로운 생각을 직접 형태로 만드는 일이 제 열정의 근원임을 알게 되었습니다.</p>
+<p>대학 시절 글쓰기 수업에서 한두 페이지짜리 과제를 몇백 번씩 고쳐 쓰며 밤을 새웠습니다. 남들과 다른 생각을 논리적으로 담아내고 싶었습니다. 누가 시킨 일이 아니어도 제 기준을 채우기 위해 자발적으로 했던 일이고, 그 과정 자체가 즐거웠습니다. 한 문장씩 고쳐 쓰던 경험을 통해, 새로운 생각을 직접 형태로 만드는 일이 제 열정의 근원임을 알게 되었습니다.</p>
 <h4><span class="kc">생각을,</span> <span class="kc">다른 사람이 쓸 수 있는 형태로</span></h4>
-<p><span class="kc">생각과 아이디어를 메모하는 습관이 있습니다.</span> <span class="kc"><span class="kc">왜 그런지 스스로 납득할 때까지 파고들고,</span> <span class="kc">어려운 개념을 일상적인 말로 풀어 설명하는 일을 좋아합니다.</span></span> <span class="kc">다만 <mark class="reading-ink">제 안에서 논리가 완성되는 것과 상대에게 전달되는 것은 별개의 일</mark>이라는 점도 배웠습니다.</span></p>
-<p><span class="kc">코칭매니저로 일할 때는 기출 문항과 교재 단계를 대조해 <mark class="reading-pen">목표 점수에 필요한 공부량을 역산했습니다.</mark></span> <span class="kc"><span class="kc">그 계획을 <mark class="reading-pen">학생 책상에 붙이는 일정표로 만들고</mark>,</span> <span class="kc">매일의 점검과 학부모 보고에도 같은 기준을 썼습니다.</span></span> <span class="kc"><mark class="reading-ink">학생이 오늘 할 일과 밀린 분량을 스스로 볼 수 있게</mark> 하는 데 집중했습니다.</span></p>
+<p><span class="kc">생각과 아이디어를 메모하는 습관이 있습니다.</span> <span class="kc"><span class="kc">왜 그런지 스스로 납득할 때까지 파고들고,</span> <span class="kc">어려운 개념을 일상적인 말로 풀어 설명하는 일을 좋아합니다.</span></span> <span class="kc">다만 제 안에서 논리가 완성되는 것과 상대에게 전달되는 것은 별개의 일이라는 점도 배웠습니다.</span></p>
+<p><span class="kc">코칭매니저로 일할 때는 기출 문항과 교재 단계를 대조해 목표 점수에 필요한 공부량을 역산했습니다.</span> <span class="kc"><span class="kc">그 계획을 학생 책상에 붙이는 일정표로 만들고,</span> <span class="kc">매일의 점검과 학부모 보고에도 같은 기준을 썼습니다.</span></span> <span class="kc">학생이 오늘 할 일과 밀린 분량을 스스로 볼 수 있게 하는 데 집중했습니다.</span></p>
 <h4><span class="kc">AI가 고쳤다고 해도,</span> <span class="kc">직접 플레이합니다</span></h4>
-<p>Samurai Kendo에서는 전투 규칙과 수치를 제가 정하고 Unity 구현 코드는 AI에 맡겼습니다. <mark class="reading-ink">검사 결과가 통과해도 직접 플레이하니 게임 장면에 옛 값이 남아 있었습니다.</mark> 이후에는 코드 수정뿐 아니라 <mark class="reading-pen">게임이 실제로 어떤 값으로 돌아가는지까지 확인했습니다.</mark> AI가 할 일을 나누는 것만큼, 결과를 받아들일 기준을 정하는 일이 중요했습니다.</p><h4>넷마블네오에서 만들고 싶은 것</h4><p><span class="kc">기획과 구현을 오가며 작은 게임 하나를 끝까지 완성하는 경험을 더 쌓고 싶습니다.</span> <span class="kc"><span class="kc"><mark class="reading-pen">재미의 목표를 행동과 수치,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">판정 조건으로 나누고</mark>,</span> <span class="kc">AI와 만든 결과를 동료와 플레이하며 고치겠습니다.</span></span> <span class="kc"><span class="kc">제가 맡은 범위를 분명히 설명하고,</span> <span class="kc"><mark class="reading-pen">다른 사람이 이어서 작업할 수 있는 기록을 남기겠습니다.</mark></span></span></p>
+<p>Samurai Kendo에서는 전투 규칙과 수치를 제가 정하고 Unity 구현 코드는 AI에 맡겼습니다. 검사 결과가 통과해도 직접 플레이하니 게임 장면에 옛 값이 남아 있었습니다. 이후에는 코드 수정뿐 아니라 게임이 실제로 어떤 값으로 돌아가는지까지 확인했습니다. AI가 할 일을 나누는 것만큼, 결과를 받아들일 기준을 정하는 일이 중요했습니다.</p><h4>넷마블네오에서 만들고 싶은 것</h4><p><span class="kc">기획과 구현을 오가며 작은 게임 하나를 끝까지 완성하는 경험을 더 쌓고 싶습니다.</span> <span class="kc"><span class="kc">재미의 목표를 행동과 수치,</span> <span class="kc">판정 조건으로 나누고,</span> <span class="kc">AI와 만든 결과를 동료와 플레이하며 고치겠습니다.</span></span> <span class="kc"><span class="kc">제가 맡은 범위를 분명히 설명하고,</span> <span class="kc">다른 사람이 이어서 작업할 수 있는 기록을 남기겠습니다.</span></span></p>
 </article></div></details></main>
 
 <script>

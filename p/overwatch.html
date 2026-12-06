@@ -9,9 +9,6 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23111111'/><circle cx='8' cy='8' r='4.5' fill='%23ffffff'/></svg>">
 <style>
 /* v42 · 여러 권 공용 서식. 한 권 = 한 프로젝트 = 기획력 하나. 기본은 어둡게, 밝게로 바꿀 수 있음 */
-@font-face{font-family:SUIT;src:url('../assets/7a1971b4e54d6d797f105f2d.woff2') format('woff2');font-weight:400 500;font-display:swap}
-@font-face{font-family:SUIT;src:url('../assets/044e7df5d44e38ea371e9d80.woff2') format('woff2');font-weight:600 700;font-display:swap}
-@font-face{font-family:SUIT;src:url('../assets/a48987d6336e253c148243fd.woff2') format('woff2');font-weight:800 900;font-display:swap}
 @font-face{font-family:Arrows;src:local('Segoe UI'),local('Segoe UI Symbol'),local('Apple SD Gothic Neo'),local('Malgun Gothic');unicode-range:U+2190-21FF}
 
 :root,[data-theme="dark"]{
@@ -40,7 +37,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 Arrows,SUIT,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
   -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 img,video{max-width:100%;display:block}
 a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--pc) 70%,transparent)}
@@ -51,10 +48,10 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 /* 위 띠 */
 .v-top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:14px;height:56px;padding:0 clamp(16px,4vw,40px);
   background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-.v-top .home{font:800 15px/1 Arrows,SUIT,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.v-top .home{font:800 15px/1 "Pretendard Variable",sans-serif;text-decoration:none;letter-spacing:-.01em}
 .v-top .home b{color:var(--pc)}
 .v-top .now{font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.v-top button,.v-top a.btn{appearance:none;font:700 13px/1 Arrows,SUIT,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.v-top button,.v-top a.btn{appearance:none;font:700 13px/1 "Pretendard Variable",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .v-top button:hover,.v-top a.btn:hover{border-color:var(--ink-3)}
 .v-prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--pc)}
 
@@ -62,23 +59,23 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;padding:120px clamp(16px,6vw,72px) clamp(40px,7vh,80px);
   background:var(--shade),var(--bg-img,none) center/cover no-repeat;color:#f6f5f1;isolation:isolate}
 .v-hero .in{max-width:1080px;width:100%}
-.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 Arrows,SUIT,sans-serif;color:#e9e8e3;margin:0 0 22px}
+.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 "Pretendard Variable",sans-serif;color:#e9e8e3;margin:0 0 22px}
 .v-hero .kind i{width:28px;height:3px;background:var(--pc);display:inline-block}
-.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 Arrows,SUIT,sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
+.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 "Pretendard Variable",sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
 .v-hero .lead{font-size:clamp(16px,1.6vw,20px);line-height:1.7;max-width:40em;color:#dedcd5;margin:0 0 34px}
 .v-facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.22)}
 .v-facts div{min-width:0}
 .v-facts dt{font-size:12.5px;color:#b9b8b2;margin:0 0 4px}
-.v-facts dd{margin:0;font:800 17px/1.35 Arrows,SUIT,sans-serif;color:#fff}
+.v-facts dd{margin:0;font:800 17px/1.35 "Pretendard Variable",sans-serif;color:#fff}
 
 /* 본문: 왼쪽 논지 줄 + 오른쪽 장면 */
 .v-wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .v-spine{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:40px 0 24px}
-.v-spine p{font:800 12.5px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-3);margin:0 0 14px}
+.v-spine p{font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3);margin:0 0 14px}
 .v-spine ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
 .v-spine li a{display:block;padding:9px 0 9px 16px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--ink-3);transition:color .2s,border-color .2s}
-.v-spine li a span{display:block;font:800 11.5px/1.3 Arrows,SUIT,sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
-.v-spine li a b{display:block;font:700 13.5px/1.45 Arrows,SUIT,sans-serif}
+.v-spine li a span{display:block;font:800 11.5px/1.3 "Pretendard Variable",sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
+.v-spine li a b{display:block;font:700 13.5px/1.45 "Pretendard Variable",sans-serif}
 .v-spine li a:hover{color:var(--ink)}
 .v-spine li a[aria-current]{color:var(--ink);border-left-color:var(--pc)}
 .v-main{min-width:0}
@@ -86,7 +83,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-beat{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft);scroll-margin-top:60px}
 .v-beat:first-child{border-top:0}
 .v-step{display:none}
-.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 Arrows,SUIT,sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
+.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 "Pretendard Variable",sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
 .v-beat h2 em{font-style:normal;color:var(--accent)}
 .v-sub{font-size:17px;line-height:1.75;color:var(--ink-2);max-width:42em;margin:0 0 30px}
 .v-vis{margin:0 0 18px}
@@ -101,7 +98,7 @@ img.zoom{cursor:zoom-in}
 
 /* 더 보기 · 근거 */
 .v-more{margin:18px 0 0;border-top:1px solid var(--line-soft)}
-.v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-2)}
+.v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .v-more summary::-webkit-details-marker{display:none}
 .v-more summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .2s}
 .v-more[open] summary::before{transform:rotate(45deg)}
@@ -112,22 +109,22 @@ img.zoom{cursor:zoom-in}
 .v-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .v-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .v-panel{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
-.v-panel h3{font:800 15px/1.4 Arrows,SUIT,sans-serif;margin:0 0 12px;color:var(--ink-2)}
-.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 Arrows,SUIT,sans-serif;letter-spacing:-.015em}
-.v-quote footer{font:500 13px/1.5 Arrows,SUIT,sans-serif;color:var(--ink-3);margin-top:12px}
+.v-panel h3{font:800 15px/1.4 "Pretendard Variable",sans-serif;margin:0 0 12px;color:var(--ink-2)}
+.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 "Pretendard Variable",sans-serif;letter-spacing:-.015em}
+.v-quote footer{font:500 13px/1.5 "Pretendard Variable",sans-serif;color:var(--ink-3);margin-top:12px}
 .v-flow{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;counter-reset:f}
 .v-flow>div{position:relative;padding:18px 22px 18px 0}
-.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 Arrows,SUIT,sans-serif;margin-bottom:12px}
+.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 "Pretendard Variable",sans-serif;margin-bottom:12px}
 .v-flow>div:not(:last-child)::after{content:"";position:absolute;top:32px;left:36px;right:8px;height:1px;background:var(--line)}
-.v-flow b{display:block;font:800 16px/1.4 Arrows,SUIT,sans-serif;margin-bottom:4px}
+.v-flow b{display:block;font:800 16px/1.4 "Pretendard Variable",sans-serif;margin-bottom:4px}
 .v-flow span{font-size:13.5px;color:var(--ink-3);line-height:1.55;display:block}
 .v-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 Arrows,SUIT,sans-serif}
+.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 "Pretendard Variable",sans-serif}
 .v-chips li.on{background:var(--pc);color:var(--on-pc);border-color:transparent}
 
 /* 토글: <div class="v-seg" data-for="id"><button data-v="a">…</button></div> → #id[data-v="a"] */
 .v-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line-soft);margin:0 0 16px}
-.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 Arrows,SUIT,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
+.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 "Pretendard Variable",sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
 .v-seg button[aria-pressed="true"]{background:var(--pc);color:var(--on-pc)}
 [data-v] [data-show]{display:none}
 [data-v="a"] [data-show~="a"],[data-v="b"] [data-show~="b"],[data-v="c"] [data-show~="c"],[data-v="d"] [data-show~="d"]{display:revert}
@@ -136,32 +133,32 @@ img.zoom{cursor:zoom-in}
 .v-bars .r{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) auto;gap:14px;align-items:center;margin:10px 0}
 .v-bars .l{font-size:14px;color:var(--ink-2);line-height:1.4}
 .v-bars .t{height:30px;border-radius:6px;background:var(--card2);overflow:hidden;display:flex;gap:2px}
-.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 Arrows,SUIT,sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
+.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 "Pretendard Variable",sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
 .v-bars .t i.dim{background:color-mix(in srgb,var(--ink) 22%,var(--card2));color:var(--ink)}
 [data-v="b"] .v-bars .t i{width:var(--b,var(--a,0%))}
 [data-v="c"] .v-bars .t i{width:var(--c,var(--a,0%))}
-.v-bars b{font:900 16px/1 Arrows,SUIT,sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
-.v-big{font:900 clamp(48px,8vw,96px)/1 Arrows,SUIT,sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.v-bars b{font:900 16px/1 "Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.v-big{font:900 clamp(48px,8vw,96px)/1 "Pretendard Variable",sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
 
 /* 댓글 · 대화 */
 .v-thread{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .v-thread li{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 20px}
 .v-thread li.me{background:color-mix(in srgb,var(--pc) 13%,var(--card))}
-.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 Arrows,SUIT,sans-serif;margin-bottom:6px}
+.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 "Pretendard Variable",sans-serif;margin-bottom:6px}
 .v-thread .who em{font-style:normal;font-weight:700;color:var(--accent)}
 .v-thread .who time{font-weight:500;color:var(--ink-3);font-size:12.5px;margin-left:auto}
 .v-thread p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.7}
 
 /* 마무리 · 면접 질문 */
 .v-qa{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft)}
-.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 Arrows,SUIT,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 "Pretendard Variable",sans-serif;letter-spacing:-.03em;margin:0 0 8px}
 .v-qa ol{margin:24px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;gap:2px}
-.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 Arrows,SUIT,sans-serif}
-.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 Arrows,SUIT,sans-serif}
+.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 "Pretendard Variable",sans-serif}
+.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 "Pretendard Variable",sans-serif}
 .v-foot{max-width:1280px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 80px;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line-soft)}
 .v-foot a{display:inline-flex;flex-direction:column;gap:2px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;min-width:200px;flex:1}
 .v-foot a small{font-size:12px;color:var(--ink-3)}
-.v-foot a b{font:800 15px/1.4 Arrows,SUIT,sans-serif}
+.v-foot a b{font:800 15px/1.4 "Pretendard Variable",sans-serif}
 .v-foot a:hover{border-color:var(--pc)}
 
 @media (max-width:1040px){
@@ -192,7 +189,7 @@ img.zoom{cursor:zoom-in}
 .v-qa.own li{display:block;padding:0}
 .v-qa.own li::before{display:none}
 .v-qa.own details{border-top:1px solid var(--line-soft)}
-.v-qa.own summary{cursor:pointer;list-style:none;padding:16px 0;font:700 16px/1.6 Arrows,SUIT,sans-serif}
+.v-qa.own summary{cursor:pointer;list-style:none;padding:16px 0;font:700 16px/1.6 "Pretendard Variable",sans-serif}
 .v-qa.own summary::-webkit-details-marker{display:none}
 .v-qa.own summary::before{content:'Q';color:var(--accent);font-weight:900;margin-right:10px}
 .v-qa.own .a{padding:0 0 18px 22px;color:var(--ink-2);font-size:15px;line-height:1.7}
@@ -202,7 +199,7 @@ img.zoom{cursor:zoom-in}
 
 /* 오버워치 설계 제안 · 이 권 전용 */
 .ow-bgcap{margin:18px 0 0;font-size:12.5px;line-height:1.55;color:#b9b8b2;max-width:46em}
-.ow-k{margin:0 0 6px;font:800 12.5px/1.4 SUIT,sans-serif;color:var(--accent)}
+.ow-k{margin:0 0 6px;font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--accent)}
 .ow-pages figure,.ow-docs figure{margin:0;min-width:0}
 
 /* 분석: GIF + 인용 */
@@ -210,12 +207,12 @@ img.zoom{cursor:zoom-in}
 .ow-gif-frame{position:relative;border-radius:14px;overflow:hidden;background:#111;box-shadow:var(--shadow)}
 .ow-gif-frame img{width:100%;height:auto}
 .ow-gif-frame [hidden]{display:none!important}
-.ow-gif-btn{position:absolute;left:12px;bottom:12px;appearance:none;font:700 13.5px/1 SUIT,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(11,11,12,.72);color:#fff;cursor:pointer}
+.ow-gif-btn{position:absolute;left:12px;bottom:12px;appearance:none;font:700 13.5px/1 "Pretendard Variable",sans-serif;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(11,11,12,.72);color:#fff;cursor:pointer}
 .ow-gif-btn[aria-pressed="true"]{background:var(--pc);border-color:transparent;color:var(--on-pc)}
 .ow-quotes{display:flex;flex-direction:column;gap:24px;padding-top:4px}
 .ow-official{margin:0;padding:18px 0 0;border-top:1px solid var(--line)}
-.ow-official p{margin:0;font:700 17px/1.55 SUIT,sans-serif;color:var(--ink)}
-.ow-official p.ko{margin-top:8px;font:400 14.5px/1.65 SUIT,sans-serif;color:var(--ink-2)}
+.ow-official p{margin:0;font:700 17px/1.55 "Pretendard Variable",sans-serif;color:var(--ink)}
+.ow-official p.ko{margin-top:8px;font:400 14.5px/1.65 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .ow-official footer{font-size:13px;color:var(--ink-3);margin-top:10px}
 .ow-official a{color:var(--accent);font-weight:700}
 
@@ -223,9 +220,9 @@ img.zoom{cursor:zoom-in}
 .ow-crit{align-items:start}
 .ow-info{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .ow-info li{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--line-soft);min-width:0}
-.ow-info li b{font:800 16px/1.4 SUIT,sans-serif;color:var(--ink-3)}
+.ow-info li b{font:800 16px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3)}
 .ow-info li span:last-child{font-size:13.5px;line-height:1.55;color:var(--ink-3)}
-.ow-info .ow-cost{align-self:flex-start;font:800 11.5px/1 SUIT,sans-serif;padding:5px 8px;border-radius:999px;border:1px dashed var(--line);color:var(--ink-3)}
+.ow-info .ow-cost{align-self:flex-start;font:800 11.5px/1 "Pretendard Variable",sans-serif;padding:5px 8px;border-radius:999px;border:1px dashed var(--line);color:var(--ink-3)}
 .ow-info li.on{background:color-mix(in srgb,var(--pc) 14%,var(--card));border-color:color-mix(in srgb,var(--pc) 55%,transparent)}
 .ow-info li.on b{color:var(--ink)}
 .ow-info li.on span:last-child{color:var(--ink-2)}
@@ -233,7 +230,7 @@ img.zoom{cursor:zoom-in}
 
 /* 방향: 원인별 수단 */
 .ow-way{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0;padding-top:14px;border-top:2px solid var(--pc)}
-.ow-way>b{font:900 clamp(19px,2vw,23px)/1.35 SUIT,sans-serif;letter-spacing:-.02em}
+.ow-way>b{font:900 clamp(19px,2vw,23px)/1.35 "Pretendard Variable",sans-serif;letter-spacing:-.02em}
 .ow-way>span{font-size:14.5px;line-height:1.65;color:var(--ink-2);margin-bottom:12px}
 .ow-way img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;box-shadow:var(--shadow);background:var(--card)}
 .ow-way figcaption{font-size:13px;color:var(--ink-3);margin-top:8px}
@@ -243,10 +240,10 @@ img.zoom{cursor:zoom-in}
 .ow-ba-stage img{display:block;width:100%;height:auto}
 .ow-ba-after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
 .ow-ba-line{position:absolute;top:0;bottom:0;left:var(--cut);width:3px;margin-left:-1px;background:var(--pc);box-shadow:0 0 0 1px rgba(0,0,0,.3)}
-.ow-ba-tag{position:absolute;bottom:10px;padding:5px 9px;border-radius:5px;font:800 12px/1 SUIT,sans-serif;background:rgba(11,11,12,.75);color:#fff}
+.ow-ba-tag{position:absolute;bottom:10px;padding:5px 9px;border-radius:5px;font:800 12px/1 "Pretendard Variable",sans-serif;background:rgba(11,11,12,.75);color:#fff}
 .ow-ba-tag.l{left:10px}
 .ow-ba-tag.r{right:10px;background:var(--pc);color:var(--on-pc)}
-.ow-ba-ctl{display:flex;align-items:center;gap:12px;margin-top:12px;font:700 13px/1 SUIT,sans-serif;color:var(--ink-3)}
+.ow-ba-ctl{display:flex;align-items:center;gap:12px;margin-top:12px;font:700 13px/1 "Pretendard Variable",sans-serif;color:var(--ink-3)}
 .ow-ba-ctl input{flex:1;min-width:0;accent-color:var(--pc)}
 .ow-pages{margin-top:22px}
 
@@ -254,15 +251,15 @@ img.zoom{cursor:zoom-in}
 .ow-combo [hidden]{display:none!important}
 .ow-opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 .ow-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line-soft)}
-.ow-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13px/1.15 SUIT,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;text-align:left}
+.ow-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13px/1.15 "Pretendard Variable",sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;text-align:left}
 .ow-seg button small{display:block;font-size:10.5px;font-weight:500;opacity:.75}
 .ow-seg button[aria-pressed="true"]{background:var(--pc);color:var(--on-pc)}
-.ow-play{appearance:none;font:700 13.5px/1 SUIT,sans-serif;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ow-play{appearance:none;font:700 13.5px/1 "Pretendard Variable",sans-serif;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .ow-lanes{position:relative;padding:4px 0 22px}
 .ow-lane{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}
-.ow-lane>span{font:800 12.5px/1.3 SUIT,sans-serif;text-align:right}
+.ow-lane>span{font:800 12.5px/1.3 "Pretendard Variable",sans-serif;text-align:right}
 .ow-trk{position:relative;height:24px;background:var(--card2);border-radius:5px}
-.ow-trk b{position:absolute;top:0;bottom:0;border-radius:4px;font:800 10.5px/24px SUIT,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;padding-left:5px}
+.ow-trk b{position:absolute;top:0;bottom:0;border-radius:4px;font:800 10.5px/24px "Pretendard Variable",sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;padding-left:5px}
 .ow-trk b.cd{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink-3) 30%,transparent) 0 4px,transparent 4px 8px);border:1px solid var(--line)}
 .ow-trk b.on{background:color-mix(in srgb,var(--pc) 55%,var(--card));border:1px solid var(--pc)}
 .ow-trk b.win{background:var(--pc);color:var(--on-pc)}
@@ -271,7 +268,7 @@ img.zoom{cursor:zoom-in}
 .ow-scale span{position:absolute;transform:translateX(-50%)}
 .ow-head{position:absolute;top:0;bottom:18px;width:2px;background:var(--accent);left:calc(106px + (100% - 106px) * var(--p,0));pointer-events:none;opacity:0}
 .ow-head.run{opacity:1}
-.ow-result{margin:6px 0 0;font:800 15px/1.55 SUIT,sans-serif;min-height:1.6em}
+.ow-result{margin:6px 0 0;font:800 15px/1.55 "Pretendard Variable",sans-serif;min-height:1.6em}
 .ow-result.bad{color:#f07067}
 [data-theme="light"] .ow-result.bad{color:#b3261e}
 .ow-skills{margin-top:20px}
@@ -282,7 +279,7 @@ img.zoom{cursor:zoom-in}
 /* 결과: 생각의 연표 */
 .ow-axis{position:relative;height:56px;margin:4px 14px 18px}
 .ow-axis::before{content:"";position:absolute;left:0;right:0;top:36px;height:2px;background:var(--line)}
-.ow-axis .yr{position:absolute;left:var(--x);top:0;font:700 11.5px/1 SUIT,sans-serif;color:var(--ink-3);white-space:nowrap}
+.ow-axis .yr{position:absolute;left:var(--x);top:0;font:700 11.5px/1 "Pretendard Variable",sans-serif;color:var(--ink-3);white-space:nowrap}
 .ow-axis .yr::after{content:"";position:absolute;left:0;top:16px;width:1px;height:26px;background:var(--line)}
 .ow-axis i{position:absolute;left:var(--x);top:30px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--card);border:2px solid var(--ink-3)}
 .ow-axis i.pub{border-color:var(--pc)}
@@ -292,8 +289,8 @@ img.zoom{cursor:zoom-in}
 .ow-tl li::before{content:"";position:absolute;left:0;top:15px;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink-3);background:var(--card)}
 .ow-tl li.pub::before{border-color:var(--pc)}
 .ow-tl li.doc::before{background:var(--pc);border-color:var(--pc)}
-.ow-tl time{display:block;font:800 12px/1.4 SUIT,sans-serif;color:var(--accent)}
-.ow-tl b{display:block;font:800 14.5px/1.45 SUIT,sans-serif}
+.ow-tl time{display:block;font:800 12px/1.4 "Pretendard Variable",sans-serif;color:var(--accent)}
+.ow-tl b{display:block;font:800 14.5px/1.45 "Pretendard Variable",sans-serif}
 .ow-tl span{display:block;font-size:13px;line-height:1.55;color:var(--ink-3)}
 .ow-pairs{list-style:none;margin:0 0 10px;padding:0}
 .ow-pairs li{padding:10px 0;border-top:1px solid var(--line-soft)}
@@ -323,8 +320,8 @@ img.zoom{cursor:zoom-in}
 .ow-role ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.75}
 .ow-role .v-panel:first-child{background:color-mix(in srgb,var(--pc) 12%,var(--card))}
 .ow-map{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:28px;border-top:2px solid var(--pc)}
-.ow-map li{break-inside:avoid;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft);font:700 15.5px/1.55 SUIT,sans-serif}
-.ow-map span{font:800 12.5px/1.95 SUIT,sans-serif;color:var(--accent)}
+.ow-map li{break-inside:avoid;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft);font:700 15.5px/1.55 "Pretendard Variable",sans-serif}
+.ow-map span{font:800 12.5px/1.95 "Pretendard Variable",sans-serif;color:var(--accent)}
 @media (max-width:760px){.ow-map{columns:1}}
 .ow-game img{aspect-ratio:16/10;object-fit:cover}
 .ow-nw{white-space:nowrap}
@@ -338,10 +335,10 @@ img.zoom{cursor:zoom-in}
 .ow-offl a{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent)}
 .ow-off .v-note{margin-top:14px}
 .ow-mine{margin-top:16px;background:color-mix(in srgb,var(--pc) 12%,var(--card))}
-.ow-mine p:not(.ow-k){margin:0;font:700 16px/1.6 SUIT,sans-serif;color:var(--ink)}
+.ow-mine p:not(.ow-k){margin:0;font:700 16px/1.6 "Pretendard Variable",sans-serif;color:var(--ink)}
 .ow-load ul{list-style:none;margin:0;padding:0}
 .ow-load li{padding:10px 0;border-top:1px solid var(--line-soft);font-size:15px;line-height:1.6;color:var(--ink-2)}
-.ow-load li b{display:block;font:800 13px/1.4 SUIT,sans-serif;color:var(--ink-3)}
+.ow-load li b{display:block;font:800 13px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3)}
 .ow-load .on{background:color-mix(in srgb,var(--pc) 12%,var(--card))}
 .ow-load .on li{color:var(--ink);font-weight:700}
 .ow-load p:not(.ow-k){margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--ink-3)}
@@ -349,8 +346,8 @@ img.zoom{cursor:zoom-in}
 .ow-note{margin:0;font-size:14px;line-height:1.65;color:var(--ink-3)}
 .ow-share{border-top:2px solid var(--pc);margin-top:8px}
 .ow-share .r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) minmax(0,1.3fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line-soft);align-items:center}
-.ow-share .r.h span{font:800 12.5px/1.4 SUIT,sans-serif;color:var(--ink-3)}
-.ow-share b{font:800 15.5px/1.5 SUIT,sans-serif;min-width:0}
+.ow-share .r.h span{font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3)}
+.ow-share b{font:800 15.5px/1.5 "Pretendard Variable",sans-serif;min-width:0}
 .ow-share span{font-size:14.5px;line-height:1.55;color:var(--ink-2);min-width:0}
 .ow-share .done{color:var(--ink);font-weight:700}
 .ow-share .done::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc);margin-right:8px;vertical-align:1px}
@@ -394,7 +391,7 @@ img.zoom{cursor:zoom-in}
 @media(max-width:600px){.ow-history,.ow-burdens,.ow-milestones{grid-template-columns:minmax(0,1fr)}.ow-history li:last-child{grid-column:auto}.ow-history b{font-size:18px}.ow-milestones{gap:8px}.ow-nw{white-space:normal}.ow-share .r{gap:8px}}
 
 .ow-rook-loop>li{position:relative;padding:18px 22px 18px 0}
-.ow-rook-loop>li::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 SUIT,sans-serif;margin-bottom:12px}
+.ow-rook-loop>li::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 "Pretendard Variable",sans-serif;margin-bottom:12px}
 .ow-rook-loop>li:not(:last-child)::after{content:"";position:absolute;top:32px;left:36px;right:8px;height:1px;background:var(--line)}
 @media(max-width:760px){.ow-rook-loop>li{padding:12px 0 12px 44px}.ow-rook-loop>li::before{position:absolute;left:0;top:12px}.ow-rook-loop>li:not(:last-child)::after{left:13px;top:44px;bottom:-12px;right:auto;width:1px;height:auto}}
 
@@ -407,7 +404,7 @@ img.zoom{cursor:zoom-in}
 @media (max-width:760px){.v-hero{background-position:center,46% 0;box-shadow:inset 0 0 0 2000px rgba(11,11,12,.3)}}
 .kc{display:inline-block}
 </style>
-<link rel="stylesheet" href="../assets/reading-marks.css?v=20261204b">
+<link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
 </head>
 <body data-p="overwatch">
 <header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">오버워치 설계 제안: 탱커의 정보 부담은 UI로, 후방 호위는 공격 영웅으로 나누는 설계</span><a class="btn" href="../downloads/오버워치_설계_제안.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero" style="--bg-img:url('../assets/ow-cover-team.webp')">
@@ -524,7 +521,7 @@ img.zoom{cursor:zoom-in}
         <footer>애런 켈러(게임 디렉터), Director’s Take, 2024.07, <a href="https://news.blizzard.com/en-us/article/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6" target="_blank" rel="noopener">원문</a></footer>
       </blockquote>
       <p class="v-note ow-exception"><span class="kc">시기마다 부족한 역할은 달랐습니다.</span> <span class="kc"><span class="kc">2022년 11월에는 지원가 수급이 문제였고,</span> <span class="kc">2024년과 2026년 7월에는 탱커 부족을 다시 언급했습니다.</span></span></p>
-      <div class="ow-reading"><h3>제가 풀고 싶은 지점</h3><p><span class="kc"><span class="kc">대기열과 보상,</span> <span class="kc">인원 조정에 더해 <strong>탱커를 맡기 부담스러운 이유</strong>를 줄여야 한다고 봤습니다.</span></span> <span class="kc">제안서는 <mark class="reading-pen">교전 중의 정보 부담과 역할 집중에 초점을 맞췄습니다.</mark></span></p></div>
+      <div class="ow-reading"><h3>제가 풀고 싶은 지점</h3><p><span class="kc"><span class="kc">대기열과 보상,</span> <span class="kc">인원 조정에 더해 <strong>탱커를 맡기 부담스러운 이유</strong>를 줄여야 한다고 봤습니다.</span></span> <span class="kc">제안서는 교전 중의 정보 부담과 역할 집중에 초점을 맞췄습니다.</span></p></div>
       <details class="v-more"><summary>공식 발언과 출처 7건</summary><div class="in"><ol class="ow-source-list">
 <li><h3>2019.07 역할별 대기열과 보상</h3><p><span class="kc">각 역할의 대기 인원에 따라 예상 대기시간을 보여 주고,</span> <span class="kc">필요한 역할에 보상을 주는 방식을 소개했습니다.</span></p><a href="https://news.blizzard.com/en-gb/article/23060961/introducing-role-queue" target="_blank" rel="noopener">Introducing Role Queue 원문 ↗</a></li>
 <li><h3>2020.02 탱커 1명, 공격 3명 실험</h3><p><span class="kc">카플란은 탱커가 팀의 기대를 짊어지는 고압적인 역할이라고 설명했습니다.</span> <span class="kc">1-3-2 실험의 목표는 대기시간 단축이었습니다.</span></p><a href="https://news.blizzard.com/en-us/article/23317715/jeff-kaplan-and-michael-heiberg-on-experimental-mode-triple-damage-and-ice-cream-economics" target="_blank" rel="noopener">Triple Damage 공식 인터뷰 원문 ↗</a></li>
@@ -533,7 +530,7 @@ img.zoom{cursor:zoom-in}
 <li><h3>2024.07 여전히 적은 탱커 대기 인원</h3><p><span class="kc">탱커로 대기하는 비율이 낮아 모든 역할이 기다리게 된다고 설명합니다.</span> <span class="kc">6대6에서는 두 탱커가 전선과 후방 보호를 나눌 수 있었다는 장점도 함께 짚었습니다.</span></p><q lang="en">players generally queue tank less, leading to longer wait times for all</q><a href="https://news.blizzard.com/en-us/article/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6" target="_blank" rel="noopener">5v5와 6v6에 관한 Director’s Take 원문 ↗</a></li>
 <li><h3>2026.07 탱커를 다시 병목으로 지목</h3><p><span class="kc">탱커 두 명을 기다리는 문제를 줄이기 위해,</span> <span class="kc">공격 역할의 일부가 탱커로 전환하거나 대기 인원에 따라 팀 구성을 바꾸는 시험을 예고했습니다.</span></p><q lang="en">Tank (which is our current bottleneck)</q><a href="https://overwatch.blizzard.com/en-us/news/24289101/director-s-take-future-formats/" target="_blank" rel="noopener">Director’s Take: Future Formats 원문 ↗</a></li>
 <li><h3>2026.11 6대6 역할 큐를 다시 시험</h3><p><span class="kc">두 대기 방식 실험이 역할 큐에 대한 기대를 충족하지 못했다고 돌아봤습니다.</span> <span class="kc"><span class="kc">5대5와 6대6을 함께 운영하며,</span> <span class="kc">2-2-2 역할 큐 경쟁전의 4주 시험을 예고했습니다.</span></span></p><a href="https://overwatch.blizzard.com/en-us/news/24316733/directors-take-5v5-and-6v6-better-together/" target="_blank" rel="noopener">Director’s Take: 5v5 and 6v6, Better Together 원문 ↗</a></li>
-      </ol><p><span class="kc">2022년 말의 다른 상황은 <a href="https://overwatch.blizzard.com/en-us/news/23875435/" target="_blank" rel="noopener">시즌 1 개발자 블로그</a>에서 다뤘습니다.</span> <span class="kc"><span class="kc">공식 기록은 문제의 반복을 보여 주는 근거이며,</span> <span class="kc"><mark class="reading-pen">정보 부담과 역할 집중을 원인으로 연결한 부분은 제 분석입니다.</mark></span></span></p></div></details>
+      </ol><p><span class="kc">2022년 말의 다른 상황은 <a href="https://overwatch.blizzard.com/en-us/news/23875435/" target="_blank" rel="noopener">시즌 1 개발자 블로그</a>에서 다뤘습니다.</span> <span class="kc"><span class="kc">공식 기록은 문제의 반복을 보여 주는 근거이며,</span> <span class="kc">정보 부담과 역할 집중을 원인으로 연결한 부분은 제 분석입니다.</span></span></p></div></details>
     </section>
 
     <section class="v-beat" id="ow-ui" data-step="해법 ①" data-short="정보 부족에: 미니맵, 파티 상태창">
@@ -556,7 +553,7 @@ img.zoom{cursor:zoom-in}
       </div>
       <details class="v-more"><summary>이 화면으로 바뀌는 판단과 예상 반론</summary><div class="in">
         <p><span class="kc">아군 공격수를 따라 지원가가 측면으로 옮겨 갔다면,</span> <span class="kc">탱커는 지원이 줄었다는 것을 보고 진입을 늦추거나 자리를 지킬 수 있습니다.</span></p>
-        <p><span class="kc"><span class="kc"><mark class="reading-ink">화면이 복잡해진다는 반론</mark>에는 <mark class="reading-pen">외곽 배치,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">반투명,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">필요한 순간에만 드러나는 표시</mark>로 답했습니다.</span></span> <span class="kc"><span class="kc">정보 탐색도 실력이라는 반론에는,</span> <span class="kc">이미 음성과 실루엣으로 주는 정보를 읽기 쉽게 정리하는 것이라고 답했습니다.</span></span></p>
+        <p><span class="kc"><span class="kc">화면이 복잡해진다는 반론에는 외곽 배치,</span> <span class="kc">반투명,</span> <span class="kc">필요한 순간에만 드러나는 표시로 답했습니다.</span></span> <span class="kc"><span class="kc">정보 탐색도 실력이라는 반론에는,</span> <span class="kc">이미 음성과 실루엣으로 주는 정보를 읽기 쉽게 정리하는 것이라고 답했습니다.</span></span></p>
       </div></details>
     </section>
 

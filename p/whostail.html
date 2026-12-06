@@ -9,9 +9,6 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23111111'/><circle cx='8' cy='8' r='4.5' fill='%23ffffff'/></svg>">
 <style>
 /* v42 · 여러 권 공용 서식. 한 권 = 한 프로젝트 = 기획력 하나. 기본은 어둡게, 밝게로 바꿀 수 있음 */
-@font-face{font-family:SUIT;src:url('../assets/7a1971b4e54d6d797f105f2d.woff2') format('woff2');font-weight:400 500;font-display:swap}
-@font-face{font-family:SUIT;src:url('../assets/044e7df5d44e38ea371e9d80.woff2') format('woff2');font-weight:600 700;font-display:swap}
-@font-face{font-family:SUIT;src:url('../assets/a48987d6336e253c148243fd.woff2') format('woff2');font-weight:800 900;font-display:swap}
 @font-face{font-family:Arrows;src:local('Segoe UI'),local('Segoe UI Symbol'),local('Apple SD Gothic Neo'),local('Malgun Gothic');unicode-range:U+2190-21FF}
 
 :root,[data-theme="dark"]{
@@ -40,7 +37,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 Arrows,SUIT,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
   -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 img,video{max-width:100%;display:block}
 a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--pc) 70%,transparent)}
@@ -51,10 +48,10 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 /* 위 띠 */
 .v-top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:14px;height:56px;padding:0 clamp(16px,4vw,40px);
   background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-.v-top .home{font:800 15px/1 Arrows,SUIT,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.v-top .home{font:800 15px/1 "Pretendard Variable",sans-serif;text-decoration:none;letter-spacing:-.01em}
 .v-top .home b{color:var(--pc)}
 .v-top .now{font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.v-top button,.v-top a.btn{appearance:none;font:700 13px/1 Arrows,SUIT,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.v-top button,.v-top a.btn{appearance:none;font:700 13px/1 "Pretendard Variable",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .v-top button:hover,.v-top a.btn:hover{border-color:var(--ink-3)}
 .v-prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--pc)}
 
@@ -62,23 +59,23 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;padding:120px clamp(16px,6vw,72px) clamp(40px,7vh,80px);
   background:var(--shade),var(--bg-img,none) center/cover no-repeat;color:#f6f5f1;isolation:isolate}
 .v-hero .in{max-width:1080px;width:100%}
-.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 Arrows,SUIT,sans-serif;color:#e9e8e3;margin:0 0 22px}
+.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 "Pretendard Variable",sans-serif;color:#e9e8e3;margin:0 0 22px}
 .v-hero .kind i{width:28px;height:3px;background:var(--pc);display:inline-block}
-.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 Arrows,SUIT,sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
+.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 "Pretendard Variable",sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
 .v-hero .lead{font-size:clamp(16px,1.6vw,20px);line-height:1.7;max-width:40em;color:#dedcd5;margin:0 0 34px}
 .v-facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.22)}
 .v-facts div{min-width:0}
 .v-facts dt{font-size:12.5px;color:#b9b8b2;margin:0 0 4px}
-.v-facts dd{margin:0;font:800 17px/1.35 Arrows,SUIT,sans-serif;color:#fff}
+.v-facts dd{margin:0;font:800 17px/1.35 "Pretendard Variable",sans-serif;color:#fff}
 
 /* 본문: 왼쪽 논지 줄 + 오른쪽 장면 */
 .v-wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .v-spine{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:40px 0 24px}
-.v-spine p{font:800 12.5px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-3);margin:0 0 14px}
+.v-spine p{font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3);margin:0 0 14px}
 .v-spine ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
 .v-spine li a{display:block;padding:9px 0 9px 16px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--ink-3);transition:color .2s,border-color .2s}
-.v-spine li a span{display:block;font:800 11.5px/1.3 Arrows,SUIT,sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
-.v-spine li a b{display:block;font:700 13.5px/1.45 Arrows,SUIT,sans-serif}
+.v-spine li a span{display:block;font:800 11.5px/1.3 "Pretendard Variable",sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
+.v-spine li a b{display:block;font:700 13.5px/1.45 "Pretendard Variable",sans-serif}
 .v-spine li a:hover{color:var(--ink)}
 .v-spine li a[aria-current]{color:var(--ink);border-left-color:var(--pc)}
 .v-main{min-width:0}
@@ -86,7 +83,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-beat{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft);scroll-margin-top:60px}
 .v-beat:first-child{border-top:0}
 .v-step{display:none}
-.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 Arrows,SUIT,sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
+.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 "Pretendard Variable",sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
 .v-beat h2 em{font-style:normal;color:var(--accent)}
 .v-sub{font-size:17px;line-height:1.75;color:var(--ink-2);max-width:42em;margin:0 0 30px}
 .v-vis{margin:0 0 18px}
@@ -101,7 +98,7 @@ img.zoom{cursor:zoom-in}
 
 /* 더 보기 · 근거 */
 .v-more{margin:18px 0 0;border-top:1px solid var(--line-soft)}
-.v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-2)}
+.v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .v-more summary::-webkit-details-marker{display:none}
 .v-more summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .2s}
 .v-more[open] summary::before{transform:rotate(45deg)}
@@ -112,22 +109,22 @@ img.zoom{cursor:zoom-in}
 .v-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .v-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .v-panel{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
-.v-panel h3{font:800 15px/1.4 Arrows,SUIT,sans-serif;margin:0 0 12px;color:var(--ink-2)}
-.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 Arrows,SUIT,sans-serif;letter-spacing:-.015em}
-.v-quote footer{font:500 13px/1.5 Arrows,SUIT,sans-serif;color:var(--ink-3);margin-top:12px}
+.v-panel h3{font:800 15px/1.4 "Pretendard Variable",sans-serif;margin:0 0 12px;color:var(--ink-2)}
+.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 "Pretendard Variable",sans-serif;letter-spacing:-.015em}
+.v-quote footer{font:500 13px/1.5 "Pretendard Variable",sans-serif;color:var(--ink-3);margin-top:12px}
 .v-flow{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;counter-reset:f}
 .v-flow>div{position:relative;padding:18px 22px 18px 0}
-.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 Arrows,SUIT,sans-serif;margin-bottom:12px}
+.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 "Pretendard Variable",sans-serif;margin-bottom:12px}
 .v-flow>div:not(:last-child)::after{content:"";position:absolute;top:32px;left:36px;right:8px;height:1px;background:var(--line)}
-.v-flow b{display:block;font:800 16px/1.4 Arrows,SUIT,sans-serif;margin-bottom:4px}
+.v-flow b{display:block;font:800 16px/1.4 "Pretendard Variable",sans-serif;margin-bottom:4px}
 .v-flow span{font-size:13.5px;color:var(--ink-3);line-height:1.55;display:block}
 .v-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 Arrows,SUIT,sans-serif}
+.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 "Pretendard Variable",sans-serif}
 .v-chips li.on{background:var(--pc);color:var(--on-pc);border-color:transparent}
 
 /* 토글: <div class="v-seg" data-for="id"><button data-v="a">…</button></div> → #id[data-v="a"] */
 .v-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line-soft);margin:0 0 16px}
-.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 Arrows,SUIT,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
+.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 "Pretendard Variable",sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
 .v-seg button[aria-pressed="true"]{background:var(--pc);color:var(--on-pc)}
 [data-v] [data-show]{display:none}
 [data-v="a"] [data-show~="a"],[data-v="b"] [data-show~="b"],[data-v="c"] [data-show~="c"],[data-v="d"] [data-show~="d"]{display:revert}
@@ -136,32 +133,32 @@ img.zoom{cursor:zoom-in}
 .v-bars .r{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) auto;gap:14px;align-items:center;margin:10px 0}
 .v-bars .l{font-size:14px;color:var(--ink-2);line-height:1.4}
 .v-bars .t{height:30px;border-radius:6px;background:var(--card2);overflow:hidden;display:flex;gap:2px}
-.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 Arrows,SUIT,sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
+.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 "Pretendard Variable",sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
 .v-bars .t i.dim{background:color-mix(in srgb,var(--ink) 22%,var(--card2));color:var(--ink)}
 [data-v="b"] .v-bars .t i{width:var(--b,var(--a,0%))}
 [data-v="c"] .v-bars .t i{width:var(--c,var(--a,0%))}
-.v-bars b{font:900 16px/1 Arrows,SUIT,sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
-.v-big{font:900 clamp(48px,8vw,96px)/1 Arrows,SUIT,sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.v-bars b{font:900 16px/1 "Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.v-big{font:900 clamp(48px,8vw,96px)/1 "Pretendard Variable",sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
 
 /* 댓글 · 대화 */
 .v-thread{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .v-thread li{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 20px}
 .v-thread li.me{background:color-mix(in srgb,var(--pc) 13%,var(--card))}
-.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 Arrows,SUIT,sans-serif;margin-bottom:6px}
+.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 "Pretendard Variable",sans-serif;margin-bottom:6px}
 .v-thread .who em{font-style:normal;font-weight:700;color:var(--accent)}
 .v-thread .who time{font-weight:500;color:var(--ink-3);font-size:12.5px;margin-left:auto}
 .v-thread p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.7}
 
 /* 마무리 · 면접 질문 */
 .v-qa{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft)}
-.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 Arrows,SUIT,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 "Pretendard Variable",sans-serif;letter-spacing:-.03em;margin:0 0 8px}
 .v-qa ol{margin:24px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;gap:2px}
-.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 Arrows,SUIT,sans-serif}
-.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 Arrows,SUIT,sans-serif}
+.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 "Pretendard Variable",sans-serif}
+.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 "Pretendard Variable",sans-serif}
 .v-foot{max-width:1280px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 80px;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line-soft)}
 .v-foot a{display:inline-flex;flex-direction:column;gap:2px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;min-width:200px;flex:1}
 .v-foot a small{font-size:12px;color:var(--ink-3)}
-.v-foot a b{font:800 15px/1.4 Arrows,SUIT,sans-serif}
+.v-foot a b{font:800 15px/1.4 "Pretendard Variable",sans-serif}
 .v-foot a:hover{border-color:var(--pc)}
 
 @media (max-width:1040px){
@@ -192,7 +189,7 @@ img.zoom{cursor:zoom-in}
 .v-qa.own li{display:block;padding:0}
 .v-qa.own li::before{display:none}
 .v-qa.own details{border-top:1px solid var(--line-soft)}
-.v-qa.own summary{cursor:pointer;list-style:none;padding:16px 0;font:700 16px/1.6 Arrows,SUIT,sans-serif}
+.v-qa.own summary{cursor:pointer;list-style:none;padding:16px 0;font:700 16px/1.6 "Pretendard Variable",sans-serif}
 .v-qa.own summary::-webkit-details-marker{display:none}
 .v-qa.own summary::before{content:'Q';color:var(--accent);font-weight:900;margin-right:10px}
 .v-qa.own .a{padding:0 0 18px 22px;color:var(--ink-2);font-size:15px;line-height:1.7}
@@ -206,47 +203,47 @@ img.zoom{cursor:zoom-in}
 
 .wt-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .wt-list li{font-size:14.5px;line-height:1.6;color:var(--ink-2)}
-.wt-list b{display:block;font:800 14.5px/1.4 Arrows,SUIT,sans-serif;color:var(--ink);margin-bottom:2px}
+.wt-list b{display:block;font:800 14.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink);margin-bottom:2px}
 .wt-me{background:color-mix(in srgb,var(--pc) 12%,var(--card))}
 
 /* 이어질 장면 목차 */
 .wt-toc{list-style:none;margin:0;padding:0;counter-reset:t;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 18px}
 .wt-toc li{counter-increment:t;border-top:2px solid var(--pc)}
-.wt-toc a{display:block;padding:14px 0 6px;text-decoration:none;font:700 15px/1.5 Arrows,SUIT,sans-serif;color:var(--ink)}
-.wt-toc a span{display:block;font:800 12.5px/1.3 Arrows,SUIT,sans-serif;color:var(--accent);margin-bottom:6px}
+.wt-toc a{display:block;padding:14px 0 6px;text-decoration:none;font:700 15px/1.5 "Pretendard Variable",sans-serif;color:var(--ink)}
+.wt-toc a span{display:block;font:800 12.5px/1.3 "Pretendard Variable",sans-serif;color:var(--accent);margin-bottom:6px}
 .wt-toc a span::before{content:counter(t) ". "}
 .wt-toc a:hover{color:var(--accent)}
 
 /* Figma 메모 → 최종 기획서 */
 .wt-map{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
 .wt-map li{display:grid;grid-template-columns:118px minmax(0,1fr) 28px minmax(0,1fr);gap:0 14px;align-items:stretch;padding-top:14px;border-top:1px solid var(--line-soft)}
-.wt-map li::after{content:"→";grid-column:3;grid-row:1;align-self:center;text-align:center;font:800 20px/1 Arrows,SUIT,sans-serif;color:var(--accent)}
-.wt-map .el{grid-column:1;grid-row:1;margin:0;font:800 15px/1.4 Arrows,SUIT,sans-serif;padding-top:14px}
+.wt-map li::after{content:"→";grid-column:3;grid-row:1;align-self:center;text-align:center;font:800 20px/1 "Pretendard Variable",sans-serif;color:var(--accent)}
+.wt-map .el{grid-column:1;grid-row:1;margin:0;font:800 15px/1.4 "Pretendard Variable",sans-serif;padding-top:14px}
 .wt-map blockquote{margin:0;padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.7;color:var(--ink-2)}
 .wt-map .fig{grid-column:2;grid-row:1;background:color-mix(in srgb,#ffe546 12%,var(--card));border:1px solid color-mix(in srgb,#ffe546 30%,transparent)}
 .wt-map .doc{grid-column:4;grid-row:1;background:var(--card);border:1px solid var(--line-soft)}
 .wt-map b{font-weight:800;color:var(--ink);box-shadow:inset 0 -.42em 0 color-mix(in srgb,var(--pc) 34%,transparent)}
-.wt-map cite{display:block;font:600 12.5px/1.4 Arrows,SUIT,sans-serif;font-style:normal;color:var(--ink-3);margin-top:8px}
+.wt-map cite{display:block;font:600 12.5px/1.4 "Pretendard Variable",sans-serif;font-style:normal;color:var(--ink-3);margin-top:8px}
 .wt-more-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 
 /* 피드백 단계 */
 .wt-seg{display:flex;flex-wrap:wrap;border-radius:16px;margin-bottom:20px}
 .wt-seg button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 14px;border-radius:12px;text-align:left}
-.wt-seg button b{font:900 14px/1 Arrows,SUIT,sans-serif;font-variant-numeric:tabular-nums}
-.wt-seg button span{font:600 12px/1.2 Arrows,SUIT,sans-serif;opacity:.85}
+.wt-seg button b{font:900 14px/1 "Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums}
+.wt-seg button span{font:600 12px/1.2 "Pretendard Variable",sans-serif;opacity:.85}
 [data-v="e"] [data-show~="e"],[data-v="f"] [data-show~="f"]{display:revert}
 .wt-stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
 .wt-stage .v-vis{margin:0}
 .wt-pair{display:grid;gap:12px}
 .wt-pair .v-vis{margin:0}
-.wt-why .k{margin:0 0 4px;font:800 12.5px/1.3 Arrows,SUIT,sans-serif;color:var(--accent)}
+.wt-why .k{margin:0 0 4px;font:800 12.5px/1.3 "Pretendard Variable",sans-serif;color:var(--accent)}
 .wt-why .k:not(:first-child){margin-top:16px}
 .wt-why p:not(.k){margin:0;font-size:15.5px;line-height:1.7;color:var(--ink-2)}
 
 /* 시각 순서 */
 .wt-clock{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0}
 .wt-clock li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line-soft)}
-.wt-clock time{font:800 14px/1.6 Arrows,SUIT,sans-serif;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.wt-clock time{font:800 14px/1.6 "Pretendard Variable",sans-serif;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .wt-clock p{margin:0;font-size:15px;line-height:1.65;color:var(--ink-2)}
 .wt-clock li.on time{color:var(--accent)}
 .wt-clock li.on p{color:var(--ink);font-weight:700}
@@ -262,16 +259,16 @@ img.zoom{cursor:zoom-in}
 .wt-rangebox{margin-top:26px}
 .wt-range{position:relative;padding-bottom:26px;margin:6px 0 14px}
 .wt-range .bar{display:flex;height:40px;border-radius:8px;overflow:hidden;gap:2px}
-.wt-range .bar span{display:flex;align-items:center;padding:0 12px;font:800 14px/1 Arrows,SUIT,sans-serif;white-space:nowrap}
+.wt-range .bar span{display:flex;align-items:center;padding:0 12px;font:800 14px/1 "Pretendard Variable",sans-serif;white-space:nowrap}
 .wt-range .rod{flex:0 0 60%;background:color-mix(in srgb,var(--ink) 20%,var(--card2));color:var(--ink)}
 .wt-range .lock{flex:1;background:var(--pc);color:var(--on-pc)}
 .wt-range .ticks{position:absolute;left:0;right:0;bottom:0;height:20px}
-.wt-range .ticks span{position:absolute;top:4px;transform:translateX(-50%);font:700 12.5px/1 Arrows,SUIT,sans-serif;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.wt-range .ticks span{position:absolute;top:4px;transform:translateX(-50%);font:700 12.5px/1 "Pretendard Variable",sans-serif;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .wt-range .ticks span:first-child{transform:none}
 .wt-range .ticks span:last-child{transform:translateX(-100%)}
 .wt-legend{display:grid;grid-template-columns:3fr 2fr;gap:14px}
 .wt-legend p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
-.wt-legend b{display:block;font:800 14px/1.4 Arrows,SUIT,sans-serif;color:var(--ink)}
+.wt-legend b{display:block;font:800 14px/1.4 "Pretendard Variable",sans-serif;color:var(--ink)}
 .wt-items{max-width:760px;margin-top:22px}
 
 /* QTE */
@@ -286,7 +283,7 @@ img.zoom{cursor:zoom-in}
 
 .wt-left{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .wt-left li{font-size:14.5px;line-height:1.6;color:var(--ink-2);padding-top:12px;border-top:1px solid var(--line)}
-.wt-left b{display:block;font:800 14px/1.4 Arrows,SUIT,sans-serif;color:var(--ink);margin-bottom:2px}
+.wt-left b{display:block;font:800 14px/1.4 "Pretendard Variable",sans-serif;color:var(--ink);margin-bottom:2px}
 
 @media (max-width:1040px){
   .wt-toc{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -299,7 +296,7 @@ img.zoom{cursor:zoom-in}
   .wt-map li::after{display:none}
   .wt-map .el,.wt-map .fig,.wt-map .doc{grid-column:1;grid-row:auto;padding-top:0}
   .wt-map .fig,.wt-map .doc{padding:12px 14px}
-  .wt-map .doc::before{content:"↓ 최종 컨셉 기획서";display:block;font:800 12px/1.3 Arrows,SUIT,sans-serif;color:var(--accent);margin-bottom:6px}
+  .wt-map .doc::before{content:"↓ 최종 컨셉 기획서";display:block;font:800 12px/1.3 "Pretendard Variable",sans-serif;color:var(--accent);margin-bottom:6px}
   .wt-more-two,.wt-q3,.wt-left{grid-template-columns:minmax(0,1fr)}
   .wt-legend{grid-template-columns:minmax(0,1fr)}
   .wt-refs{grid-template-columns:minmax(0,1fr)}
@@ -335,7 +332,7 @@ img.zoom{cursor:zoom-in}
 .wt-film-meta{font-size:13px;color:var(--ink-3);margin:0 0 16px;line-height:1.7}
 .wt-film-figure{margin:0}.wt-film-figure video{display:block;width:100%;height:auto;aspect-ratio:80/49;object-fit:contain;background:#121a27;border:1px solid var(--line);border-radius:5px}
 .wt-film-figure figcaption{font-size:15px;line-height:1.8;color:var(--ink-2);margin:14px 0 0;max-width:78ch}
-.wt-film-chapters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.wt-film-chapters button{font:600 14px/1.5 SUIT,sans-serif;background:var(--bg2);color:var(--ink);border:1px solid var(--line);padding:8px 12px;border-radius:4px;cursor:pointer}.wt-film-chapters button:hover{border-color:var(--accent)}
+.wt-film-chapters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.wt-film-chapters button{font:600 14px/1.5 "Pretendard Variable",sans-serif;background:var(--bg2);color:var(--ink);border:1px solid var(--line);padding:8px 12px;border-radius:4px;cursor:pointer}.wt-film-chapters button:hover{border-color:var(--accent)}
 .wt-film-nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin:20px 0;font-size:15px}.wt-film-nav a,.wt-film-file{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .wt-film-file{display:inline-block;font-size:14px;margin-top:12px}
 .wt-film-feature button:focus-visible,.wt-film-nav a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
@@ -357,21 +354,21 @@ img.zoom{cursor:zoom-in}
 .wt-toc4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px}
 .wt-sources{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0}
 .wt-sources li{font-size:14.5px;line-height:1.75;color:var(--ink-2);padding:14px 0;border-top:1px solid var(--line-soft)}
-.wt-sources b{display:block;font:800 14.5px/1.4 Arrows,SUIT,sans-serif;color:var(--ink);margin-bottom:3px}
+.wt-sources b{display:block;font:800 14.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink);margin-bottom:3px}
 @media(max-width:1040px){.wt-cut,.wt-toc4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.wt-toc4{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.wt-phone3,.wt-notice-shots{grid-template-columns:minmax(0,1fr)}.wt-phone3 figure{max-width:460px}.wt-cut{grid-template-columns:minmax(0,1fr)}.wt-cut>div::after{display:none}}
 /* 2026-11-27 2차: Figma 명세, 버전 뷰어, 아이템, 설문 */
 .wt-figpage{margin:24px 0 8px}.wt-figpage img{width:100%;height:auto;background:#1e1e1e}
-.wt-memo-group{margin:26px 0 0;font:800 15px/1.5 Arrows,SUIT,sans-serif;color:var(--accent)}
+.wt-memo-group{margin:26px 0 0;font:800 15px/1.5 "Pretendard Variable",sans-serif;color:var(--accent)}
 .wt-memos{columns:2 340px;column-gap:16px;margin:18px 0 8px}
 .wt-memo{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;min-width:0;break-inside:avoid;margin:0 0 16px}
-.wt-memo h4{margin:0 0 10px;font:800 15px/1.4 Arrows,SUIT,sans-serif}.wt-memo h4 span{color:var(--accent);margin-right:8px;font-size:12.5px}
-.wt-verbatim{margin:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:500 13.5px/1.75 Arrows,SUIT,'Malgun Gothic',sans-serif;color:var(--ink-2)}
+.wt-memo h4{margin:0 0 10px;font:800 15px/1.4 "Pretendard Variable",sans-serif}.wt-memo h4 span{color:var(--accent);margin-right:8px;font-size:12.5px}
+.wt-verbatim{margin:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:500 13.5px/1.75 "Pretendard Variable",'Malgun Gothic',sans-serif;color:var(--ink-2)}
 .wt-verbatim .wt-intent{display:block;margin:6px 0;padding:8px 10px;border-left:3px solid var(--pc);background:color-mix(in srgb,var(--pc) 10%,transparent);color:var(--ink);font-weight:700;white-space:pre-wrap}
 .wt-pair2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:6px 0 14px}.wt-pair2 figure{margin:0}
 .wt-workflow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0 0}
-.wt-workflow article{padding:18px 0 0;border-top:2px solid var(--pc)}.wt-workflow span{font:800 12.5px/1.3 Arrows,SUIT,sans-serif;color:var(--accent)}
+.wt-workflow article{padding:18px 0 0;border-top:2px solid var(--pc)}.wt-workflow span{font:800 12.5px/1.3 "Pretendard Variable",sans-serif;color:var(--accent)}
 .wt-workflow h4{margin:6px 0 8px;font-size:18px;line-height:1.5}.wt-workflow p{margin:0;font-size:15px;line-height:1.8;color:var(--ink-2)}
 .wt-ver{margin:22px 0 10px}
 .wt-ver-stage{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
@@ -380,9 +377,9 @@ img.zoom{cursor:zoom-in}
 .wt-ver-pane figure{margin:0;display:grid;place-items:center;height:340px;background:var(--bg2);border-radius:8px;overflow:hidden}
 .wt-ver-pane figure img{max-width:100%;max-height:340px;width:auto;height:auto;object-fit:contain}
 .wt-ver-info h4{margin:4px 0 12px;font-size:21px;line-height:1.45}
-.wt-ver-info .k{margin:12px 0 2px;font:800 12.5px/1.4 Arrows,SUIT,sans-serif;color:var(--accent)}
+.wt-ver-info .k{margin:12px 0 2px;font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--accent)}
 .wt-ver-info p{margin:0;font-size:15px;line-height:1.75;color:var(--ink-2)}
-.wt-ver-date{font:700 13px/1.4 Arrows,SUIT,sans-serif;color:var(--ink-3)!important}.wt-ver-date b{color:var(--accent);margin-right:6px}
+.wt-ver-date{font:700 13px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3)!important}.wt-ver-date b{color:var(--accent);margin-right:6px}
 .wt-ver-commit{margin-top:12px!important;font-size:13px!important;color:var(--ink-3)!important}
 .wt-ver-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:10px}
 .wt-ver-nav>button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
@@ -390,7 +387,7 @@ img.zoom{cursor:zoom-in}
 .wt-ver-strip li{flex:0 0 auto;scroll-snap-align:center}
 .wt-ver-strip button{display:grid;gap:4px;justify-items:center;padding:4px;border:2px solid transparent;border-radius:8px;background:none;cursor:pointer;color:var(--ink-3)}
 .wt-ver-strip button img{height:46px;width:auto;max-width:96px;object-fit:cover;border-radius:4px;background:var(--bg2)}
-.wt-ver-strip button span{font:700 11.5px/1.2 Arrows,SUIT,sans-serif}
+.wt-ver-strip button span{font:700 11.5px/1.2 "Pretendard Variable",sans-serif}
 .wt-ver-strip button[aria-pressed="true"]{border-color:var(--pc);color:var(--ink)}
 .wt-ver button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wt-deck .wt-ver-pane{grid-template-columns:minmax(0,1fr)}.wt-deck .wt-ver-pane figure{height:auto;max-height:none;background:none}.wt-deck .wt-ver-pane figure img{max-height:none;width:100%}
@@ -398,11 +395,11 @@ img.zoom{cursor:zoom-in}
 .wt-cutgrid article{padding-top:14px;border-top:2px solid var(--pc)}.wt-cutgrid h3{margin:0 0 12px;font-size:18px}
 .wt-tiers{display:grid;gap:0;margin:18px 0 10px;font-size:14.5px}
 .wt-tiers>div{display:grid;grid-template-columns:minmax(90px,1fr) 56px 56px 72px minmax(0,3fr);gap:10px;padding:10px 0;border-top:1px solid var(--line-soft);align-items:baseline}
-.wt-tiers>div.h{font:800 12.5px/1.3 Arrows,SUIT,sans-serif;color:var(--ink-3);border-top:0}
+.wt-tiers>div.h{font:800 12.5px/1.3 "Pretendard Variable",sans-serif;color:var(--ink-3);border-top:0}
 .wt-tiers span{color:var(--ink-2)}.wt-tiers b{color:var(--accent)}
 .wt-outline{list-style:none;margin:16px 0 22px;padding:0;counter-reset:o;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}
 .wt-outline li{counter-increment:o;padding:10px 0 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--ink-2)}
-.wt-outline b{display:block;font:800 14px/1.4 Arrows,SUIT,sans-serif;color:var(--ink)}.wt-outline b::before{content:counter(o,decimal-leading-zero) " ";color:var(--accent)}
+.wt-outline b{display:block;font:800 14px/1.4 "Pretendard Variable",sans-serif;color:var(--ink)}.wt-outline b::before{content:counter(o,decimal-leading-zero) " ";color:var(--accent)}
 .wt-uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:14px 0 18px}
 .wt-uses article{padding-top:12px;border-top:2px solid var(--pc)}.wt-uses h4{margin:0 0 6px;font-size:16px}.wt-uses p{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
 .wt-survey3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
@@ -420,7 +417,7 @@ img.zoom{cursor:zoom-in}
 
 .kc{display:inline-block}
 </style>
-<link rel="stylesheet" href="../assets/reading-marks.css?v=20261204b">
+<link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
 </head>
 <body data-p="whostail">
 <header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">Who's Tail: 정보가 이어지는 HUD, 손으로 겨루는 QTE, 추격을 끊는 우산</span><a class="btn" href="../downloads/Whos_Tail.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero" style="--bg-img:url('../assets/whostail-20261124-play.jpg')">
@@ -505,7 +502,7 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" id="wt-figma" data-step="① Figma 명세" data-short="화면마다 기획 의도와 명세를 먼저">
       <h2><span class="kc">화면을 그리면서,</span> <span class="kc">요소마다 <em>기획 의도와 명세</em>를 붙였습니다</span></h2>
-      <p class="v-sub"><span class="kc"><span class="kc">9월 말 Figma의 제 작업 페이지에 HUD를 그리고,</span> <span class="kc">화면 요소마다 빨간 화살표로 메모를 이었습니다.</span></span> <span class="kc"><span class="kc"><mark class="reading-pen">무엇을 보여 줄지,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">어떻게 움직일지,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">수치는 얼마인지,</mark></span><mark class="reading-pen"> </mark><span class="kc"><mark class="reading-pen">그리고 왜 그렇게 하는지를 한 장에 함께 적었고</mark>,</span> <span class="kc">구현은 이 메모를 기준으로 맡겼습니다.</span></span></p>
+      <p class="v-sub"><span class="kc"><span class="kc">9월 말 Figma의 제 작업 페이지에 HUD를 그리고,</span> <span class="kc">화면 요소마다 빨간 화살표로 메모를 이었습니다.</span></span> <span class="kc"><span class="kc">무엇을 보여 줄지,</span> <span class="kc">어떻게 움직일지,</span> <span class="kc">수치는 얼마인지,</span> <span class="kc">그리고 왜 그렇게 하는지를 한 장에 함께 적었고,</span> <span class="kc">구현은 이 메모를 기준으로 맡겼습니다.</span></span></p>
       <figure class="v-vis wt-figpage"><a href="../assets/whostail-figma-01-memos-large.webp" target="_blank" rel="noopener"><img class="v-shot" src="../assets/whostail-figma-01-memos.webp" width="2400" height="1928" loading="lazy" alt="Figma 캔버스: 가운데 인게임 HUD 시안을 빨간 화살표로 둘러싼 번호 매긴 메모들. 타깃 초상, 시간, 이벤트 배너, 미니맵, 정보 피드, 내 꼬리, 아이템 칸, 스태미나, 잡기 버튼마다 명세와 기획 의도가 적혀 있다"></a></figure>
       <h3 class="wt-subhead">01 HUD 인게임 화면의 메모 원문</h3>
       <p class="wt-lead"><span class="kc">첫 인게임 HUD 시안 옆 메모를 그대로 옮겼습니다.</span> <span class="kc"><span class="kc">번호와 들여쓰기,</span> <span class="kc">띄어쓰기와 오탈자도 고치지 않았습니다.</span></span> <span class="kc"><span class="kc">10.01 작업 기록에 따라,</span> <span class="kc">제가 직접 쓴 메모와 AI가 쓴 초안을 제가 고쳐 확정한 메모를 나눠 실었습니다.</span></span></p>
@@ -705,10 +702,10 @@ img.zoom{cursor:zoom-in}
           <blockquote class="doc">공격자와 방어자가 같은 게이지와 같은 키를 본다. 게이지는 양쪽의 꼬리 색으로 채워 <b>누가 이기고 있는지를 색의 넓이로</b> 보여 준다.<cite>최종 컨셉 기획서 5.3 포획 단계</cite></blockquote></li>
       </ol>
       <h3 class="wt-subhead"><span class="kc">작업 방식: 명세를 옮기던 방식에서,</span> <span class="kc">구현한 화면을 바로 고치는 방식으로</span></h3>
-      <div class="wt-workflow"><article><span>9월 말 ~ 10.08</span><h4>Figma에 그리고, 명세대로 옮기기</h4><p>1920×1080 화면에 8배수 좌표로 그리고, <mark class="reading-pen">레이어 이름을 Unity 오브젝트 이름과 맞췄습니다.</mark> <mark class="reading-ink">그래픽이 늦게 와도 구조는 두고 그림만 바꿔 끼울 수 있게</mark> 하려는 규칙입니다. 메모의 명세를 기준으로 구현을 맡기고, 10.01에는 <mark class="reading-pen">메모 항목마다 Unity 구현 상태를 대조한 표를 만들어</mark> 남은 것을 관리했습니다. 10.08에는 Figma 화면을 그대로 Unity HUD로 옮겼습니다.</p></article><article><span>그 뒤</span><h4><span class="kc">Unity에 바로 연결해 만들고,</span> <span class="kc">그 화면에서 고치기</span></h4><p>이후에는 AI를 MCP로 Unity에 바로 연결해 먼저 구현하고, <mark class="reading-pen">실제 라운드에서 플레이하며 그 자리에서 고쳤습니다.</mark> 10.15 TV 초상처럼 <mark class="reading-ink">Figma에서는 괜찮던 화면이 실제 3D 장면 위에서는 어긋나는</mark> 일이 생겼기 때문입니다. 아래 27개 버전 중 10.14 이후는 대부분 이렇게 고친 결과입니다.</p></article></div>
+      <div class="wt-workflow"><article><span>9월 말 ~ 10.08</span><h4>Figma에 그리고, 명세대로 옮기기</h4><p>1920×1080 화면에 8배수 좌표로 그리고, 레이어 이름을 Unity 오브젝트 이름과 맞췄습니다. 그래픽이 늦게 와도 구조는 두고 그림만 바꿔 끼울 수 있게 하려는 규칙입니다. 메모의 명세를 기준으로 구현을 맡기고, 10.01에는 메모 항목마다 Unity 구현 상태를 대조한 표를 만들어 남은 것을 관리했습니다. 10.08에는 Figma 화면을 그대로 Unity HUD로 옮겼습니다.</p></article><article><span>그 뒤</span><h4><span class="kc">Unity에 바로 연결해 만들고,</span> <span class="kc">그 화면에서 고치기</span></h4><p>이후에는 AI를 MCP로 Unity에 바로 연결해 먼저 구현하고, 실제 라운드에서 플레이하며 그 자리에서 고쳤습니다. 10.15 TV 초상처럼 Figma에서는 괜찮던 화면이 실제 3D 장면 위에서는 어긋나는 일이 생겼기 때문입니다. 아래 27개 버전 중 10.14 이후는 대부분 이렇게 고친 결과입니다.</p></article></div>
     </section>
 
-    <section class="v-beat" id="wt-style" data-step="① 아트 스타일" data-short="팀을 설득한 14쪽 스타일 발표"><h2>아트 스타일은 <em>왜 이 스타일인지</em>부터 설명해 팀의 확정을 받았습니다</h2><p class="v-sub"><span class="kc"><span class="kc">레이아웃은 Figma로 그리고,</span> <span class="kc"><mark class="reading-pen">UI 아트 스타일은 14쪽짜리 발표로 팀을 설득했습니다.</mark></span></span> <span class="kc"><span class="kc">무한도전 꼬리잡기의 재미를 플레이로 이어 주려는 의도에서 출발해,</span> <span class="kc">무도 자막 문법을 먼저 시도하고,</span> <span class="kc">노랑과 먹색의 장난꾸러기 종이 콜라주로 바꾼 과정과 그 규칙을 담았습니다.</span></span></p><div class="v-flow" style="--n:4"><div><b>01~03 기획 의도</b><span>긴 규칙 설명보다 먼저, 쫓고 숨고 속이는 놀이의 분위기와 첫 행동의 단서를 준다</span></div><div><b>04~06 무도 시도와 전환</b><span>무도 자막 문법은 익숙했지만, 원하는 가볍고 장난스러운 추격과는 거리가 있었다</span></div><div><b>07~09 해골과 놀이터</b><span>실패를 장난처럼 받아 주는 해골 반응은 남기고, 놀이터에서 뛰노는 정서로</span></div><div><b>10~14 디자인 규칙</b><span>노랑과 먹색, 정렬된 삐뚤빼뚤함, 한 사건에 한 반응</span></div></div><div class="wt-ver wt-deck" aria-label="아트 스타일 발표 14쪽"><div class="wt-ver-stage"><div class="wt-ver-pane wt-slide"><figure><img src="../assets/whostail-style-01.webp" loading="lazy" alt="스타일 발표 01쪽, 의도: 설명보다 먼저, 놀이를 느끼게 하자"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>01</b> 의도</p><h4><span class="kc">설명보다 먼저,</span> <span class="kc">놀이를 느끼게 하자</span></h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-02.webp" loading="lazy" alt="스타일 발표 02쪽, 출발점: 왜 무한도전 꼬리잡기에서 시작했나"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>02</b> 출발점</p><h4>왜 무한도전 꼬리잡기에서 시작했나</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-03.webp" loading="lazy" alt="스타일 발표 03쪽, 기억과 행동: 플레이어가 가진 기억을 첫 행동으로"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>03</b> 기억과 행동</p><h4>플레이어가 가진 기억을 첫 행동으로</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-04.webp" loading="lazy" alt="스타일 발표 04쪽, 첫 시도: 그래서 무도 자막 문법을 먼저 넣어 봤다"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>04</b> 첫 시도</p><h4>그래서 무도 자막 문법을 먼저 넣어 봤다</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-05.webp" loading="lazy" alt="스타일 발표 05쪽, 첫 시도: 상황에 따라 자막과 CG의 강약을 달리했다"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>05</b> 첫 시도</p><h4>상황에 따라 자막과 CG의 강약을 달리했다</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-06.webp" loading="lazy" alt="스타일 발표 06쪽, 전환: 익숙했지만, 원하는 놀이 정서와는 달랐다"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>06</b> 전환</p><h4><span class="kc">익숙했지만,</span> <span class="kc">원하는 놀이 정서와는 달랐다</span></h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-07.webp" loading="lazy" alt="스타일 발표 07쪽, 남길 것: 해골 반응은 꼭 남기고 싶었다"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>07</b> 남길 것</p><h4>해골 반응은 꼭 남기고 싶었다</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-08.webp" loading="lazy" alt="스타일 발표 08쪽, 새로운 정서: 다시 어린아이가 되어, 놀이터에서 뛰노는 느낌"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>08</b> 새로운 정서</p><h4><span class="kc">다시 어린아이가 되어,</span> <span class="kc">놀이터에서 뛰노는 느낌</span></h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-09.webp" loading="lazy" alt="스타일 발표 09쪽, 현재 방향: 장난꾸러기 종이 콜라주"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>09</b> 현재 방향</p><h4>장난꾸러기 종이 콜라주</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-10.webp" loading="lazy" alt="스타일 발표 10쪽, 규칙: 색과 글자: 노랑과 먹색의 대비로 화면을 한 언어로"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>10</b> 규칙: 색과 글자</p><h4>노랑과 먹색의 대비로 화면을 한 언어로</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-11.webp" loading="lazy" alt="스타일 발표 11쪽, 규칙: 배치: 정렬된 삐뚤빼뚤함"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>11</b> 규칙: 배치</p><h4>정렬된 삐뚤빼뚤함</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-12.webp" loading="lazy" alt="스타일 발표 12쪽, 규칙: 플레이: 상황이 달라도 같은 규칙으로 읽히게"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>12</b> 규칙: 플레이</p><h4>상황이 달라도 같은 규칙으로 읽히게</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-13.webp" loading="lazy" alt="스타일 발표 13쪽, 규칙: 피드백: 해골, 폭발, 연기, 소리를 같은 순간에"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>13</b> 규칙: 피드백</p><h4><span class="kc">해골, 폭발, 연기,</span> <span class="kc">소리를 같은 순간에</span></h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-14.webp" loading="lazy" alt="스타일 발표 14쪽, 전달과 기대: 우리 팀이 함께 사용할 디자인 언어"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>14</b> 전달과 기대</p><h4>우리 팀이 함께 사용할 디자인 언어</h4></div></div></div><div class="wt-ver-nav"><button type="button" data-ver-step="-1" aria-label="이전 쪽">←</button><ol class="wt-ver-strip"><li><button type="button" aria-pressed="true" aria-label="01쪽 설명보다 먼저, 놀이를 느끼게 하자"><img src="../assets/whostail-style-01.webp" alt="" loading="lazy"><span>01</span></button></li><li><button type="button" aria-pressed="false" aria-label="02쪽 왜 무한도전 꼬리잡기에서 시작했나"><img src="../assets/whostail-style-02.webp" alt="" loading="lazy"><span>02</span></button></li><li><button type="button" aria-pressed="false" aria-label="03쪽 플레이어가 가진 기억을 첫 행동으로"><img src="../assets/whostail-style-03.webp" alt="" loading="lazy"><span>03</span></button></li><li><button type="button" aria-pressed="false" aria-label="04쪽 그래서 무도 자막 문법을 먼저 넣어 봤다"><img src="../assets/whostail-style-04.webp" alt="" loading="lazy"><span>04</span></button></li><li><button type="button" aria-pressed="false" aria-label="05쪽 상황에 따라 자막과 CG의 강약을 달리했다"><img src="../assets/whostail-style-05.webp" alt="" loading="lazy"><span>05</span></button></li><li><button type="button" aria-pressed="false" aria-label="06쪽 익숙했지만, 원하는 놀이 정서와는 달랐다"><img src="../assets/whostail-style-06.webp" alt="" loading="lazy"><span>06</span></button></li><li><button type="button" aria-pressed="false" aria-label="07쪽 해골 반응은 꼭 남기고 싶었다"><img src="../assets/whostail-style-07.webp" alt="" loading="lazy"><span>07</span></button></li><li><button type="button" aria-pressed="false" aria-label="08쪽 다시 어린아이가 되어, 놀이터에서 뛰노는 느낌"><img src="../assets/whostail-style-08.webp" alt="" loading="lazy"><span>08</span></button></li><li><button type="button" aria-pressed="false" aria-label="09쪽 장난꾸러기 종이 콜라주"><img src="../assets/whostail-style-09.webp" alt="" loading="lazy"><span>09</span></button></li><li><button type="button" aria-pressed="false" aria-label="10쪽 노랑과 먹색의 대비로 화면을 한 언어로"><img src="../assets/whostail-style-10.webp" alt="" loading="lazy"><span>10</span></button></li><li><button type="button" aria-pressed="false" aria-label="11쪽 정렬된 삐뚤빼뚤함"><img src="../assets/whostail-style-11.webp" alt="" loading="lazy"><span>11</span></button></li><li><button type="button" aria-pressed="false" aria-label="12쪽 상황이 달라도 같은 규칙으로 읽히게"><img src="../assets/whostail-style-12.webp" alt="" loading="lazy"><span>12</span></button></li><li><button type="button" aria-pressed="false" aria-label="13쪽 해골, 폭발, 연기, 소리를 같은 순간에"><img src="../assets/whostail-style-13.webp" alt="" loading="lazy"><span>13</span></button></li><li><button type="button" aria-pressed="false" aria-label="14쪽 우리 팀이 함께 사용할 디자인 언어"><img src="../assets/whostail-style-14.webp" alt="" loading="lazy"><span>14</span></button></li></ol><button type="button" data-ver-step="1" aria-label="다음 쪽">→</button></div></div><p class="v-note">2026.10.06 팀 회의에서 UI 시안을 공유했고, 같은 날 회의 메모의 확정 목록에 ‘폰트와 가독성 좋음’, ‘일부러 삐뚤어진 카툰 느낌, 초등학생 놀이터 놀이 느낌’⁠이 남았습니다. 다음 날부터 종이 스타일을 UI 전반에 적용했습니다. 판은 조금씩 비뚤게 붙이되 목표, 시간, 지도, 내 상태, 아이템 칸은 늘 같은 순서와 위치에서 읽히게 한다는 규칙이 이후 모든 화면의 기준이 됐습니다.</p></section>
+    <section class="v-beat" id="wt-style" data-step="① 아트 스타일" data-short="팀을 설득한 14쪽 스타일 발표"><h2>아트 스타일은 <em>왜 이 스타일인지</em>부터 설명해 팀의 확정을 받았습니다</h2><p class="v-sub"><span class="kc"><span class="kc">레이아웃은 Figma로 그리고,</span> <span class="kc">UI 아트 스타일은 14쪽짜리 발표로 팀을 설득했습니다.</span></span> <span class="kc"><span class="kc">무한도전 꼬리잡기의 재미를 플레이로 이어 주려는 의도에서 출발해,</span> <span class="kc">무도 자막 문법을 먼저 시도하고,</span> <span class="kc">노랑과 먹색의 장난꾸러기 종이 콜라주로 바꾼 과정과 그 규칙을 담았습니다.</span></span></p><div class="v-flow" style="--n:4"><div><b>01~03 기획 의도</b><span>긴 규칙 설명보다 먼저, 쫓고 숨고 속이는 놀이의 분위기와 첫 행동의 단서를 준다</span></div><div><b>04~06 무도 시도와 전환</b><span>무도 자막 문법은 익숙했지만, 원하는 가볍고 장난스러운 추격과는 거리가 있었다</span></div><div><b>07~09 해골과 놀이터</b><span>실패를 장난처럼 받아 주는 해골 반응은 남기고, 놀이터에서 뛰노는 정서로</span></div><div><b>10~14 디자인 규칙</b><span>노랑과 먹색, 정렬된 삐뚤빼뚤함, 한 사건에 한 반응</span></div></div><div class="wt-ver wt-deck" aria-label="아트 스타일 발표 14쪽"><div class="wt-ver-stage"><div class="wt-ver-pane wt-slide"><figure><img src="../assets/whostail-style-01.webp" loading="lazy" alt="스타일 발표 01쪽, 의도: 설명보다 먼저, 놀이를 느끼게 하자"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>01</b> 의도</p><h4><span class="kc">설명보다 먼저,</span> <span class="kc">놀이를 느끼게 하자</span></h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-02.webp" loading="lazy" alt="스타일 발표 02쪽, 출발점: 왜 무한도전 꼬리잡기에서 시작했나"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>02</b> 출발점</p><h4>왜 무한도전 꼬리잡기에서 시작했나</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-03.webp" loading="lazy" alt="스타일 발표 03쪽, 기억과 행동: 플레이어가 가진 기억을 첫 행동으로"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>03</b> 기억과 행동</p><h4>플레이어가 가진 기억을 첫 행동으로</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-04.webp" loading="lazy" alt="스타일 발표 04쪽, 첫 시도: 그래서 무도 자막 문법을 먼저 넣어 봤다"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>04</b> 첫 시도</p><h4>그래서 무도 자막 문법을 먼저 넣어 봤다</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-05.webp" loading="lazy" alt="스타일 발표 05쪽, 첫 시도: 상황에 따라 자막과 CG의 강약을 달리했다"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>05</b> 첫 시도</p><h4>상황에 따라 자막과 CG의 강약을 달리했다</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-06.webp" loading="lazy" alt="스타일 발표 06쪽, 전환: 익숙했지만, 원하는 놀이 정서와는 달랐다"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>06</b> 전환</p><h4><span class="kc">익숙했지만,</span> <span class="kc">원하는 놀이 정서와는 달랐다</span></h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-07.webp" loading="lazy" alt="스타일 발표 07쪽, 남길 것: 해골 반응은 꼭 남기고 싶었다"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>07</b> 남길 것</p><h4>해골 반응은 꼭 남기고 싶었다</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-08.webp" loading="lazy" alt="스타일 발표 08쪽, 새로운 정서: 다시 어린아이가 되어, 놀이터에서 뛰노는 느낌"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>08</b> 새로운 정서</p><h4><span class="kc">다시 어린아이가 되어,</span> <span class="kc">놀이터에서 뛰노는 느낌</span></h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-09.webp" loading="lazy" alt="스타일 발표 09쪽, 현재 방향: 장난꾸러기 종이 콜라주"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>09</b> 현재 방향</p><h4>장난꾸러기 종이 콜라주</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-10.webp" loading="lazy" alt="스타일 발표 10쪽, 규칙: 색과 글자: 노랑과 먹색의 대비로 화면을 한 언어로"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>10</b> 규칙: 색과 글자</p><h4>노랑과 먹색의 대비로 화면을 한 언어로</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-11.webp" loading="lazy" alt="스타일 발표 11쪽, 규칙: 배치: 정렬된 삐뚤빼뚤함"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>11</b> 규칙: 배치</p><h4>정렬된 삐뚤빼뚤함</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-12.webp" loading="lazy" alt="스타일 발표 12쪽, 규칙: 플레이: 상황이 달라도 같은 규칙으로 읽히게"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>12</b> 규칙: 플레이</p><h4>상황이 달라도 같은 규칙으로 읽히게</h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-13.webp" loading="lazy" alt="스타일 발표 13쪽, 규칙: 피드백: 해골, 폭발, 연기, 소리를 같은 순간에"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>13</b> 규칙: 피드백</p><h4><span class="kc">해골, 폭발, 연기,</span> <span class="kc">소리를 같은 순간에</span></h4></div></div><div class="wt-ver-pane wt-slide" hidden><figure><img src="../assets/whostail-style-14.webp" loading="lazy" alt="스타일 발표 14쪽, 전달과 기대: 우리 팀이 함께 사용할 디자인 언어"></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>14</b> 전달과 기대</p><h4>우리 팀이 함께 사용할 디자인 언어</h4></div></div></div><div class="wt-ver-nav"><button type="button" data-ver-step="-1" aria-label="이전 쪽">←</button><ol class="wt-ver-strip"><li><button type="button" aria-pressed="true" aria-label="01쪽 설명보다 먼저, 놀이를 느끼게 하자"><img src="../assets/whostail-style-01.webp" alt="" loading="lazy"><span>01</span></button></li><li><button type="button" aria-pressed="false" aria-label="02쪽 왜 무한도전 꼬리잡기에서 시작했나"><img src="../assets/whostail-style-02.webp" alt="" loading="lazy"><span>02</span></button></li><li><button type="button" aria-pressed="false" aria-label="03쪽 플레이어가 가진 기억을 첫 행동으로"><img src="../assets/whostail-style-03.webp" alt="" loading="lazy"><span>03</span></button></li><li><button type="button" aria-pressed="false" aria-label="04쪽 그래서 무도 자막 문법을 먼저 넣어 봤다"><img src="../assets/whostail-style-04.webp" alt="" loading="lazy"><span>04</span></button></li><li><button type="button" aria-pressed="false" aria-label="05쪽 상황에 따라 자막과 CG의 강약을 달리했다"><img src="../assets/whostail-style-05.webp" alt="" loading="lazy"><span>05</span></button></li><li><button type="button" aria-pressed="false" aria-label="06쪽 익숙했지만, 원하는 놀이 정서와는 달랐다"><img src="../assets/whostail-style-06.webp" alt="" loading="lazy"><span>06</span></button></li><li><button type="button" aria-pressed="false" aria-label="07쪽 해골 반응은 꼭 남기고 싶었다"><img src="../assets/whostail-style-07.webp" alt="" loading="lazy"><span>07</span></button></li><li><button type="button" aria-pressed="false" aria-label="08쪽 다시 어린아이가 되어, 놀이터에서 뛰노는 느낌"><img src="../assets/whostail-style-08.webp" alt="" loading="lazy"><span>08</span></button></li><li><button type="button" aria-pressed="false" aria-label="09쪽 장난꾸러기 종이 콜라주"><img src="../assets/whostail-style-09.webp" alt="" loading="lazy"><span>09</span></button></li><li><button type="button" aria-pressed="false" aria-label="10쪽 노랑과 먹색의 대비로 화면을 한 언어로"><img src="../assets/whostail-style-10.webp" alt="" loading="lazy"><span>10</span></button></li><li><button type="button" aria-pressed="false" aria-label="11쪽 정렬된 삐뚤빼뚤함"><img src="../assets/whostail-style-11.webp" alt="" loading="lazy"><span>11</span></button></li><li><button type="button" aria-pressed="false" aria-label="12쪽 상황이 달라도 같은 규칙으로 읽히게"><img src="../assets/whostail-style-12.webp" alt="" loading="lazy"><span>12</span></button></li><li><button type="button" aria-pressed="false" aria-label="13쪽 해골, 폭발, 연기, 소리를 같은 순간에"><img src="../assets/whostail-style-13.webp" alt="" loading="lazy"><span>13</span></button></li><li><button type="button" aria-pressed="false" aria-label="14쪽 우리 팀이 함께 사용할 디자인 언어"><img src="../assets/whostail-style-14.webp" alt="" loading="lazy"><span>14</span></button></li></ol><button type="button" data-ver-step="1" aria-label="다음 쪽">→</button></div></div><p class="v-note">2026.10.06 팀 회의에서 UI 시안을 공유했고, 같은 날 회의 메모의 확정 목록에 ‘폰트와 가독성 좋음’, ‘일부러 삐뚤어진 카툰 느낌, 초등학생 놀이터 놀이 느낌’⁠이 남았습니다. 다음 날부터 종이 스타일을 UI 전반에 적용했습니다. 판은 조금씩 비뚤게 붙이되 목표, 시간, 지도, 내 상태, 아이템 칸은 늘 같은 순서와 위치에서 읽히게 한다는 규칙이 이후 모든 화면의 기준이 됐습니다.</p></section>
 
     <section class="v-beat" id="wt-hud" data-step="① 타깃 UI 변천" data-short="같은 UI의 27개 버전">
       <h2><span class="kc">같은 자리의 UI가 <em>27개 버전</em>을 거쳐,</span> <span class="kc">미니맵을 감싸는 꼬리잡기 원이 됐습니다</span></h2>
@@ -719,41 +716,41 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" id="wt-phone" data-step="① M3 휴대폰" data-short="추리한 정보가 화면 사이에서 이어지게">
       <h2><span class="kc">M3에서는 꾸미는 것보다,</span> <span class="kc"><em>추리한 정보가 이어지게</em> 했습니다</span></h2>
-      <p class="v-sub"><span class="kc">설문에서 많이 나온 ‘단서 활용, 추리 흐름’(10명)⁠과 ‘UI 조작, 정보 접근’(9명)⁠을 휴대폰에서 풀었습니다.</span> <span class="kc"><span class="kc"><mark class="reading-ink">추리한 색을 다른 앱에서 다시 지정하거나,</mark></span><mark class="reading-ink"> </mark><span class="kc"><mark class="reading-ink">받은 메시지를 어디서 읽는지 찾는 순간</mark>을 줄였습니다.</span></span></p>
+      <p class="v-sub"><span class="kc">설문에서 많이 나온 ‘단서 활용, 추리 흐름’(10명)⁠과 ‘UI 조작, 정보 접근’(9명)⁠을 휴대폰에서 풀었습니다.</span> <span class="kc"><span class="kc">추리한 색을 다른 앱에서 다시 지정하거나,</span> <span class="kc">받은 메시지를 어디서 읽는지 찾는 순간을 줄였습니다.</span></span></p>
       <div class="wt-phone3">
         <figure class="v-vis"><img class="v-shot zoom" loading="lazy" src="../assets/whostail-m3-tail-deduction.webp" width="628" height="604" alt="꼬리 추리 화면: 원 위에 이름표와 꼬리색이 놓이고, 가운데 생존 12명, 아래에 아직 놓지 않은 이름표와 탈락자 버튼"></figure>
         <figure class="v-vis"><img class="v-shot zoom" loading="lazy" src="../assets/whostail-m3-chat-masked.webp" width="656" height="582" alt="펼친 휴대폰의 메시지 화면: 왼쪽 대화 목록과 안 읽은 수 배지, 오른쪽 말풍선 대화"></figure>
         <figure class="v-vis"><img class="v-shot zoom" loading="lazy" src="../assets/whostail-m3-call-masked.webp" width="420" height="520" alt="통화 화면: 상대 캐릭터 얼굴, 통화 시간, 마이크 끄기와 끊기 버튼"></figure>
       </div>
       <ol class="wt-decision-list">
-        <li><h3>추리는 편집을 마칠 때 적용</h3><p><span class="kc">이름표를 끌어 놓고 색을 고르는 동안 <mark class="reading-ink">미니맵이 계속 바뀌면 산만했습니다.</mark></span> <span class="kc"><span class="kc"><b><mark class="reading-pen">꼬리 화면에서 나올 때</mark></b><mark class="reading-pen"> 추리 배치와 색을 적용하고</mark>,</span> <span class="kc">연락처와 상대 꼬리 표시에도 같은 정보를 연결했습니다.</span></span></p></li>
-        <li><h3>탈락 때마다 전부 다시 놓지 않기</h3><p><span class="kc">처음에는 정보 유출을 막으려고 전부 초기화하는 안을 검토했습니다.</span> <span class="kc">탈락자 이름을 공개하는 흐름에 맞춰 <b><mark class="reading-pen">해당 이름표만 빼고 나머지 배치와 색을 유지</mark></b><mark class="reading-pen">하도록 바꿨습니다.</mark></span> <span class="kc"><span class="kc">추리는 보존하고,</span> <span class="kc">남은 인원에 맞춰 원을 재배치합니다.</span></span></p></li>
-        <li><h3>수신, 미리보기, 읽음을 구분</h3><p><span class="kc">새 메시지는 <b>오른쪽 위 배너</b>로 즉시 알립니다.</span> <span class="kc"><span class="kc">클릭하면 보낸 사람의 대화방을 열고,</span> <span class="kc">그때 해당 대화의 빨간 배지를 지웁니다.</span></span> <span class="kc"><mark class="reading-pen">배너를 보거나 목록만 열었을 때는 읽음으로 처리하지 않습니다.</mark></span></p></li>
+        <li><h3>추리는 편집을 마칠 때 적용</h3><p><span class="kc">이름표를 끌어 놓고 색을 고르는 동안 미니맵이 계속 바뀌면 산만했습니다.</span> <span class="kc"><span class="kc"><b>꼬리 화면에서 나올 때</b> 추리 배치와 색을 적용하고,</span> <span class="kc">연락처와 상대 꼬리 표시에도 같은 정보를 연결했습니다.</span></span></p></li>
+        <li><h3>탈락 때마다 전부 다시 놓지 않기</h3><p><span class="kc">처음에는 정보 유출을 막으려고 전부 초기화하는 안을 검토했습니다.</span> <span class="kc">탈락자 이름을 공개하는 흐름에 맞춰 <b>해당 이름표만 빼고 나머지 배치와 색을 유지</b>하도록 바꿨습니다.</span> <span class="kc"><span class="kc">추리는 보존하고,</span> <span class="kc">남은 인원에 맞춰 원을 재배치합니다.</span></span></p></li>
+        <li><h3>수신, 미리보기, 읽음을 구분</h3><p><span class="kc">새 메시지는 <b>오른쪽 위 배너</b>로 즉시 알립니다.</span> <span class="kc"><span class="kc">클릭하면 보낸 사람의 대화방을 열고,</span> <span class="kc">그때 해당 대화의 빨간 배지를 지웁니다.</span></span> <span class="kc">배너를 보거나 목록만 열었을 때는 읽음으로 처리하지 않습니다.</span></p></li>
         <li><h3>같은 기기 안에서 조작 규칙 유지</h3><p><span class="kc"><span class="kc">연락처, 채팅,</span> <span class="kc">통화의 헤더와 종이 표면,</span> <span class="kc">홈, 닫기 버튼을 맞췄습니다.</span></span> <span class="kc">통화에서는 중복 상태 안내를 줄이고 <b>상대 얼굴과 마이크, 끊기</b>를 중심으로 되돌렸습니다.</span> <span class="kc">작은 폰과 펼친 폰의 높이도 맞춰 전환 흐름을 정리했습니다.</span></p></li>
       </ol>
     </section>
 
     <section class="v-beat" id="wt-notices" data-step="① 알림과 관전" data-short="같은 역할의 알림끼리 통일">
       <h2><span class="kc">모두 같은 모양보다,</span> <span class="kc"><em>역할이 같은 알림끼리</em> 통일했습니다</span></h2>
-      <p class="v-sub"><span class="kc">처음에는 알림을 모두 노란 포스트잇으로 맞췄습니다.</span> <span class="kc">그랬더니 <mark class="reading-ink">메시지까지 게임 공지처럼 보여</mark> 다시 나눴습니다.</span> <span class="kc"><mark class="reading-ink">어디를 보면 어떤 종류의 정보인지 예상할 수 있게</mark> 하는 것이 기준이었습니다.</span></p>
+      <p class="v-sub"><span class="kc">처음에는 알림을 모두 노란 포스트잇으로 맞췄습니다.</span> <span class="kc">그랬더니 메시지까지 게임 공지처럼 보여 다시 나눴습니다.</span> <span class="kc">어디를 보면 어떤 종류의 정보인지 예상할 수 있게 하는 것이 기준이었습니다.</span></p>
       <div class="wt-notice-shots">
         <figure class="v-vis"><img class="v-shot" loading="lazy" src="../assets/whostail-m3-notice-before.webp" width="520" height="190" alt="노란 포스트잇에 제목 없이 ‘주웠어! 우산, 2번 칸’이라고 적힌 이전 알림"><figcaption class="v-cap">이전: 무슨 종류의 알림인지 제목이 없음</figcaption></figure>
         <figure class="v-vis"><img class="v-shot" loading="lazy" src="../assets/whostail-m3-notice-after.webp" width="520" height="586" alt="노란 포스트잇 세 장: 아이템 사용, 게임 알림, 이벤트 알림 제목 아래 록온, 04 구역, 폐쇄 같은 중요한 단어만 색으로 강조"><figcaption class="v-cap">아이템 사용·게임 알림·이벤트 알림으로 제목을 나눴습니다.</figcaption></figure>
       </div>
       <dl class="wt-notice-types">
         <div><dt><span class="wt-swatch yellow" aria-hidden="true"></span>왼쪽: 게임, 이벤트 알림</dt><dd>아이템 획득, 폐기, 사용과 구역 폐쇄는 원래의 <b>노란 포스트잇</b>을 공유합니다. 이벤트는 ‘이벤트 알림’으로 제목을 구분하고, 중요 단어만 색으로 강조했습니다.</dd></div>
-        <div><dt><span class="wt-swatch paper" aria-hidden="true"></span>오른쪽 위: 메시지, 단서</dt><dd><b><mark class="reading-pen">미색 수신 배너</mark></b><mark class="reading-pen">로 구분합니다.</mark> 폰을 열어도 배너 위치는 유지하고, 단서의 이름, 색 단어만 강조합니다. 문장은 의미 단위로 두 줄에 나눴습니다.</dd></div>
-        <div><dt><span class="wt-swatch navy" aria-hidden="true"></span>미니맵 옆: 진행 중 이벤트</dt><dd>별도의 작은 진행 카드에 <b><mark class="reading-pen">이벤트 이름, 남은 시간, 상태</mark></b><mark class="reading-pen">를 표시합니다.</mark> 꼬리 셔플도 발생 10초 전부터 같은 형식으로 예고하고, 등장, 내용 교체, 퇴장에 전환 효과를 연결했습니다.</dd></div>
+        <div><dt><span class="wt-swatch paper" aria-hidden="true"></span>오른쪽 위: 메시지, 단서</dt><dd><b>미색 수신 배너</b>로 구분합니다. 폰을 열어도 배너 위치는 유지하고, 단서의 이름, 색 단어만 강조합니다. 문장은 의미 단위로 두 줄에 나눴습니다.</dd></div>
+        <div><dt><span class="wt-swatch navy" aria-hidden="true"></span>미니맵 옆: 진행 중 이벤트</dt><dd>별도의 작은 진행 카드에 <b>이벤트 이름, 남은 시간, 상태</b>를 표시합니다. 꼬리 셔플도 발생 10초 전부터 같은 형식으로 예고하고, 등장, 내용 교체, 퇴장에 전환 효과를 연결했습니다.</dd></div>
       </dl>
       <div class="v-two wt-entry">
-        <article><h3>처음 들어오는 사람</h3><p><span class="kc">팀의 튜토리얼 흐름에 본 게임의 폰트와 종이 질감을 맞췄습니다.</span> <span class="kc"><span class="kc"><mark class="reading-ink">종료 안내가 미니맵을 가리는 배치</mark>,</span> <span class="kc">연습 인원과 원 위 점 개수가 다른 표시,</span> <span class="kc"><mark class="reading-pen">추리 색을 정한 뒤 진행이 막히는 연결을 고쳤습니다.</mark></span></span></p></article>
-        <article><h3>탈락한 뒤에도 보는 사람</h3><p><span class="kc">M2 설문에서 <mark class="reading-ink">16명 중 12명이 중개자를 해 보지 못했거나 역할을 몰랐다고</mark> 답했습니다.</span> <span class="kc"><span class="kc">관전과 중개자 선택에 같은 종이,</span> <span class="kc">버튼, 폰트 규칙을 적용하고 자유 시점,</span> <span class="kc">따라가기,</span> <span class="kc">대상 변경과 역할 선택을 나눠 <b><mark class="reading-pen">탈락 이후 할 수 있는 행동</mark></b><mark class="reading-pen">을 읽기 쉽게 정리했습니다.</mark></span></span></p></article>
+        <article><h3>처음 들어오는 사람</h3><p><span class="kc">팀의 튜토리얼 흐름에 본 게임의 폰트와 종이 질감을 맞췄습니다.</span> <span class="kc"><span class="kc">종료 안내가 미니맵을 가리는 배치,</span> <span class="kc">연습 인원과 원 위 점 개수가 다른 표시,</span> <span class="kc">추리 색을 정한 뒤 진행이 막히는 연결을 고쳤습니다.</span></span></p></article>
+        <article><h3>탈락한 뒤에도 보는 사람</h3><p><span class="kc">M2 설문에서 16명 중 12명이 중개자를 해 보지 못했거나 역할을 몰랐다고 답했습니다.</span> <span class="kc"><span class="kc">관전과 중개자 선택에 같은 종이,</span> <span class="kc">버튼, 폰트 규칙을 적용하고 자유 시점,</span> <span class="kc">따라가기,</span> <span class="kc">대상 변경과 역할 선택을 나눠 <b>탈락 이후 할 수 있는 행동</b>을 읽기 쉽게 정리했습니다.</span></span></p></article>
       </div>
     </section>
 
     <section class="v-beat" id="wt-qte" data-step="② 힘겨루기" data-short="오락실 연타에서 세 가지 입력으로">
       <h2><span class="kc">오락실 연타의 손맛에서 출발해,</span> <span class="kc"><em>입력과 결과가 바로 이어지는</em> 힘겨루기로 다듬었습니다</span></h2>
-      <p class="v-sub"><span class="kc"><span class="kc">10.26 M1 회고에서 C, V 대신 무작위 키를 쓰자는 의견이 나왔고,</span> <span class="kc">저는 오락실 연타 게임처럼 <mark class="reading-ink">Space와 Enter를 두드리는 손맛</mark>을 재미의 원형으로 냈습니다.</span></span> <span class="kc"><span class="kc"><mark class="reading-pen">팀은 두 안을 모두 시험하기로 했고</mark>,</span> <span class="kc">Space와 Enter 쪽 구현을 제가 맡았습니다.</span></span></p>
+      <p class="v-sub"><span class="kc"><span class="kc">10.26 M1 회고에서 C, V 대신 무작위 키를 쓰자는 의견이 나왔고,</span> <span class="kc">저는 오락실 연타 게임처럼 Space와 Enter를 두드리는 손맛을 재미의 원형으로 냈습니다.</span></span> <span class="kc"><span class="kc">팀은 두 안을 모두 시험하기로 했고,</span> <span class="kc">Space와 Enter 쪽 구현을 제가 맡았습니다.</span></span></p>
       <ol class="wt-clock" aria-label="힘겨루기가 바뀐 순서">
         <li><time>10.26</time><p><span class="kc">M1 회고: 무작위 키 안과 Space,</span> <span class="kc">Enter 연타 안을 함께 시험하기로 결정</span></p></li>
         <li class="on"><time>11.04</time><p><span class="kc">화면에는 Space,</span> <span class="kc">Enter로 보이지만 실제 입력은 C, V였던 불일치를 바로잡아 실제 키를 Space,</span> <span class="kc">Enter로 연결</span></p></li>
@@ -777,7 +774,7 @@ img.zoom{cursor:zoom-in}
         <div class="wt-rule-grid">
           <article><span class="wt-rule-label">연타</span><h4>스페이스 엔터를<br>연타해!</h4><p><span class="kc">키캡 위 카툰 강조선과 눌림 색으로 다음 입력을 유도합니다.</span> <span class="kc">성공한 입력이 점수와 줄다리기 게이지에 함께 반영되도록 연결했습니다.</span></p></article>
           <article><span class="wt-rule-label">순서 입력</span><h4>노란 키를<br>순차적으로 눌러!</h4><p><span class="kc">현재 키만 노랗게 강조합니다.</span> <span class="kc"><span class="kc">틀리면 빨간 키캡,</span> <span class="kc">흔들림과 <b>“다시! 노란 키부터!”</b> 안내로 어느 입력부터 이어가야 하는지 알립니다.</span></span></p></article>
-          <article><span class="wt-rule-label">원형 타이밍</span><h4>빛나는 칸에서<br>스페이스를 눌러!</h4><p><span class="kc"><span class="kc"><mark class="reading-pen">득점할 수 있는 범위만 빛나게</mark> 하고,</span> <span class="kc">색과 테두리로 등급을 나눕니다.</span></span> <span class="kc">맞힌 조각은 떨어지고 <b>1, 2, 3점 차등</b>이 점수판과 게이지에 반영됩니다.</span> <span class="kc">실패는 화면 흔들림 대신 은은한 색 반응으로 구분합니다.</span></p></article>
+          <article><span class="wt-rule-label">원형 타이밍</span><h4>빛나는 칸에서<br>스페이스를 눌러!</h4><p><span class="kc"><span class="kc">득점할 수 있는 범위만 빛나게 하고,</span> <span class="kc">색과 테두리로 등급을 나눕니다.</span></span> <span class="kc">맞힌 조각은 떨어지고 <b>1, 2, 3점 차등</b>이 점수판과 게이지에 반영됩니다.</span> <span class="kc">실패는 화면 흔들림 대신 은은한 색 반응으로 구분합니다.</span></p></article>
         </div>
         <p class="wt-game-note"><span class="kc"><span class="kc">공통 규칙: 남은 시간은 <b>초록, 노랑, 빨강 막대</b>로,</span> <span class="kc">힘겨루기는 <b>수평 게이지와 원형 표시</b>로 읽게 했습니다.</span></span> <span class="kc">원 주변의 짧은 반응으로 ‘지금 성공한 입력이 게이지를 움직였다’⁠는 연결을 보강했습니다.</span></p>
       </div>
@@ -801,7 +798,7 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" id="wt-items" data-step="③ 아이템 정리" data-short="넘겨받은 17종을 다섯 시간 만에 14종으로">
       <h2><span class="kc">M1 뒤 넘겨받은 아이템 기획을,</span> <span class="kc"><em>다섯 시간</em> 만에 14종으로 다시 짰습니다</span></h2>
-      <p class="v-sub"><span class="kc">아이템 기획은 원래 다른 팀원의 담당이었습니다.</span> <span class="kc"><span class="kc">M1이 끝나고 담당 팀원이 빠지면서,</span> <span class="kc">10.26 M1 회고의 M2 업무 배정에서 아이템이 제 몫이 됐습니다.</span></span> <span class="kc">맡은 일은 <mark class="reading-pen">M1 기획서의 17종을 M2 범위에 맞게 줄이고 단순하게 만드는</mark> 것이었습니다.</span></p>
+      <p class="v-sub"><span class="kc">아이템 기획은 원래 다른 팀원의 담당이었습니다.</span> <span class="kc"><span class="kc">M1이 끝나고 담당 팀원이 빠지면서,</span> <span class="kc">10.26 M1 회고의 M2 업무 배정에서 아이템이 제 몫이 됐습니다.</span></span> <span class="kc">맡은 일은 M1 기획서의 17종을 M2 범위에 맞게 줄이고 단순하게 만드는 것이었습니다.</span></p>
       <blockquote class="v-quote">“가급적이면 리소스 추가하기 보단 기존 리소스 안에서”<footer>11.02 정리를 시작하며 정한 원칙, 원문 발췌</footer></blockquote>
       <ol class="wt-clock wt-day" aria-label="11월 2일부터 3일까지 아이템 정리 순서">
         <li><time>11.02</time><p>14:39 M1 기획서 17종과 당시 코드의 16종을 대조하기 시작</p></li>
@@ -855,13 +852,13 @@ img.zoom{cursor:zoom-in}
         <li><b>예외까지 명세</b>대상 없음, 사거리 이탈, 조준 취소 때 아이템을 소모하지 않는 규칙까지 정함</li>
       </ul>
       <h3 class="wt-subhead">아이템 칸 UI의 버전</h3>
-      <p class="wt-lead"><span class="kc">하단 아이템 칸도 같은 방식으로 따라갔습니다.</span> <span class="kc"><span class="kc"><mark class="reading-ink">무엇을 들었는지 안 보인다는</mark> 검수,</span> <span class="kc">쿨타임처럼 돌아가는 잔량 표시,</span> <span class="kc">위 HUD와 깊이감을 맞춰 달라는 피드백이 차례로 반영됐습니다.</span></span></p>
+      <p class="wt-lead"><span class="kc">하단 아이템 칸도 같은 방식으로 따라갔습니다.</span> <span class="kc"><span class="kc">무엇을 들었는지 안 보인다는 검수,</span> <span class="kc">쿨타임처럼 돌아가는 잔량 표시,</span> <span class="kc">위 HUD와 깊이감을 맞춰 달라는 피드백이 차례로 반영됐습니다.</span></span></p>
       <div class="wt-ver" aria-label="아이템 칸의 버전"><div class="wt-ver-stage"><div class="wt-ver-pane"><figure><img src="../assets/whostail-ver-slots-S01.webp" width="410" height="170" loading="lazy" alt="09.29~10.01 Figma 첫안: &#x27;아이템 [E] 사용&#x27; 띠 아래 색 원 4칸, 선택 칸은 노란 테두리."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>01</b> 09.29~10.01, Figma</p><h4>Figma 첫안</h4><p class="k">바꾼 것</p><p><span class="kc">&#x27;아이템 [E] 사용&#x27; 띠 아래 색 원 4칸,</span> <span class="kc">선택 칸은 노란 테두리.</span></p><p class="k">계기</p><p>피드백 전 초안</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S02.webp" width="480" height="180" loading="lazy" alt="09.30 Unity 첫 구현: 색 원 대신 컬러 아이콘 4칸, 위에 선택 아이템 이름과 키."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>02</b> 09.30, 프로토</p><h4>Unity 첫 구현</h4><p class="k">바꾼 것</p><p><span class="kc">색 원 대신 컬러 아이콘 4칸,</span> <span class="kc">위에 선택 아이템 이름과 키.</span></p><p class="k">계기</p><p>첫 구현</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S03.webp" width="580" height="180" loading="lazy" alt="10.07 번호 칸과 노란 선택: 아이콘 대신 번호 1~4 남색 칸, 선택 칸은 노란 종이."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>03</b> 10.07, 스타일</p><h4>번호 칸과 노란 선택</h4><p class="k">바꾼 것</p><p><span class="kc">아이콘 대신 번호 1~4 남색 칸,</span> <span class="kc">선택 칸은 노란 종이.</span></p><p class="k">계기</p><p><span class="kc">10.01 &#x27;한 장짜리 이미지로 UI를 만들지 말고 배경과 글자를 분리&#x27;,</span> <span class="kc">10.06 &#x27;8배수 좌표&#x27;</span></p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S04.webp" width="500" height="175" loading="lazy" alt="10.08 Unity 이식: Figma 슬롯을 그대로 올리고 실제 선택 입력과 이었습니다."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>04</b> 10.08, Unity</p><h4>Unity 이식</h4><p class="k">바꾼 것</p><p>Figma 슬롯을 그대로 올리고 실제 선택 입력과 이었습니다.</p><p class="k">계기</p><p>Figma 화면 그대로 Unity HUD로</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S05.webp" width="560" height="190" loading="lazy" alt="10.14 흰 종이 비교안: 흰 종이 슬롯과 연필 질감 스태미나를 같은 장면에서 비교했습니다."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>05</b> 10.14, Unity</p><h4>흰 종이 비교안</h4><p class="k">바꾼 것</p><p>흰 종이 슬롯과 연필 질감 스태미나를 같은 장면에서 비교했습니다.</p><p class="k">계기</p><p>비교 후 기본안 유지</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S06.webp" width="540" height="195" loading="lazy" alt="10.15 칸 안 아이콘: 선택 칸에 획득 아이템 아이콘, 오른쪽에 아이템 이름, 위에 달릴 힘 바."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>06</b> 10.15, Unity</p><h4>칸 안 아이콘</h4><p class="k">바꾼 것</p><p><span class="kc">선택 칸에 획득 아이템 아이콘,</span> <span class="kc">오른쪽에 아이템 이름,</span> <span class="kc">위에 달릴 힘 바.</span></p><p class="k">계기</p><p>HUD 통일 작업</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S07.webp" width="410" height="115" loading="lazy" alt="10.19 우산 잔량 원형 마스크: 노란 종이 슬롯에 칸마다 시계 방향 잔량 표시를 넣었습니다."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>07</b> 10.19, Unity</p><h4>우산 잔량 원형 마스크</h4><p class="k">바꾼 것</p><p>노란 종이 슬롯에 칸마다 시계 방향 잔량 표시를 넣었습니다.</p><p class="k">계기</p><p>10.16 정한 우산 누적 잔량 규칙을 화면에 반영</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S08.webp" width="314" height="102" loading="lazy" alt="10.22 빌드 검수: 팀원 UI를 통합한 상태: 남색 칸 위 어두운 선 아이콘이라 무엇을 들었는지 안 보였습니다."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>08</b> 10.22, M1</p><h4>빌드 검수</h4><p class="k">바꾼 것</p><p><span class="kc">팀원 UI를 통합한 상태:</span> <span class="kc">남색 칸 위 어두운 선 아이콘이라 무엇을 들었는지 안 보였습니다.</span></p><p class="k">계기</p><p><span class="kc">검수 &#x27;아이템을 먹어도 잘 안 보임,</span> <span class="kc">선택하면 글자와 테두리 색도 바꾸기,</span> <span class="kc">스태미나를 아이템 위로,</span> <span class="kc">신호등 색&#x27;</span></p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S10.webp" width="560" height="215" loading="lazy" alt="10.22 대비 수정: 미선택은 흰 아이콘, 선택한 노란 칸은 남색 아이콘. 스태미나를 슬롯 위로 올리고 50%, 25%에서 노랑, 빨강."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>09</b> 10.22, M1</p><h4>대비 수정</h4><p class="k">바꾼 것</p><p><span class="kc"><span class="kc">미선택은 흰 아이콘,</span> <span class="kc">선택한 노란 칸은 남색 아이콘.</span></span> <span class="kc"><span class="kc">스태미나를 슬롯 위로 올리고 50%,</span> <span class="kc">25%에서 노랑, 빨강.</span></span></p><p class="k">계기</p><p>10.22 검수 반영</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S11.webp" width="560" height="195" loading="lazy" alt="10.22 M1 최종: 겹쳐 있던 테두리를 빼고 칸마다 배경과 테두리를 하나로 정리했습니다."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>10</b> 10.22, M1</p><h4>M1 최종</h4><p class="k">바꾼 것</p><p>겹쳐 있던 테두리를 빼고 칸마다 배경과 테두리를 하나로 정리했습니다.</p><p class="k">계기</p><p>&#x27;겹친 UI를 코드 대신 Canvas에서 정리&#x27;</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S12.webp" width="1000" height="660" loading="lazy" alt="11.03 14종 아이콘: 일반 10종, 특수 4종 전용 실루엣 아이콘을 만들고 칸 안 이름은 숨겼습니다."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>11</b> 11.03, M2</p><h4>14종 아이콘</h4><p class="k">바꾼 것</p><p><span class="kc">일반 10종,</span> <span class="kc">특수 4종 전용 실루엣 아이콘을 만들고 칸 안 이름은 숨겼습니다.</span></p><p class="k">계기</p><p>아이콘 형태 피드백(가짜꼬리, 낚싯대, 섬광, 전력질주)</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S13.webp" width="1000" height="530" loading="lazy" alt="11.03 지속 효과 표시: 슬롯 위에 지속 효과 아이콘과 남은 초를, 우산 잔량은 칸 안 원형 음영으로."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>12</b> 11.03, M2</p><h4>지속 효과 표시</h4><p class="k">바꾼 것</p><p><span class="kc">슬롯 위에 지속 효과 아이콘과 남은 초를,</span> <span class="kc">우산 잔량은 칸 안 원형 음영으로.</span></p><p class="k">계기</p><p>아이템 지속 시간을 한눈에 보이게</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S14.webp" width="135" height="140" loading="lazy" alt="11.03 잔량 음영 수정 전: 음영이 찢어진 종이처럼 보이고 칸 끝에 닿지 않았습니다. 이후 곧은 시계 방향 음영으로 고쳤습니다."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>13</b> 11.03, M2</p><h4>잔량 음영 수정 전</h4><p class="k">바꾼 것</p><p><span class="kc">음영이 찢어진 종이처럼 보이고 칸 끝에 닿지 않았습니다.</span> <span class="kc">이후 곧은 시계 방향 음영으로 고쳤습니다.</span></p><p class="k">계기</p><p><span class="kc">피드백 &#x27;스킬 쿨타임이 돌아가는 효과처럼,</span> <span class="kc">칸을 꽉 채워서&#x27;</span></p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S15.webp" width="355" height="186" loading="lazy" alt="11.04 깊이감 맞추기: 선택 칸을 점수판과 같은 종이 면으로, &#x27;우클릭 사용&#x27; 문구는 숨겼습니다."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>14</b> 11.04, M2</p><h4>깊이감 맞추기</h4><p class="k">바꾼 것</p><p><span class="kc">선택 칸을 점수판과 같은 종이 면으로,</span> <span class="kc">&#x27;우클릭 사용&#x27; 문구는 숨겼습니다.</span></p><p class="k">계기</p><p><span class="kc">피드백 &#x27;노란 효과의 질감과 톤이 다르다&#x27;,</span> <span class="kc">&#x27;아이템창 깊이감이 위와 다르다&#x27;</span></p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S16.webp" width="440" height="180" loading="lazy" alt="11.05 M2 최종: 공통 종이 면, 선택 칸 노란 종이, 칸 아래 아이템 이름."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>15</b> 11.05, M2</p><h4>M2 최종</h4><p class="k">바꾼 것</p><p><span class="kc">공통 종이 면,</span> <span class="kc">선택 칸 노란 종이,</span> <span class="kc">칸 아래 아이템 이름.</span></p><p class="k">계기</p><p>M2 시연 전 마무리</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S17.webp" width="440" height="180" loading="lazy" alt="11.11 종이 질감: 남색 칸에도 공통 종이 결을 넣었습니다."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>16</b> 11.11, M3</p><h4>종이 질감</h4><p class="k">바꾼 것</p><p>남색 칸에도 공통 종이 결을 넣었습니다.</p><p class="k">계기</p><p>&#x27;모든 UI에 질감&#x27;</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S18.webp" width="380" height="159" loading="lazy" alt="11.16 M3 HUD: 구조는 유지했습니다."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>17</b> 11.16, M3</p><h4>M3 HUD</h4><p class="k">바꾼 것</p><p>구조는 유지했습니다.</p><p class="k">계기</p><p>M3 정리</p></div></div><div class="wt-ver-pane" hidden><figure><img src="../assets/whostail-ver-slots-S19.webp" width="420" height="230" loading="lazy" alt="11.23 제출 빌드: 1번 우산 선택, 2번 록온, 칸 아래 이름, 위에 지속 효과 칩과 스태미나."></figure><div class="wt-ver-info"><p class="wt-ver-date"><b>18</b> 11.23, 제출</p><h4>제출 빌드</h4><p class="k">바꾼 것</p><p><span class="kc">1번 우산 선택,</span> <span class="kc">2번 록온,</span> <span class="kc">칸 아래 이름,</span> <span class="kc">위에 지속 효과 칩과 스태미나.</span></p><p class="k">계기</p></div></div></div><div class="wt-ver-nav"><button type="button" data-ver-step="-1" aria-label="이전 버전">←</button><ol class="wt-ver-strip"><li><button type="button" aria-pressed="true" aria-label="09.29~10.01 Figma 첫안"><img src="../assets/whostail-ver-slots-S01.webp" alt="" loading="lazy"><span>09.29~10.01</span></button></li><li><button type="button" aria-pressed="false" aria-label="09.30 Unity 첫 구현"><img src="../assets/whostail-ver-slots-S02.webp" alt="" loading="lazy"><span>09.30</span></button></li><li><button type="button" aria-pressed="false" aria-label="10.07 번호 칸과 노란 선택"><img src="../assets/whostail-ver-slots-S03.webp" alt="" loading="lazy"><span>10.07</span></button></li><li><button type="button" aria-pressed="false" aria-label="10.08 Unity 이식"><img src="../assets/whostail-ver-slots-S04.webp" alt="" loading="lazy"><span>10.08</span></button></li><li><button type="button" aria-pressed="false" aria-label="10.14 흰 종이 비교안"><img src="../assets/whostail-ver-slots-S05.webp" alt="" loading="lazy"><span>10.14</span></button></li><li><button type="button" aria-pressed="false" aria-label="10.15 칸 안 아이콘"><img src="../assets/whostail-ver-slots-S06.webp" alt="" loading="lazy"><span>10.15</span></button></li><li><button type="button" aria-pressed="false" aria-label="10.19 우산 잔량 원형 마스크"><img src="../assets/whostail-ver-slots-S07.webp" alt="" loading="lazy"><span>10.19</span></button></li><li><button type="button" aria-pressed="false" aria-label="10.22 빌드 검수"><img src="../assets/whostail-ver-slots-S08.webp" alt="" loading="lazy"><span>10.22</span></button></li><li><button type="button" aria-pressed="false" aria-label="10.22 대비 수정"><img src="../assets/whostail-ver-slots-S10.webp" alt="" loading="lazy"><span>10.22</span></button></li><li><button type="button" aria-pressed="false" aria-label="10.22 M1 최종"><img src="../assets/whostail-ver-slots-S11.webp" alt="" loading="lazy"><span>10.22</span></button></li><li><button type="button" aria-pressed="false" aria-label="11.03 14종 아이콘"><img src="../assets/whostail-ver-slots-S12.webp" alt="" loading="lazy"><span>11.03</span></button></li><li><button type="button" aria-pressed="false" aria-label="11.03 지속 효과 표시"><img src="../assets/whostail-ver-slots-S13.webp" alt="" loading="lazy"><span>11.03</span></button></li><li><button type="button" aria-pressed="false" aria-label="11.03 잔량 음영 수정 전"><img src="../assets/whostail-ver-slots-S14.webp" alt="" loading="lazy"><span>11.03</span></button></li><li><button type="button" aria-pressed="false" aria-label="11.04 깊이감 맞추기"><img src="../assets/whostail-ver-slots-S15.webp" alt="" loading="lazy"><span>11.04</span></button></li><li><button type="button" aria-pressed="false" aria-label="11.05 M2 최종"><img src="../assets/whostail-ver-slots-S16.webp" alt="" loading="lazy"><span>11.05</span></button></li><li><button type="button" aria-pressed="false" aria-label="11.11 종이 질감"><img src="../assets/whostail-ver-slots-S17.webp" alt="" loading="lazy"><span>11.11</span></button></li><li><button type="button" aria-pressed="false" aria-label="11.16 M3 HUD"><img src="../assets/whostail-ver-slots-S18.webp" alt="" loading="lazy"><span>11.16</span></button></li><li><button type="button" aria-pressed="false" aria-label="11.23 제출 빌드"><img src="../assets/whostail-ver-slots-S19.webp" alt="" loading="lazy"><span>11.23</span></button></li></ol><button type="button" data-ver-step="1" aria-label="다음 버전">→</button></div></div>
     </section>
 
     <section class="v-beat" id="wt-umbrella" data-step="③ 우산" data-short="모델부터 활용까지 직접 만든 아이템">
       <h2>우산: 높은 곳에서 뛰어내려 <em>추격을 끊는</em> 이동 아이템</h2>
-      <p class="v-sub"><span class="kc">M1 때부터 제가 기획하고 모델까지 만든 아이템입니다.</span> <span class="kc"><span class="kc">데모 빌드에서 건물 위로 올라갈 수 있는 것을 보고,</span> <span class="kc"><mark class="reading-ink">높은 곳에서 내려오는 길을 도망자의 선택지로</mark> 만들었습니다.</span></span></p>
+      <p class="v-sub"><span class="kc">M1 때부터 제가 기획하고 모델까지 만든 아이템입니다.</span> <span class="kc"><span class="kc">데모 빌드에서 건물 위로 올라갈 수 있는 것을 보고,</span> <span class="kc">높은 곳에서 내려오는 길을 도망자의 선택지로 만들었습니다.</span></span></p>
       <h3 class="wt-subhead">모델은 Blender를 AI와 연결해 직접 뽑았습니다</h3>
       <p class="wt-lead">10.12 오후 Blender를 AI와 연결해, 빨강과 흰 줄무늬 우산 모델과 접힘, 펼침 동작을 만들었습니다. 15:56 연결, 16:22 첫 렌더, 16:55 접힌 모델과 펼침 애니메이션, 17:19 내려올 때 흔들림, 17:30 캐릭터에 연결 순서였습니다. 외형, 쓰임새, 동작은 제가 정하고 검수했습니다.</p>
       <div class="v-two wt-umb">
@@ -881,7 +878,7 @@ img.zoom{cursor:zoom-in}
         <li><b>근거 자료</b>원본, 조사 날짜, 기준 커밋</li>
       </ol>
       <div class="v-two wt-umb"><figure class="v-vis"><img class="v-shot zoom" src="../assets/656d7080e274de666c0c7918.webp" alt="M1 지도 위에 일반 점프로 올라설 수 있는 면을 높이별 색으로 표시한 분석도"><figcaption class="v-cap">일반 점프로 닿는 발판을 높이별로 나눴습니다.</figcaption></figure><div><h3 class="wt-subhead">착지 스턴은 맵을 재서 기준을 세웠습니다</h3>
-      <p class="wt-lead">10.13에 맵 약 310×310m를 0.5m 간격으로 나눠 여러 층의 바닥을 찾았습니다. 기준은 <b>높은 곳에서 실제로 떨어질 때만</b> 엉덩방아를 찧게 하는 것이었습니다. 우산 기획서에서는 <mark class="reading-pen">낙차 6m 이상이고 떨어지는 속도가 8m/s를 넘을 때만 스턴이 걸리게</mark> 했고, 길이는 제가 상한을 3초로 줄이자고 해 다시 계산했습니다. 하강 속도 후보는 낙차 다섯 가지, 점프 세 가지, 속도 다섯 가지를 묶은 75개 경우로 비교했습니다.</p></div></div>
+      <p class="wt-lead">10.13에 맵 약 310×310m를 0.5m 간격으로 나눠 여러 층의 바닥을 찾았습니다. 기준은 <b>높은 곳에서 실제로 떨어질 때만</b> 엉덩방아를 찧게 하는 것이었습니다. 우산 기획서에서는 낙차 6m 이상이고 떨어지는 속도가 8m/s를 넘을 때만 스턴이 걸리게 했고, 길이는 제가 상한을 3초로 줄이자고 해 다시 계산했습니다. 하강 속도 후보는 낙차 다섯 가지, 점프 세 가지, 속도 다섯 가지를 묶은 75개 경우로 비교했습니다.</p></div></div>
       <h3 class="wt-subhead">이렇게 써서 추격을 끊습니다</h3>
       <div class="wt-uses">
         <article><h4>2층에서 뛰어내리기</h4><p><span class="kc">건물 위로 쫓겨 올라가도 우산을 펴고 내려가면 됩니다.</span> <span class="kc">우산 없이 따라 뛰어내린 추격자는 높은 낙차에서 엉덩방아를 찧도록 기획했습니다.</span></p></article>
@@ -891,7 +888,7 @@ img.zoom{cursor:zoom-in}
       </div>
       <figure class="wt-film-figure wt-qte-film"><video controls playsinline preload="none" width="1280" height="784" poster="../assets/whostail-20261124-umbrella-escape2.jpg" aria-label="계단 옆으로 뛰어내려 우산을 펴고 거리로 빠지는 장면"><source src="../assets/whostail-20261124-umbrella-escape2.mp4" type="video/mp4"><a href="../assets/whostail-20261124-umbrella-escape2.mp4">영상 파일 열기</a></video><figcaption>계단 앞에서 상대와 가까워지자 우산을 펴고 뛰어내려, 착지하자마자 거리로 빠집니다.</figcaption></figure>
       <h3 class="wt-subhead"><span class="kc">제출 빌드: 펼친 시간만큼 줄고,</span> <span class="kc">남은 양은 저장됩니다</span></h3>
-      <p class="wt-lead">우산은 한 번에 다 쓰고 사라지는 아이템이 아닙니다. <mark class="reading-pen">펼쳐 공중에 있는 시간만큼 잔량이 줄고, 접으면 남은 양이 그대로 남아</mark> 다음에 이어 씁니다. 잔량은 아이콘 안에서 <b>위쪽부터 시계 방향으로 어두워지는 음영</b>으로 보여, 쿨타임 시계처럼 얼마나 남았는지 읽힙니다. 잔량이 0이 되면 칸에서 사라집니다. <mark class="reading-pen">칸마다 누적 30초를 따로 저장하는 규칙</mark>은 10.16에 제가 정했습니다.</p>
+      <p class="wt-lead">우산은 한 번에 다 쓰고 사라지는 아이템이 아닙니다. 펼쳐 공중에 있는 시간만큼 잔량이 줄고, 접으면 남은 양이 그대로 남아 다음에 이어 씁니다. 잔량은 아이콘 안에서 <b>위쪽부터 시계 방향으로 어두워지는 음영</b>으로 보여, 쿨타임 시계처럼 얼마나 남았는지 읽힙니다. 잔량이 0이 되면 칸에서 사라집니다. 칸마다 누적 30초를 따로 저장하는 규칙은 10.16에 제가 정했습니다.</p>
       <figure class="v-vis wt-gauge-strip"><img class="v-shot" loading="lazy" src="../assets/whostail-m3-umbrella-gauge-strip.webp" width="1008" height="200" alt="노란 우산 아이콘 다섯 개. 왼쪽부터 오른쪽으로 갈수록 아이콘 위쪽에서 시계 방향으로 어두운 부분이 넓어진다"><figcaption class="v-cap">우산을 펼칠 때마다 아이콘의 어두운 부분이 넓어집니다.</figcaption></figure>
       <div class="wt-umbrella-footage"><figure class="wt-film-figure"><video controls playsinline preload="none" width="1280" height="784" poster="../assets/whostail-20261124-umbrella-gauge.jpg" aria-label="우산 활공과 잔량 표시"><source src="../assets/whostail-20261124-umbrella-gauge.mp4" type="video/mp4"><a href="../assets/whostail-20261124-umbrella-gauge.mp4">영상 파일 열기</a></video><figcaption>옥상에서 뛰어내려 시장 위를 활공합니다. 우산을 펼친 동안 잔량이 줄어듭니다.</figcaption></figure></div>
       <ol class="wt-clock" aria-label="우산의 변화">
@@ -912,7 +909,7 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" id="wt-lock" data-step="③ 록온" data-short="정답 타깃을 알려 주지 않는 추격 아이템">
       <h2>록온: <em>정답 타깃을 알려 주지 않는</em> 추격 아이템</h2>
-      <p class="v-sub"><span class="kc">11.02 아이템을 다시 짜고 보니 <mark class="reading-ink">추격자 쪽 아이템이 낚싯대 하나뿐이었습니다.</mark></span> <span class="kc"><span class="kc"><mark class="reading-pen">추리 규칙을 해치지 않는 조건을 먼저 정했고</mark>,</span> <span class="kc">제안에서 시제품까지는 26분이 걸렸습니다.</span></span></p>
+      <p class="v-sub"><span class="kc">11.02 아이템을 다시 짜고 보니 추격자 쪽 아이템이 낚싯대 하나뿐이었습니다.</span> <span class="kc"><span class="kc">추리 규칙을 해치지 않는 조건을 먼저 정했고,</span> <span class="kc">제안에서 시제품까지는 26분이 걸렸습니다.</span></span></p>
       <ul class="v-chips" aria-label="지켜야 했던 조건">
         <li class="on">정답 타깃은 알려 주지 않는다</li>
         <li class="on">추리는 정보 시스템이 맡는다, 위치 핑과 가짜 꼬리의 색 위장은 뺐다</li>
@@ -939,14 +936,14 @@ img.zoom{cursor:zoom-in}
       <details class="v-more"><summary>11.03 사거리를 세 번 고친 순서</summary><div class="in">
         <blockquote class="v-quote">“낚싯대 12m 록온 20m 이제 수치 확정하고 친구한테 아이템 넘길거야”<footer>2026.11.03, 검수 뒤 남긴 원문 발췌</footer></blockquote>
         <p><span class="kc">18:30 록온 사거리를 낚싯대 최대 거리와 같게 → 18:55 15m → 19:10 록온 25m,</span> <span class="kc">낚싯대 15m,</span> <span class="kc">낚싯대도 록온과 같은 조준 방식으로 → 19:18 “낚싯대 12m 록온 20m” 확정.</span></p>
-        <p>거리만 넘기지 않았습니다. 우클릭 유지, 조준, 놓아 발동하는 공통 입력과, <mark class="reading-pen">대상 없음, 사거리 이탈, 조준 취소 때 </mark><b><mark class="reading-pen">아이템을 소모하지 않는 예외</mark></b>까지 정해 <mark class="reading-pen">팀원이 받을 기획서와 구현 명세로 만들었습니다.</mark> 시제품과 수치 반영 코드는 AI(Codex)⁠가 작성했고, 저는 검수 씬에서 직접 써 보며 수치를 정했습니다.</p>
+        <p>거리만 넘기지 않았습니다. 우클릭 유지, 조준, 놓아 발동하는 공통 입력과, 대상 없음, 사거리 이탈, 조준 취소 때 <b>아이템을 소모하지 않는 예외</b>까지 정해 팀원이 받을 기획서와 구현 명세로 만들었습니다. 시제품과 수치 반영 코드는 AI(Codex)⁠가 작성했고, 저는 검수 씬에서 직접 써 보며 수치를 정했습니다.</p>
         <a href="../docs/whostail-handoff.html">당시 판단 원문과 구현 명세 발췌 읽기 →</a>
       </div></details>
     </section>
 
     <section class="v-beat" id="wt-survey" data-step="설문" data-short="직접 만든 M1, M2, M3 시연 설문">
       <h2><span class="kc">시연 설문은 직접 만들고,</span> <span class="kc"><em>학우들과 서로</em> 피드백을 주고받았습니다</span></h2>
-      <p class="v-sub"><span class="kc">M1부터 M3까지 시연 설문 문항을 설계해 Google Forms로 받았습니다.</span> <span class="kc"><span class="kc">경일게임아카데미 기획 과정 학우들이 서로의 게임을 플레이하고 응답했고,</span> <span class="kc"><mark class="reading-pen">결과는 Google Drive에 모아 다음 작업의 근거로 썼습니다.</mark></span></span></p>
+      <p class="v-sub"><span class="kc">M1부터 M3까지 시연 설문 문항을 설계해 Google Forms로 받았습니다.</span> <span class="kc"><span class="kc">경일게임아카데미 기획 과정 학우들이 서로의 게임을 플레이하고 응답했고,</span> <span class="kc">결과는 Google Drive에 모아 다음 작업의 근거로 썼습니다.</span></span></p>
       <div class="wt-survey3">
         <article class="v-panel"><h3>M1, 10.23</h3><p class="wt-survey-n">12명, 7문항</p><ul class="wt-list">
           <li><b>재미</b>평균 4.33점(5점 만점), 다시 하고 싶다 8명</li>
@@ -1008,7 +1005,7 @@ img.zoom{cursor:zoom-in}
       <h3 class="wt-subhead">회고</h3>
       <div class="v-two wt-entry">
         <article><h3>이어 갈 것</h3><p><span class="kc">원본 폰트,</span> <span class="kc">종이 리소스,</span> <span class="kc">키캡처럼 이미 게임에 맞는 요소를 다시 쓴 것이 화면 사이의 통일감을 만들었습니다.</span></p></article>
-        <article><h3>다르게 할 것</h3><p><span class="kc"><mark class="reading-ink">통일을 넓게 해석하다 메시지가 포스트잇처럼 보이고 통화 화면의 얼굴이 작아진</mark> 적이 있습니다.</span> <span class="kc"><span class="kc">다음에는 <mark class="reading-pen">공통 부품과 화면마다의 목적을 먼저 나눠 정하고</mark>,</span> <span class="kc"><mark class="reading-pen">새 효과를 넣을 때 어떤 입력과 상태가 계기인지 함께 적겠습니다.</mark></span></span></p></article>
+        <article><h3>다르게 할 것</h3><p><span class="kc">통일을 넓게 해석하다 메시지가 포스트잇처럼 보이고 통화 화면의 얼굴이 작아진 적이 있습니다.</span> <span class="kc"><span class="kc">다음에는 공통 부품과 화면마다의 목적을 먼저 나눠 정하고,</span> <span class="kc">새 효과를 넣을 때 어떤 입력과 상태가 계기인지 함께 적겠습니다.</span></span></p></article>
       </div>
     </section>
 
