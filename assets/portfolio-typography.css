@@ -43,6 +43,7 @@ button, input, select, textarea { font-family: var(--portfolio-font); }
   letter-spacing: -.015em;
 }
 .h-feature .feature-point {
+  color: var(--ink-2);
   display: flex;
   flex-direction: column;
   gap: 4px;
