@@ -321,16 +321,23 @@ img.zoom{cursor:zoom-in}
 
 </style>
 <link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
-</head>
+<style>
+.v-hero{min-height:0;height:clamp(580px,54vw,960px);padding:120px clamp(16px,4vw,64px) 48px;background:#100c0b;overflow:hidden}
+.dd-cover-pair{position:absolute;inset:56px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));z-index:0}
+.dd-cover-pair a{display:block;min-width:0;overflow:hidden}
+.dd-cover-pair img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .45s ease}
+.dd-cover-pair a:hover img{transform:scale(1.025)}
+.v-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#100c0b 0%,rgba(16,12,11,.86) 16%,rgba(16,12,11,.15) 55%,transparent 78%)}
+.v-hero .in{position:relative;z-index:2;pointer-events:none}
+.v-hero h1{max-width:none}.v-hero .lead{margin-bottom:0;max-width:none}
+.dd-roster li:hover,.dd-roster li:focus-visible{outline:3px solid var(--pc);outline-offset:-3px}
+.dd-roster img{transition:filter .2s ease}.dd-roster li:hover img,.dd-roster li:focus-visible img{filter:none}
+@media(max-width:700px){.v-hero{height:auto;padding:calc(50vw + 90px) 20px 32px}.dd-cover-pair{inset:56px 0 auto;height:50vw}.dd-cover-pair img{object-fit:contain}.v-hero::after{background:linear-gradient(0deg,#100c0b 0%,#100c0b 26%,transparent 70%)}.v-hero h1{font-size:36px}.v-hero .lead{font-size:16px}}
+</style></head>
 <body data-p="darkest">
-<header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">Darkest Refined: 영웅과 기술마다 고를 이유를 만드는 밸런스</span><a class="btn" href="../downloads/Darkest_Refined.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero" style="--bg-img:url('../assets/a3b81aba8a78d367dfd5fba8.webp')">
-  <div class="in">
-
-    <h1>던전과 적이 달라지면,<br>다른 조합도 답이 되어야 합니다</h1>
-    <p class="lead">새 조합을 짜 보려다가도 체력 회복은 성녀, 스트레스 회복은 광대에게 맡기곤 했습니다. 어느 던전에 가든 두 자리를 먼저 정하고 나면, 파티를 짜는 재미가 줄었습니다. 그래서 Darkest Refined에서는 영웅 20명을 손볼 때마다 ‘어떤 적을 만나고 누구와 함께할 때 이 영웅을 고를까?’⁠를 먼저 물었습니다.</p>
-    <nav class="dd-store-links" aria-label="한국어 창작마당"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3828956017&amp;l=koreana" target="_blank" rel="noopener">Darkest Refined 통합본 ↗</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3821353035&amp;l=koreana" target="_blank" rel="noopener">전 영웅 리밸런스 ↗</a></nav>
-
-    <p class="dd-bgcap"><span class="kc">Darkest Refined 창작마당 표지,</span> <span class="kc">그림 © Red Hook Studios</span></p></div></header>
+<header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">Darkest Refined: 영웅과 기술마다 고를 이유를 만드는 밸런스</span><a class="btn" href="../downloads/Darkest_Refined.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero">
+<div class="dd-cover-pair"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3828956017&amp;l=koreana" target="_blank" rel="noopener" aria-label="Darkest Refined 창작마당"><img src="../assets/a3b81aba8a78d367dfd5fba8.webp" alt="Darkest Refined 창작마당 표지" width="1024" height="1024"></a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3821353035&amp;l=koreana" target="_blank" rel="noopener" aria-label="전 영웅 리밸런스 창작마당"><img src="../assets/dd-rebalance-cover.webp" alt="전 영웅 리밸런스 창작마당 표지" width="1024" height="1024"></a></div>
+<div class="in"><h1>Darkest Refined</h1><p class="lead">&lt;다키스트 던전&gt; 스팀 창작마당<br>20개의 모든 영웅 스킬 리밸런스 및 리워크 작업</p></div></header>
 
 <div class="v-wrap">
   <aside class="v-spine" aria-label="기획의 핵심"><p>핵심만 이어 읽기</p><ol></ol></aside>
@@ -341,9 +348,9 @@ img.zoom{cursor:zoom-in}
       <p class="v-sub"><span class="kc"><span class="kc">체력과 스트레스를 함께 관리하는 고딕 로그라이크 RPG로,</span> <span class="kc">쓰러진 영웅은 돌아오지 않습니다.</span></span> <span class="kc"><span class="kc">Darkest Refined는 이 영웅들의 기술,</span> <span class="kc">자리, 수치를 다시 맞춘 모드입니다.</span></span></p>
       <div class="v-two dd-game">
         <figure class="v-vis"><img class="v-shot zoom" src="../assets/c1210d446954a01be3444936.webp" alt="성전사 비교 카드. 기술마다 원작과 변경 후 수치를 나란히 적었다. 신앙의 방패는 1-2열 사용에서 모든 열 사용으로 바뀌었다.">
-          <figcaption class="v-cap">초상화, 아이콘 © Red Hook Studios</figcaption></figure>
+          </figure>
         <figure class="v-vis"><img class="v-shot zoom" src="../assets/2646f99d75fa2ed511ebe519.webp" alt="창작마당 항목의 대표 그림. REBALANCE, every hero worth taking 문구 아래 영웅 초상화 15개">
-          <figcaption class="v-cap">본편 영웅은 통합 모드로, DLC 영웅은 개별 모드로 배포했습니다.</figcaption></figure>
+          </figure>
       </div>
     </section>
 
@@ -373,18 +380,18 @@ img.zoom{cursor:zoom-in}
       <p class="v-sub"><span class="kc"><span class="kc">회복은 성녀,</span> <span class="kc">신비학자,</span> <span class="kc">스트레스 회복은 광대에게 몰려 있었습니다.</span></span> <span class="kc">정답이 정해지면 고르는 재미가 사라집니다.</span></p>
       <figure class="v-vis">
         <ul class="dd-roster" aria-label="영웅 20명 중 굳은 조합의 중심 세 명">
-          <li><img src="../assets/1548582ef4b83e7bba3e822c.webp" alt="성전사"></li><li><img src="../assets/44af756cbe7f63d0bfcb96b6.webp" alt="노상강도"></li>
-          <li><img src="../assets/3fb18c835d50e996da0dfc32.webp" alt="역병 의사"></li><li class="on"><img src="../assets/14bc2a2b2b961134e8229b89.webp" alt="성녀"></li>
-          <li><img src="../assets/ea950586b785e8f655abb98b.webp" alt="야만인"></li><li><img src="../assets/72f40a3ab9f00ff1e189bb1b.webp" alt="도굴꾼"></li>
-          <li><img src="../assets/c6b7e4ad8acb55b7d1df9962.webp" alt="신비학자"></li><li><img src="../assets/165c666b0363c8700003b8ff.webp" alt="현상금 사냥꾼"></li>
-          <li class="on"><img src="../assets/0f9973cb2fdb110abf85fb67.webp" alt="광대"></li><li><img src="../assets/cb7b197a1c199b19358910dd.webp" alt="나병환자"></li>
-          <li><img src="../assets/1d67c9164aadd9873fee32f2.webp" alt="중보병"></li><li><img src="../assets/bd22ed7b07ec471dfec4f1f9.webp" alt="조련사"></li>
-          <li><img src="../assets/e407fc29ba0caa7485d85297.webp" alt="석궁사수"></li><li><img src="../assets/d364f7231f2a79ecfc0f8329.webp" alt="괴인"></li>
-          <li><img src="../assets/0061dda4b068309bab50b7cb.webp" alt="유물수집상"></li><li class="on"><img src="../assets/377fa81a795262a26ebdc467.webp" alt="방패 파괴자"></li>
-          <li><img src="../assets/11f8bbfd443292933b344dd8.webp" alt="고행자"></li><li><img src="../assets/ca87aaa8b22c9a5478231c78.webp" alt="총사"></li>
-          <li><img src="../assets/2de6e9a76443819f9014c8f5.webp" alt="결투가"></li><li><img src="../assets/f29c213c316d36e000134422.webp" alt="도망자"></li>
+          <li tabindex="0"><img src="../assets/1548582ef4b83e7bba3e822c.webp" alt="성전사"></li><li tabindex="0"><img src="../assets/44af756cbe7f63d0bfcb96b6.webp" alt="노상강도"></li>
+          <li tabindex="0"><img src="../assets/3fb18c835d50e996da0dfc32.webp" alt="역병 의사"></li><li class="on" tabindex="0"><img src="../assets/14bc2a2b2b961134e8229b89.webp" alt="성녀"></li>
+          <li tabindex="0"><img src="../assets/ea950586b785e8f655abb98b.webp" alt="야만인"></li><li tabindex="0"><img src="../assets/72f40a3ab9f00ff1e189bb1b.webp" alt="도굴꾼"></li>
+          <li tabindex="0"><img src="../assets/c6b7e4ad8acb55b7d1df9962.webp" alt="신비학자"></li><li tabindex="0"><img src="../assets/165c666b0363c8700003b8ff.webp" alt="현상금 사냥꾼"></li>
+          <li class="on" tabindex="0"><img src="../assets/0f9973cb2fdb110abf85fb67.webp" alt="광대"></li><li tabindex="0"><img src="../assets/cb7b197a1c199b19358910dd.webp" alt="나병환자"></li>
+          <li tabindex="0"><img src="../assets/1d67c9164aadd9873fee32f2.webp" alt="중보병"></li><li tabindex="0"><img src="../assets/bd22ed7b07ec471dfec4f1f9.webp" alt="조련사"></li>
+          <li tabindex="0"><img src="../assets/e407fc29ba0caa7485d85297.webp" alt="석궁사수"></li><li tabindex="0"><img src="../assets/d364f7231f2a79ecfc0f8329.webp" alt="괴인"></li>
+          <li tabindex="0"><img src="../assets/0061dda4b068309bab50b7cb.webp" alt="유물수집상"></li><li class="on" tabindex="0"><img src="../assets/377fa81a795262a26ebdc467.webp" alt="방패 파괴자"></li>
+          <li tabindex="0"><img src="../assets/11f8bbfd443292933b344dd8.webp" alt="고행자"></li><li tabindex="0"><img src="../assets/ca87aaa8b22c9a5478231c78.webp" alt="총사"></li>
+          <li tabindex="0"><img src="../assets/2de6e9a76443819f9014c8f5.webp" alt="결투가"></li><li tabindex="0"><img src="../assets/f29c213c316d36e000134422.webp" alt="도망자"></li>
         </ul>
-        <figcaption class="v-cap">초상화 © Red Hook Studios</figcaption>
+        
       </figure>
       <blockquote class="v-quote">“자꾸 쓰던 조합으로 돌아가더라. 그래서 각자 개성은 살리면서 안 쓰던 기술이랑 조합도 써볼 이유를 만들고 싶었음.”
         <footer>모드를 공개하고 다키스트 던전 갤러리에 직접 쓴 글, 2026.11.08</footer></blockquote>
@@ -403,7 +410,7 @@ img.zoom{cursor:zoom-in}
       <div class="dd-stress-row"><b>원작</b><div class="dd-stress-track"><span class="dd-stress-ally" style="width:100%">동료 3명에게 18</span></div><b>18</b></div>
       <div class="dd-stress-row"><b>리파인</b><div class="dd-stress-track"><span class="dd-stress-ally" style="width:33.333%">동료 6</span><span class="dd-stress-self" style="width:66.667%">괴인 12</span></div><b>18</b></div>
       <p class="dd-stress-legend"><span>동료가 받는 스트레스</span><span>괴인이 받는 스트레스</span></p>
-      <figcaption class="v-cap"><a href="#abomination">변신 비용을 직접 시험한 사례 보기</a></figcaption>
+      
     </figure>
   </article>
   <article class="dd-rule" id="principle-lore">
@@ -411,7 +418,7 @@ img.zoom{cursor:zoom-in}
     <figure class="dd-evidence">
       <div class="dd-lore"><img src="../assets/dd-principle-arbalest.png" alt="원작 석궁사수 초상" width="100" height="110"><blockquote>“탈영 군인인 석궁사수는 최고의 후열 전사라 할 수 있습니다.”<cite>공식 게임 내 길드 설명 발췌</cite></blockquote></div>
       <div class="dd-lore-treatment"><img src="../assets/dd-principle-bandage.png" alt="야전 붕대질 기술 아이콘" width="72" height="72"><div><small>군인 출신의 응급 치료, 붕대로 압박 지혈</small><strong>야전 붕대질에 출혈 제거</strong></div></div>
-      <figcaption class="v-cap"><a href="https://github.com/GD-JM/darkest-dungeon-rebalance/blob/83e8924c1d176cad02655d972b1d646487d87f13/design/analysis/hero_lore.md" rel="noopener" target="_blank">공식 설정을 모아 둔 근거 문서</a></figcaption>
+      
     </figure>
   </article>
   <article class="dd-rule" id="principle-data">
@@ -419,7 +426,7 @@ img.zoom{cursor:zoom-in}
     <figure class="dd-evidence">
       <div class="dd-number-origin"><div><img src="../assets/dd-principle-expose.png" alt="방패 파괴자의 노출 아이콘" width="72" height="72"><b>노출<small>원작 방패 파괴자</small></b></div><div><img src="../assets/dd-principle-suppression.png" alt="석궁사수의 제압 사격 아이콘" width="72" height="72"><b>제압 사격<small>리파인 석궁사수</small></b></div></div>
       <table class="dd-source-table"><caption class="sr">기술 레벨별 속도 감소 수치 비교</caption><thead><tr><th scope="col">기술 레벨</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody><tr><th scope="row">원작 노출</th><td>−4</td><td>−5</td><td>−6</td><td>−7</td><td>−8</td></tr><tr><th scope="row">제압 사격</th><td>−4</td><td>−5</td><td>−6</td><td>−7</td><td>−8</td></tr></tbody></table>
-      <figcaption class="v-cap"><a href="https://github.com/GD-JM/darkest-dungeon-rebalance/blob/83e8924c1d176cad02655d972b1d646487d87f13/heroes/arbalest/arbalest.info.darkest#L35" rel="noopener" target="_blank">수치의 출처를 적은 ARB-013 주석</a></figcaption>
+      
     </figure>
   </article>
   <article class="dd-rule" id="principle-trinkets">
@@ -428,7 +435,7 @@ img.zoom{cursor:zoom-in}
       <div class="dd-gear"><div class="dd-gear-icons"><img src="../assets/dd-principle-badge.png" alt="낡아빠진 보안관 배지" width="72" height="144"><img src="../assets/dd-principle-evidence.png" alt="부패의 증거물" width="72" height="144"></div><b>조련사의 핏빛 궁정 전용 세트<small>세트 효과 중 출혈 대상 피해 +25%</small></b></div>
       <p class="dd-gear-fixed"><span class="kc">장신구는 유지,</span> <span class="kc">사냥개 돌진의 수치를 재조정</span></p>
       <div class="dd-gear-change"><div><small>처음 적용한 안</small><strong>피해 −50%</strong><span>출혈 3 × 3턴</span></div><span aria-hidden="true">→</span><div><small>장신구 검토 후</small><strong>피해 −40%</strong><span>출혈 2 × 3턴</span></div></div>
-      <figcaption class="v-cap"><a href="https://github.com/GD-JM/darkest-dungeon-rebalance/commit/03d346d9f0b1eae4d918f76f57b44859a2a460e9" rel="noopener" target="_blank">장신구 감사 후 재조정한 변경 기록</a></figcaption>
+      
     </figure>
   </article>
   <article class="dd-rule" id="principle-intent">
@@ -440,7 +447,7 @@ img.zoom{cursor:zoom-in}
 .launch <em>4321</em> .target ?1234
 <span class="dd-code-comment">// <em>ARB-019</em> 대상을 고를 수 없는 무차별 사격이 대열 붕괴 뒤에도 맞도록 명중을 10 높였다. 빗나가도 받는 속도 강화는 유지한다.</span></code></pre>
 
-      <figcaption class="v-cap"><a href="https://github.com/GD-JM/darkest-dungeon-rebalance/blob/83e8924c1d176cad02655d972b1d646487d87f13/heroes/arbalest/arbalest.info.darkest#L67-L68" rel="noopener" target="_blank">실제 변경 행과 기획 의도 주석</a> <a href="https://github.com/GD-JM/darkest-dungeon-rebalance/blob/83e8924c1d176cad02655d972b1d646487d87f13/tools/check_comments.py" rel="noopener" target="_blank">주석 검사 도구</a> <a href="#published-intent">DLC 개별판에서 이용자에게 공개한 기획 의도</a></figcaption>
+      
     </figure>
   </article>
 </div>
@@ -476,9 +483,9 @@ img.zoom{cursor:zoom-in}
       <h2><span class="kc">조련사: 이용자 제안을 받아들인 뒤,</span> <span class="kc"><em>같은 날 다시</em> 고쳤습니다</span></h2>
       <p class="v-sub"><span class="kc"><span class="kc">출혈 쪽으로 너무 기울자,</span> <span class="kc">피해를 올려 주는 장신구를 낄 이유가 사라졌습니다.</span></span> <span class="kc"><span class="kc">문제는 받아들이고,</span> <span class="kc">해법은 설계 목표에 맞췄습니다.</span></span></p>
       <div class="v-three dd-cards">
-        <figure><img class="v-shot v-crop zoom" src="../assets/a4e88557fb1c27bdcbe29973.webp" alt="조련사 비교 카드 1.0"><figcaption class="v-cap">처음 공개한 안</figcaption></figure>
-        <figure><img class="v-shot v-crop zoom" src="../assets/4e2c1346830070d03a4e119f.webp" alt="조련사 비교 카드 2.0.7"><figcaption class="v-cap">피드백 반영</figcaption></figure>
-        <figure><img class="v-shot v-crop zoom" src="../assets/b4a9d86dfe97f98d057b8546.webp" alt="조련사 비교 카드 2.5"><figcaption class="v-cap">장신구와의 관계를 보고 재조정</figcaption></figure>
+        <figure><img class="v-shot v-crop zoom" src="../assets/a4e88557fb1c27bdcbe29973.webp" alt="조련사 비교 카드 1.0"></figure>
+        <figure><img class="v-shot v-crop zoom" src="../assets/4e2c1346830070d03a4e119f.webp" alt="조련사 비교 카드 2.0.7"></figure>
+        <figure><img class="v-shot v-crop zoom" src="../assets/b4a9d86dfe97f98d057b8546.webp" alt="조련사 비교 카드 2.5"></figure>
       </div>
       <div class="v-two" style="margin-top:22px">
         <ol class="v-thread" aria-label="실제 댓글">
@@ -604,7 +611,7 @@ img.zoom{cursor:zoom-in}
         <figure><img id="dlc-duelist-full" src="../assets/dd-workshop-duelist-full.jpg" width="655" height="9963" loading="lazy" decoding="async" alt="결투가 개별판 설명 전체. 영웅의 기조부터 모든 변경 기술, 활용 예시, 설치와 호환 안내까지."></figure>
       </div></details>
     </article>
-    <p class="dd-pub-source-note">원작 그림 © Red Hook Studios</p>
+    
   </section>
 
     <section class="v-beat" data-step="운영" data-short="공개, 응답, 계속 수정">
