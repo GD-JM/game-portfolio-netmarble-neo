@@ -227,6 +227,12 @@ img.zoom{cursor:zoom-in}
 .ow-info li.on b{color:var(--ink)}
 .ow-info li.on span:last-child{color:var(--ink-2)}
 .ow-info li.on .ow-cost{background:var(--pc);color:var(--on-pc);border:0}
+.ow-case{margin-top:34px;padding-top:28px;border-top:1px solid var(--line-soft)}
+.ow-case-h{margin:0 0 6px;font:800 20px/1.45 "Pretendard Variable",sans-serif;color:var(--ink)}
+.ow-case .v-sub{margin-bottom:18px}
+.ow-views{gap:14px 14px}
+.ow-views figure{margin:0}
+.ow-views .v-cap b{color:var(--ink-2);margin-right:6px}
 
 /* 방향: 원인별 수단 */
 .ow-way{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0;padding-top:14px;border-top:2px solid var(--pc)}
@@ -473,6 +479,19 @@ img.zoom{cursor:zoom-in}
         </ul>
         <figure class="v-vis"><img class="v-shot zoom" src="../assets/203983044824b133deeb79ff.webp" alt="UI 제안서 6쪽. 정보 파악의 필요성에서 탱커 기피까지 다섯 단계로 이어지는 원인 분석">
           </figure>
+      </div>
+      <div class="ow-case">
+        <p class="ow-k">실제 장면, 왕의 길 4분 9초</p>
+        <h3 class="ow-case-h"><span class="kc">내 화면에서는 버티는 게 맞았지만,</span> <span class="kc">다른 시점에서는 전혀 다르게 보였습니다</span></h3>
+        <p class="v-sub"><span class="kc">제가 라마트라로 플레이한 빠른 대전의 리플레이입니다.</span> <span class="kc">같은 순간을 네 시점으로 나눠 봤습니다.</span></p>
+        <div class="v-two ow-views">
+          <figure><img class="v-shot zoom" src="../assets/0cc1ce7ca8f3fb19dfa5cc11.webp" alt="라마트라 1인칭. 방벽 앞에서 정면의 적 넷을 받고 있고 체력은 525/525" loading="lazy"><figcaption class="v-cap"><b>라마트라(나), 1인칭</b><span class="kc">정면의 적 넷을 막기로 받아 내고 있습니다.</span> <span class="kc">체력은 가득 차 있어,</span> <span class="kc">이 화면만 보면 버티는 게 맞습니다.</span></figcaption></figure>
+          <figure><img class="v-shot zoom" src="../assets/0c724780b9ffd0b50cbb477a.webp" alt="아나 1인칭. 등 뒤로 들어온 시온이 공중에서 덮치고, 앞쪽에는 교전 중인 라마트라가 보인다" loading="lazy"><figcaption class="v-cap"><b>아나, 1인칭, 2초 뒤</b><span class="kc">뒤로 들어온 시온에게 쓰러집니다.</span> <span class="kc">1초 뒤 주노도 쓰러집니다.</span></figcaption></figure>
+          <figure><img class="v-shot zoom" src="../assets/ef698e101b9bd1c9cc1da9da.webp" alt="라마트라 뒤 위쪽에서 본 3인칭. 방벽 앞의 적 넷과, 뒤쪽 지원가 곁의 시온" loading="lazy"><figcaption class="v-cap"><b>3인칭, 라마트라 뒤에서</b><span class="kc">라마트라가 방벽 앞에서 적 넷을 상대하는 사이,</span> <span class="kc">시온은 뒤쪽 지원가 곁에 붙었습니다.</span></figcaption></figure>
+          <figure><img class="v-shot zoom" src="../assets/c7ecc7a28ad48cdbf926d2cb.webp" alt="높은 곳에서 내려다본 장면. 정면의 적 넷, 라마트라, 등 뒤의 아나, 주노, 시온이 한 화면에 들어온다" loading="lazy"><figcaption class="v-cap"><b>스카이뷰</b><span class="kc">정면의 적 넷과 등 뒤의 시온,</span> <span class="kc">지원가 둘이 한 화면에 들어옵니다.</span></figcaption></figure>
+        </div>
+        <p class="v-note"><span class="kc">라마트라는 네메시스 형태로 막기를 켜고 있었습니다.</span> <span class="kc">막기는 정면 피해만 줄여 줘서,</span> <span class="kc">뒤를 보려고 시야를 돌리는 순간</span> <span class="kc">막지 않은 등을 넷에게 내줍니다.</span> <span class="kc">그래서 뒤를 믿고 감에 기대어 버틸 수밖에 없었고,</span> <span class="kc">4분 11초와 12초에 지원가 둘이,</span> <span class="kc">4분 20초에 라마트라가 쓰러졌습니다.</span></p>
+        <p class="v-note"><span class="kc">다른 플레이어 닉네임은 가리고 영웅 이름으로 표시했습니다.</span> <span class="kc">3인칭과 스카이뷰는 리플레이의 자유 시점에</span> <span class="kc">관전 오버레이를 켠 화면입니다.</span> <span class="kc">막기가 정면 피해만 줄인다는 설명은</span> <span class="kc"><a href="https://overwatch.blizzard.com/en-us/news/23875436/" target="_blank" rel="noopener">블리자드 라마트라 개발 이야기</a>에 있습니다.</span></p>
       </div>
       <details class="v-more"><summary>원문의 분류</summary><div class="in">
         <p>논리 초안(OW-05)⁠은 정보의 파악 방법을 넷으로 나눴습니다. ① 아군, 상대 조합(TAB으로 해결 가능) ② 아군 궁극기 현황(TAB으로 해결 가능) ③ 아군의 위치(1인칭 화면에 다 담기지 않아 화면을 계속 돌려야 하고, 교전이 급박하면 보이스로만 가능) ④ 아군의 피상황, 스킬 여부.</p>
