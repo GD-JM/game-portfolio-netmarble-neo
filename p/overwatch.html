@@ -227,30 +227,28 @@ img.zoom{cursor:zoom-in}
 .ow-info li.on b{color:var(--ink)}
 .ow-info li.on span:last-child{color:var(--ink-2)}
 .ow-info li.on .ow-cost{background:var(--pc);color:var(--on-pc);border:0}
-.ow-case{margin-top:34px;padding-top:28px;border-top:1px solid var(--line-soft)}
-.ow-case-h{margin:0 0 6px;font:800 20px/1.45 "Pretendard Variable",sans-serif;color:var(--ink)}
-.ow-case .v-sub{margin-bottom:18px}
-.ow-views{gap:14px 14px}
-.ow-views figure{margin:0}
-.ow-views .v-cap b{color:var(--ink-2);margin-right:6px}
-.ow-views video{display:block;height:auto;aspect-ratio:16/9;object-fit:cover;background:#111}
-.ow-sync-ctl{display:flex;align-items:center;gap:12px;margin:16px 0 0;font:700 13px/1 "Pretendard Variable",sans-serif;color:var(--ink-3)}
-.ow-sync-ctl[hidden]{display:none}
-.ow-sync-ctl input{flex:1;min-width:0;accent-color:var(--pc)}
-.ow-sync-ctl output{min-width:5.2em;text-align:right;font-variant-numeric:tabular-nums}
-.ow-sync-play{appearance:none;min-width:76px;padding:11px 16px;border:0;border-radius:999px;background:var(--pc);color:var(--on-pc);font:inherit;cursor:pointer}
-.ow-beats{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line-soft)}
-.ow-beats li{display:grid;grid-template-columns:84px minmax(0,1fr) minmax(0,1fr);gap:6px 16px;align-items:baseline;padding:10px 12px;border-bottom:1px solid var(--line-soft);border-left:3px solid transparent}
-.ow-beats li.on{border-left-color:var(--pc);background:color-mix(in srgb,var(--pc) 10%,transparent)}
-.ow-beats button{appearance:none;padding:4px 0;border:0;background:none;text-align:left;font:800 13.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink);cursor:pointer}
-.ow-beats li.on button{color:var(--accent)}
-.ow-beats p{margin:0;font-size:14px;line-height:1.6;color:var(--ink-2)}
-.ow-beats p b{margin-right:8px;font-size:12px;color:var(--ink-3)}
-.ow-sync .v-two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.ow-views video[tabindex]{cursor:zoom-in}
-.ow-views .big{grid-column:1/-1;order:-1}
-.ow-views .big video{cursor:zoom-out}
-@media (max-width:560px){.ow-sync .ow-views{gap:10px 8px}.ow-sync .v-cap b{display:block}.ow-beats li{grid-template-columns:minmax(0,1fr)}}
+/* 왕의 길 장면: 내 화면을 먼저 보여 주고 이유를 차례로 밝힌다 */
+.ow-case{margin:44px 0 0;padding:34px 0 0;border-top:1px solid var(--line-soft)}
+.ow-k{margin:0 0 8px;font:800 13px/1.5 "Pretendard Variable",sans-serif;color:var(--accent)}
+.ow-case-h{margin:0 0 10px;font-size:clamp(21px,2.5vw,28px);line-height:1.4}
+.ow-story .v-sub{margin:0}
+.ow-step{margin:44px 0 0}
+.ow-step h4{display:flex;gap:12px;align-items:baseline;margin:0 0 14px;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--ink)}
+.ow-no{flex:none;min-width:1.1em;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.ow-step figure{margin:0;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:var(--shadow)}
+.ow-step video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d1117}
+.ow-lines{display:grid;list-style:none;margin:0;padding:16px 20px 17px;color:#fff;font:700 18px/1.5 "Pretendard Variable",sans-serif}
+.ow-lines li{display:flex;gap:14px;align-items:baseline}
+.ow-lines b{flex:none;min-width:4.6em;font-weight:800;color:#ffab7d;font-variant-numeric:tabular-nums}
+.ow-story.on .ow-lines li{grid-area:1/1;visibility:hidden}
+.ow-story.on .ow-lines li.now{visibility:visible}
+.ow-after{max-width:42em;margin:16px 0 0;font-size:17px;line-height:1.75;color:var(--ink-2)}
+.ow-after a{color:var(--accent);font-weight:700}
+.ow-why{padding:24px 26px;border-left:4px solid var(--pc);background:var(--card)}
+.ow-why h4{margin:0 0 8px}
+.ow-why .ow-after{margin:0}
+.ow-story>.v-note{margin-top:34px}
+@media (max-width:560px){.ow-lines{padding:13px 15px 14px;font-size:15.5px}.ow-lines li{flex-direction:column;gap:2px}.ow-after{font-size:16px}.ow-why{padding:20px 18px}}
 
 /* 방향: 원인별 수단 */
 .ow-way{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0;padding-top:14px;border-top:2px solid var(--pc)}
@@ -498,26 +496,39 @@ img.zoom{cursor:zoom-in}
         <figure class="v-vis"><img class="v-shot zoom" src="../assets/203983044824b133deeb79ff.webp" alt="UI 제안서 6쪽. 정보 파악의 필요성에서 탱커 기피까지 다섯 단계로 이어지는 원인 분석">
           </figure>
       </div>
-      <div class="ow-case ow-sync" data-from="244" data-len="17">
-        <p class="ow-k">실제 장면, 왕의 길 4분 4초~21초</p>
-        <h3 class="ow-case-h"><span class="kc">내 화면에서는 버티는 게 맞았지만,</span> <span class="kc">등 뒤에서는 이미 무너지고 있었습니다</span></h3>
-        <p class="v-sub"><span class="kc">제가 라마트라로 플레이한 빠른 대전의 리플레이입니다.</span> <span class="kc">같은 17초를 네 시점에서 동시에 재생합니다.</span> <span class="kc">영상을 누르면 커집니다.</span></p>
-        <div class="v-two ow-views">
-          <figure><video class="v-shot" src="../assets/ow-kingsrow-ramattra.mp4" poster="../assets/ow-kingsrow-ramattra.webp" width="1280" height="720" muted playsinline controls preload="metadata" aria-label="라마트라 1인칭 영상. 방벽을 펴고 정면의 적 넷을 받다가 네메시스로 바꿔 버티고, 끝내 쓰러진다"></video><figcaption class="v-cap"><b>라마트라(나), 1인칭</b><span class="kc">앞의 적 넷만 보입니다</span></figcaption></figure>
-          <figure><video class="v-shot" src="../assets/ow-kingsrow-ana.mp4" poster="../assets/ow-kingsrow-ana.webp" width="1280" height="720" muted playsinline controls preload="metadata" aria-label="아나 1인칭 영상. 라마트라 쪽을 보며 치유하다가 옆에서 들어온 시온에게 쓰러진다"></video><figcaption class="v-cap"><b>아나, 1인칭</b><span class="kc">옆에서 들어온 시온에게 쓰러집니다</span></figcaption></figure>
-          <figure><video class="v-shot" src="../assets/ow-kingsrow-third.mp4" poster="../assets/ow-kingsrow-third.webp" width="1280" height="720" muted playsinline controls preload="metadata" aria-label="지원가 뒤에서 본 3인칭 영상. 앞에는 라마트라, 가까이에는 지원가와 시온이 보인다"></video><figcaption class="v-cap"><b>3인칭, 지원가 뒤에서</b><span class="kc">앞뒤가 함께 보입니다</span></figcaption></figure>
-          <figure><video class="v-shot" src="../assets/ow-kingsrow-sky.mp4" poster="../assets/ow-kingsrow-sky.webp" width="1280" height="720" muted playsinline controls preload="metadata" aria-label="위에서 내려다본 영상. 정면의 적 넷과 라마트라, 등 뒤의 지원가와 시온이 함께 보인다"></video><figcaption class="v-cap"><b>스카이뷰</b><span class="kc">전체가 한눈에 보입니다</span></figcaption></figure>
-        </div>
-        <div class="ow-sync-ctl" hidden><button type="button" class="ow-sync-play">재생</button><input type="range" min="0" max="17" step="0.05" value="0" aria-label="네 영상의 재생 위치(초)"><output>4분 4초</output></div>
-        <ol class="ow-beats" aria-label="시간순으로 본 내 화면과 등 뒤">
-          <li data-at="0"><button type="button">4분 4초</button><p><b>내 화면</b><span class="kc">앞으로 나가며</span> <span class="kc">정면의 적과 싸웁니다.</span></p><p><b>등 뒤</b><span class="kc">지원가 둘이 바로 뒤를 따르고,</span> <span class="kc">시온은 오른쪽 골목으로 돌아옵니다.</span></p></li>
-          <li data-at="5"><button type="button">4분 9초</button><p><b>내 화면</b><span class="kc">방벽을 펴고 적 넷의 공격을 받습니다.</span> <span class="kc">체력이 거의 가득해</span> <span class="kc">버틸 만합니다.</span></p><p><b>등 뒤</b><span class="kc">시온이 궁극기를 쓰며</span> <span class="kc">지원가에게 달려듭니다.</span> <span class="kc">아나의 체력이 절반으로 줄었습니다.</span></p></li>
-          <li data-at="7"><button type="button">4분 11초</button><p><b>내 화면</b><span class="kc">방벽이 아직 남아 있습니다.</span> <span class="kc">처치 기록이 떠도</span> <span class="kc">눈은 앞의 적에 묶여 있습니다.</span></p><p><b>등 뒤</b><span class="kc">아나와 주노가 잇따라 쓰러집니다.</span></p></li>
-          <li data-at="11"><button type="button">4분 15초</button><p><b>내 화면</b><span class="kc">방벽이 깨지자</span> <span class="kc">네메시스로 바꿔 더 버팁니다.</span></p><p><b>등 뒤</b><span class="kc">치유해 줄 지원가가 없습니다.</span></p></li>
-          <li data-at="16"><button type="button">4분 20초</button><p><b>내 화면</b><span class="kc">막기까지 켰지만</span> <span class="kc">라마트라도 쓰러집니다.</span></p><p><b>등 뒤</b><span class="kc">지원가 둘이 쓰러지고</span> <span class="kc">9초 뒤입니다.</span></p></li>
-        </ol>
-        <p class="v-note"><span class="kc">방벽은 앞만 가리고,</span> <span class="kc">네메시스의 막기도 정면 피해만 줄여 줍니다.</span> <span class="kc">뒤를 보려고 시야를 돌리면</span> <span class="kc">적 넷에게 등을 내주기 때문에,</span> <span class="kc">뒤를 믿고 감에 기대어 버틸 수밖에 없었습니다.</span></p>
-        <p class="v-note"><span class="kc">닉네임은 가렸고,</span> <span class="kc">스카이뷰에는 영웅 이름을 대신 적었습니다.</span> <span class="kc">3인칭과 스카이뷰는 리플레이의 자유 시점입니다.</span> <span class="kc">막기가 정면 피해만 줄인다는 설명은</span> <span class="kc"><a href="https://overwatch.blizzard.com/en-us/news/23875436/" target="_blank" rel="noopener">블리자드 라마트라 개발 이야기</a>에 있습니다.</span></p>
+      <div class="ow-case ow-story">
+        <p class="ow-k">실제 장면, 왕의 길 4분 4초~22초</p>
+        <h3 class="ow-case-h"><span class="kc">제 화면만 보면,</span> <span class="kc">버티는 게 맞았습니다</span></h3>
+        <p class="v-sub"><span class="kc">제가 라마트라로 플레이한 빠른 대전입니다.</span> <span class="kc">먼저 제 화면만 보여 드리고,</span> <span class="kc">왜 쓰러졌는지 차례로 밝히겠습니다.</span></p>
+        <section class="ow-step">
+          <h4><span class="ow-no">1</span><span><span class="kc">제 화면에서는</span> <span class="kc">적 넷을 막으며 버팁니다</span></span></h4>
+          <figure><video src="../assets/ow-kingsrow-1-ramattra.mp4" poster="../assets/ow-kingsrow-1-ramattra.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="라마트라 1인칭 영상. 방벽을 펴고 정면의 적 넷을 막다가 네메시스로 바꿔 버티고, 끝내 쓰러진다"></video>
+            <ol class="ow-lines" aria-label="라마트라 1인칭 영상의 시각별 설명"><li data-at="0"><b>4분 4초</b><span><span class="kc">앞으로 나가며</span> <span class="kc">정면의 적과 싸웁니다.</span></span></li><li data-at="5"><b>4분 9초</b><span><span class="kc">방벽을 펴고 적 넷을 막습니다.</span> <span class="kc">체력은 거의 가득합니다.</span></span></li><li data-at="9.3"><b>4분 13초</b><span><span class="kc">방벽이 깨집니다.</span> <span class="kc">네메시스로 바꿔 더 버팁니다.</span></span></li><li data-at="16.4"><b>4분 20초</b><span><span class="kc">쓰러졌습니다.</span></span></li></ol></figure>
+          <p class="ow-after"><span class="kc">방벽도 체력도 남아 있어서 더 버텨도 된다고 봤습니다.</span> <span class="kc">그런데 방벽이 깨지자 체력이 그대로 깎였고,</span> <span class="kc">치유는 오지 않았습니다.</span> <span class="kc">이 화면만 봐서는 이유를 알아채기 어렵습니다.</span></p>
+        </section>
+        <section class="ow-step ow-why">
+          <h4><span class="ow-no">2</span><span><span class="kc">뒤를 돌아볼 수도 없었습니다</span></span></h4>
+          <p class="ow-after"><span class="kc">방벽은 앞만 가리고,</span> <span class="kc">네메시스의 막기도 정면 피해만 줄여 줍니다.</span> <span class="kc">뒤를 보려고 시야를 돌리면</span> <span class="kc">적 넷에게 등을 내주게 됩니다.</span> <span class="kc">그래서 뒤는 아군이 지켜 주리라 믿고,</span> <span class="kc">감에 기대어 버텼습니다.</span></p>
+        </section>
+        <section class="ow-step">
+          <h4><span class="ow-no">3</span><span><span class="kc">같은 시간,</span> <span class="kc">뒤에 있던 아나의 화면입니다</span></span></h4>
+          <figure><video src="../assets/ow-kingsrow-2-ana.mp4" poster="../assets/ow-kingsrow-2-ana.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="아나 1인칭 영상. 라마트라 뒤에서 싸우다가 4분 11초에 시온에게 쓰러진다"></video>
+            <ol class="ow-lines" aria-label="아나 1인칭 영상의 시각별 설명"><li data-at="0"><b>4분 5초</b><span><span class="kc">아나는 라마트라 뒤에서</span> <span class="kc">함께 싸우고 있습니다.</span></span></li><li data-at="4"><b>4분 9초</b><span><span class="kc">공격을 받아</span> <span class="kc">체력이 절반으로 줄어듭니다.</span></span></li><li data-at="6"><b>4분 11초</b><span><span class="kc">시온에게 쓰러집니다.</span> <span class="kc">곧바로 주노도 쓰러집니다.</span></span></li></ol></figure>
+          <p class="ow-after"><span class="kc">제가 방벽을 펴고 2초 뒤,</span> <span class="kc">저를 치유해 줄 지원가 둘이 모두 쓰러졌습니다.</span></p>
+        </section>
+        <section class="ow-step">
+          <h4><span class="ow-no">4</span><span><span class="kc">지원가 뒤에서 보면</span> <span class="kc">앞과 뒤가 함께 보입니다</span></span></h4>
+          <figure><video src="../assets/ow-kingsrow-3-third.mp4" poster="../assets/ow-kingsrow-3-third.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="아나 뒤에서 본 3인칭 영상. 멀리 문 앞에서는 라마트라가 버티고, 가까이에서는 시온이 날아들어 지원가를 쓰러뜨린다"></video>
+            <ol class="ow-lines" aria-label="3인칭 영상의 시각별 설명"><li data-at="0"><b>4분 6초</b><span><span class="kc">문 앞에 라마트라,</span> <span class="kc">그 뒤에 아나가 있습니다.</span></span></li><li data-at="3.8"><b>4분 10초</b><span><span class="kc">오른쪽에서</span> <span class="kc">시온이 날아듭니다.</span></span></li><li data-at="5.1"><b>4분 11초</b><span><span class="kc">아나와 주노가 쓰러집니다.</span> <span class="kc">라마트라는 여전히 앞을 막고 있습니다.</span></span></li></ol></figure>
+          <p class="ow-after"><span class="kc">라마트라의 바로 등 뒤에서 벌어진 일입니다.</span></p>
+        </section>
+        <section class="ow-step">
+          <h4><span class="ow-no">5</span><span><span class="kc">위에서 보면</span> <span class="kc">이유가 한눈에 보입니다</span></span></h4>
+          <figure><video src="../assets/ow-kingsrow-4-sky.mp4" poster="../assets/ow-kingsrow-4-sky.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="위에서 내려다본 영상. 라마트라가 앞에서 적 넷을 막는 동안 시온이 오른쪽 골목으로 돌아 들어와 아나와 주노를 쓰러뜨린다"></video>
+            <ol class="ow-lines" aria-label="스카이뷰 영상의 시각별 설명"><li data-at="0"><b>4분 4초</b><span><span class="kc">시온이 오른쪽 골목으로</span> <span class="kc">돌아 들어옵니다.</span></span></li><li data-at="5"><b>4분 9초</b><span><span class="kc">라마트라가 앞을 막는 사이,</span> <span class="kc">시온이 등 뒤로 파고듭니다.</span></span></li><li data-at="7"><b>4분 11초</b><span><span class="kc">아나와 주노가 쓰러집니다.</span></span></li><li data-at="9.3"><b>4분 13초</b><span><span class="kc">라마트라는 치유 없이</span> <span class="kc">혼자 버팁니다.</span></span></li><li data-at="16.4"><b>4분 20초</b><span><span class="kc">지원가 둘이 쓰러지고 9초 뒤,</span> <span class="kc">라마트라도 쓰러집니다.</span></span></li></ol></figure>
+          <p class="ow-after"><span class="kc">버틸지 빠질지는 등 뒤에 달려 있었는데,</span> <span class="kc">그 소식은 화면 구석의</span> <span class="kc">짧은 처치 기록으로 지나갔습니다.</span> <span class="kc">아군의 위치가 보였다면,</span> <span class="kc">물러날 때를 더 일찍 정할 수 있었을 것입니다.</span> <span class="kc">그래서 앞을 본 채로 아군을 읽는</span> <span class="kc"><a href="#ow-ui">미니맵과 파티 상태창</a>을 제안했습니다.</span></p>
+        </section>
+        <p class="v-note"><span class="kc">닉네임은 가리고 그 자리에 영웅 이름을 적었습니다.</span> <span class="kc">3인칭과 스카이뷰는 리플레이의 자유 시점입니다.</span> <span class="kc">막기가 정면 피해만 줄인다는 설명은</span> <span class="kc"><a href="https://overwatch.blizzard.com/en-us/news/23875436/" target="_blank" rel="noopener">블리자드 라마트라 개발 이야기</a>에 있습니다.</span></p>
       </div>
       <details class="v-more"><summary>원문의 분류</summary><div class="in">
         <p>논리 초안(OW-05)⁠은 정보의 파악 방법을 넷으로 나눴습니다. ① 아군, 상대 조합(TAB으로 해결 가능) ② 아군 궁극기 현황(TAB으로 해결 가능) ③ 아군의 위치(1인칭 화면에 다 담기지 않아 화면을 계속 돌려야 하고, 교전이 급박하면 보이스로만 가능) ④ 아군의 피상황, 스킬 여부.</p>
@@ -791,34 +802,36 @@ img.zoom{cursor:zoom-in}
   var stage=q('.ow-ba-stage'), rng=q('.ow-ba-ctl input');
   if(stage&&rng) rng.addEventListener('input',function(){stage.style.setProperty('--cut',rng.value+'%');});
 
-  /* 왕의 길 네 시점: 영상 넷을 한 시계로 재생한다. 스크립트가 없으면 영상마다 기본 조작 막대가 남는다 */
-  var sync=q('.ow-sync');
-  if(sync){
-    var vs=qa('video',sync), ctl=q('.ow-sync-ctl',sync), pb=q('.ow-sync-play',sync), sl=q('input',ctl), out=q('output',ctl), beats=qa('.ow-beats li',sync);
-    var from=+sync.getAttribute('data-from'), len=+sync.getAttribute('data-len'), m=vs[0], on=false, held=false, seen=false, last=0, again=null;
-    var show=function(s){
-      var c=Math.floor(from+s+.01); sl.value=s; out.textContent=Math.floor(c/60)+'분 '+(c%60)+'초';
-      beats.forEach(function(b,i){var nx=beats[i+1]; b.classList.toggle('on',s+.01>=+b.getAttribute('data-at')&&(!nx||s+.01<+nx.getAttribute('data-at')));});
-    };
-    var seek=function(s){clearTimeout(again); vs.forEach(function(v){v.currentTime=s;}); show(s);};
-    var stop=function(){on=false; clearTimeout(again); vs.forEach(function(v){v.pause();}); pb.textContent='재생';};
-    var tick=function(now){
-      if(!on) return;
-      if(m.ended||m.currentTime>=len-.05){show(len); vs.forEach(function(v){v.pause();}); again=setTimeout(function(){if(on){seek(0); go();}},1800); return;}
-      if(now-last>400){last=now; vs.forEach(function(v){if(v!==m&&v.readyState>2&&Math.abs(v.currentTime-m.currentTime)>.1) v.currentTime=m.currentTime;});}
-      show(m.currentTime); requestAnimationFrame(tick);
-    };
-    var go=function(){on=true; pb.textContent='멈춤'; vs.forEach(function(v){var p=v.play(); if(p&&p.catch) p.catch(function(){});}); requestAnimationFrame(tick);};
-    vs.forEach(function(v){
-      v.controls=false; v.muted=true; v.tabIndex=0; v.title='누르면 크게 봅니다';
-      var big=function(){var f=v.closest('figure'), was=f.classList.contains('big'); vs.forEach(function(x){x.closest('figure').classList.remove('big');}); if(!was) f.classList.add('big');};
-      v.addEventListener('click',big); v.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault(); big();}});
+  /* 왕의 길 장면: 화면 가운데에 가장 가까운 영상 하나만 재생하고, 그 시각의 설명 한 줄을 보인다. 스크립트가 없으면 설명이 모두 보인다 */
+  var story=q('.ow-story');
+  if(story){
+    story.classList.add('on');
+    var sv=qa('.ow-step video',story).map(function(v){
+      var o={v:v,held:false,mine:false,auto:false}, li=qa('.ow-lines li',v.closest('figure'));
+      var line=function(){var n=0; li.forEach(function(x,i){if(v.currentTime+.05>=+x.getAttribute('data-at')) n=i;}); li.forEach(function(x,i){x.classList.toggle('now',i===n);});};
+      v.muted=true; line(); ['timeupdate','seeking','seeked'].forEach(function(e){v.addEventListener(e,line);});
+      v.addEventListener('pause',function(){if(!o.auto) o.held=true; o.auto=false; o.mine=false;});
+      v.addEventListener('play',function(){if(!o.auto) o.mine=true; o.auto=false; o.held=false;});
+      return o;
     });
-    ctl.hidden=false; show(0);
-    pb.addEventListener('click',function(){if(on){held=true; stop();}else{held=false; if(m.currentTime>=len-.1) seek(0); go();}});
-    sl.addEventListener('input',function(){seek(+sl.value);});
-    beats.forEach(function(b){q('button',b).addEventListener('click',function(){seek(+b.getAttribute('data-at')); if(!on){held=false; go();}});});
-    if('IntersectionObserver' in window&&!still) new IntersectionObserver(function(es){seen=es[0].isIntersecting; if(seen){if(!on&&!held) go();}else if(on) stop();},{threshold:.15}).observe(sync);
+    var rest=function(o){if(!o.v.paused){o.auto=true; o.v.pause();}};
+    var pick=function(){
+      var best=null, near=1e9, mine=false;
+      sv.forEach(function(o){
+        var r=o.v.getBoundingClientRect(), seen=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height, d=Math.abs((r.top+r.bottom)/2-innerHeight/2);
+        if(seen<.15) rest(o);
+        if(!seen){o.held=o.mine=false; if(o.v.currentTime) o.v.currentTime=0;}
+        if(o.mine&&!o.v.paused&&seen>=.15) mine=true;
+        if(seen>=.5&&d<near){near=d; best=o;}
+      });
+      if(mine||!best) return;
+      sv.forEach(function(o){if(o!==best) rest(o);});
+      if(best.v.paused&&!best.held){best.auto=true; var p=best.v.play(); if(p&&p.catch) p.catch(function(){best.auto=false;});}
+    };
+    if(!still){
+      var due=false, soon=function(){if(!due){due=true; requestAnimationFrame(function(){due=false; pick();});}};
+      addEventListener('scroll',soon,{passive:true}); addEventListener('resize',soon); addEventListener('load',soon); soon();
+    }
   }
 
   /* 3. 룩 SHIFT → E → SHIFT */
