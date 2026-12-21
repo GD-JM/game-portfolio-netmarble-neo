@@ -235,13 +235,13 @@ img.zoom{cursor:zoom-in}
 .ow-step{margin:44px 0 0}
 .ow-step h4{display:flex;gap:12px;align-items:baseline;margin:0 0 14px;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--ink)}
 .ow-no{flex:none;min-width:1.1em;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-.ow-step figure{margin:0;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:var(--shadow)}
-.ow-step video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d1117}
+.ow-step figure,.ow-sig-vid{margin:0;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:var(--shadow)}
+.ow-step video,.ow-sig-vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d1117}
 .ow-lines{display:grid;list-style:none;margin:0;padding:16px 20px 17px;color:#fff;font:700 18px/1.5 "Pretendard Variable",sans-serif}
 .ow-lines li{display:flex;gap:14px;align-items:baseline}
 .ow-lines b{flex:none;min-width:4.6em;font-weight:800;color:#ffab7d;font-variant-numeric:tabular-nums}
-.ow-story.on .ow-lines li{grid-area:1/1;visibility:hidden}
-.ow-story.on .ow-lines li.now{visibility:visible}
+.ow-story.on .ow-lines li,.ow-sig.on .ow-lines li{grid-area:1/1;visibility:hidden}
+.ow-story.on .ow-lines li.now,.ow-sig.on .ow-lines li.now{visibility:visible}
 .ow-after{max-width:42em;margin:16px 0 0;font-size:17px;line-height:1.75;color:var(--ink-2)}
 .ow-after a{color:var(--accent);font-weight:700}
 .ow-why{padding:24px 26px;border-left:4px solid var(--pc);background:var(--card)}
@@ -258,6 +258,63 @@ img.zoom{cursor:zoom-in}
 @media (max-width:560px){.ow-lines{padding:13px 15px 14px;font-size:15.5px}.ow-lines li{flex-direction:column;gap:2px}.ow-after{font-size:16px}.ow-why{padding:20px 18px}
 .ow-cut{grid-template-columns:minmax(0,1fr)}.ow-cut li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;padding:12px 15px;border-left:0;border-top:1px solid rgba(255,255,255,.13)}.ow-cut li:first-child{border-top:0}.ow-cut p{margin:0;font-size:15.5px}}
 /* 왕의 길 장면 끝 */
+/* 힐 신호 시작: 앞을 본 채 힐 상태를 읽는 표식(2026년 12월 추가 설계). 영상과 설명 한 줄은 왕의 길 장면 규칙을 같이 쓴다 */
+.ow-sig{scroll-margin-top:76px;container:ow-sig/inline-size}
+.ow-sig>.v-sub{margin:0 0 26px}
+.ow-defs{position:absolute;width:0;height:0;overflow:hidden}
+.ow-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ow-hp{display:inline-flex;gap:12px;flex:none;align-self:center;margin-left:auto;padding-left:12px;font:700 13px/1 "Pretendard Variable",sans-serif;color:#c9d1dd}
+.ow-hp i{display:inline-flex;align-items:center;gap:6px;font-style:normal}
+.ow-hp svg{width:20px;height:20px}
+.ow-sig-h{margin:46px 0 8px;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--ink)}
+.ow-sig-p{max-width:44em;margin:0 0 18px;font-size:16px;line-height:1.75;color:var(--ink-2)}
+.ow-key{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+.ow-key th,.ow-key td{padding:12px 16px 12px 0;border-top:1px solid var(--line-soft);text-align:left;vertical-align:middle;font-weight:400}
+.ow-key thead th{padding-top:0;border-top:0;font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3)}
+.ow-key td{color:var(--ink-2)}
+.ow-key td[data-k="언제"]{width:24%}
+.ow-key td[data-k="표식"]{width:29%}
+.ow-key td[data-k="선택"]{width:19%}
+.ow-key .st{display:flex;align-items:center;gap:14px}
+.ow-key .nm{font-weight:800;font-size:16px;color:var(--ink);white-space:nowrap}
+.ow-mk{display:grid;grid-template-columns:76px 22px;align-items:center;gap:8px;flex:none;padding:6px 10px 6px 4px;border-radius:10px;background:#121822}
+.ow-mk .eg{display:flex;justify-content:center}
+.ow-mk .eg svg{width:40px;height:40px;overflow:visible}
+.ow-mk .eg svg+svg{margin-left:-6px}
+.ow-mk .bx{display:flex;flex-direction:column;gap:3px}
+.ow-mk .bx svg{display:block;width:22px;height:22px}
+.ow-mk[role="button"]{cursor:pointer}
+.ow-mk[role="button"]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ow-mk g{transform-box:view-box}
+.ow-mk .hl,.ow-mk .hr{transform-origin:30px 42px}
+.ow-mk .hl{transform:translate(-4.8px,0) rotate(-16deg)}
+.ow-mk .hr{transform:translate(4.8px,0) rotate(16deg)}
+@keyframes ow-bob{25%,75%{transform:translateY(-7px)}50%{transform:none}}
+@keyframes ow-drop{from{transform:translateY(-10px);opacity:0}}
+@keyframes ow-spl{from{transform:none}}
+@keyframes ow-fill{from{opacity:0}}
+.ow-key tr.play .a-bob{animation:ow-bob .8s ease-in-out var(--d,0s) both}
+.ow-key tr.play .a-drop{animation:ow-drop .3s ease-out var(--d,0s) both}
+.ow-key tr.play .hl,.ow-key tr.play .hr{animation:ow-spl .3s ease-out calc(var(--d,0s) + .12s) both}
+.ow-key tr.play .a-fill{animation:ow-fill .8s ease-in-out calc(var(--d,0s) + .3s) both}
+.ow-rules{list-style:none;margin:0;padding:0;counter-reset:r}
+.ow-rules li{counter-increment:r;position:relative;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:2px 28px;padding:14px 0 15px 30px;border-top:1px solid var(--line-soft);font-size:15px;line-height:1.7;color:var(--ink-2)}
+.ow-rules li::before{content:counter(r);position:absolute;left:0;top:14px;font:800 15px/1.6 "Pretendard Variable",sans-serif;color:var(--accent)}
+.ow-rules b{font-size:16px;line-height:1.6;color:var(--ink)}
+.ow-rules a,.ow-sig .v-note a,.ow-sig-qa a{color:var(--accent);font-weight:700}
+.ow-sig>.v-note{margin-top:22px}
+.ow-mar{margin:64px 0 22px;padding:36px 0 0;border-top:1px solid var(--line-soft)}
+.ow-mar .v-sub{margin:0}
+@container ow-sig (max-width:640px){.ow-rules li{grid-template-columns:minmax(0,1fr)}}
+@container ow-sig (max-width:799px){.ow-key thead{display:none}
+.ow-key,.ow-key tbody,.ow-key tr,.ow-key th,.ow-key td{display:block;width:auto}
+.ow-key tr{padding:14px 0 12px;border-top:1px solid var(--line-soft)}
+.ow-key th,.ow-key td{padding:0;border:0}
+.ow-key tbody th{margin:0 0 8px}
+.ow-key td,.ow-key td[data-k]{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;width:auto;margin:3px 0 0;font-size:14.5px}
+.ow-key td::before{content:attr(data-k);font-weight:800;font-size:12.5px;line-height:1.9;color:var(--ink-3)}}
+@media (max-width:560px){.ow-hp{margin:6px 0 0;padding:0}}
+/* 힐 신호 끝 */
 
 /* 방향: 원인별 수단 */
 .ow-way{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0;padding-top:14px;border-top:2px solid var(--pc)}
@@ -549,7 +606,7 @@ img.zoom{cursor:zoom-in}
         </section>
         <div class="ow-end">
           <p class="ow-claim"><span class="kc"><span class="kc">뒤의 상황을 알 수 없다는 것이</span> <span class="kc">탱커의 한계이고,</span></span> <span class="kc"><span class="kc">그 답답함이</span> <span class="kc">탱커 기피로 이어진다고 봤습니다.</span></span></p>
-          <p class="ow-after"><span class="kc"><span class="kc">그래서 힐러가 어디 있는지는</span> <span class="kc"><a href="#ow-ui">미니맵</a>으로,</span></span> <span class="kc"><span class="kc">공격받고 있는지는</span> <span class="kc"><a href="#ow-ui">파티 상태창</a>으로</span></span> <span class="kc">앞을 본 채 알 수 있게 하자고 제안했습니다.</span> <span class="kc"><span class="kc">파티 상태창에서는</span> <span class="kc">아군이 맞으면 초상화가 붉게 깜빡입니다.</span></span> <span class="kc"><span class="kc">아나가 처음 맞은 건</span> <span class="kc">제가 방벽을 편 4분 9초였으니,</span></span> <span class="kc"><span class="kc">그 표시를 봤다면</span> <span class="kc">네메시스로 버티지 않고 물러날 수 있었을 것입니다.</span></span></p>
+          <p class="ow-after"><span class="kc"><span class="kc">그래서 지금 힐을 받을 수 있는지를</span> <span class="kc">앞을 본 채 알려 주는 <a href="#ow-signal">힐 신호</a>를 설계했습니다.</span></span> <span class="kc"><span class="kc">이 장면에 얹으면</span> <span class="kc">4분 8초와 9초에 힐러가 맞는다는 붉은 십자가,</span> <span class="kc">4분 11초에는 힐을 줄 사람이 없다는 신호가 뜹니다.</span></span> <span class="kc"><span class="kc">방벽이 깨지기 2초 전이니,</span> <span class="kc">네메시스로 버티지 않고 방벽을 편 채 물러날 수 있었을 것입니다.</span></span> <span class="kc"><span class="kc">힐러가 어디 있는지는 <a href="#ow-ui">미니맵</a>으로,</span> <span class="kc">누가 맞는지는 <a href="#ow-ui">파티 상태창</a>으로 확인합니다.</span></span></p>
         </div>
         <p class="v-note"><span class="kc">닉네임은 가리고 그 자리에 영웅 이름을 적었습니다.</span> <span class="kc">3인칭과 스카이뷰는 리플레이의 자유 시점입니다.</span> <span class="kc">막기가 정면 피해만 줄인다는 설명은</span> <span class="kc"><a href="https://overwatch.blizzard.com/en-us/news/23875436/" target="_blank" rel="noopener">블리자드 라마트라 개발 이야기</a>에 있습니다.</span></p>
       </div>
@@ -612,9 +669,48 @@ img.zoom{cursor:zoom-in}
       </ol><p><span class="kc">2022년 말의 다른 상황은 <a href="https://overwatch.blizzard.com/en-us/news/23875435/" target="_blank" rel="noopener">시즌 1 개발자 블로그</a>에서 다뤘습니다.</span> <span class="kc"><span class="kc">공식 기록은 문제의 반복을 보여 주는 근거이며,</span> <span class="kc">정보 부담과 역할 집중을 원인으로 연결한 부분은 제 분석입니다.</span></span></p></div></details>
     </section>
 
-    <section class="v-beat" id="ow-ui" data-step="해법 ①" data-short="정보 부족에: 미니맵, 파티 상태창">
-      <h2><span class="kc">미니맵과 파티 상태창을 얹어,</span> <span class="kc"><em>앞을 본 채로</em> 아군을 읽게 합니다</span></h2>
-      <p class="v-sub"><span class="kc"><span class="kc">미니맵은 아군 위치를,</span> <span class="kc">파티 상태창은 피격과 궁극기 준비를 전달합니다.</span></span> <span class="kc"><span class="kc">시야를 돌리지 않고도</span> <span class="kc">지금 힐을 받을 수 있는 상황인지</span> <span class="kc">판단하게 하려는 제안입니다.</span></span> <span class="kc">원본 전투 화면에 UI를 얹은 합성 시안입니다.</span></p>
+    <section class="v-beat" id="ow-ui" data-step="해법 ①" data-short="정보 부족에: 힐 신호, 미니맵, 파티 상태창">
+      <h2><span class="kc">힐 신호와 미니맵, 파티 상태창으로,</span> <span class="kc"><em>앞을 본 채로</em> 아군을 읽게 합니다</span></h2>
+      <p class="v-sub"><span class="kc"><span class="kc">힐 신호는 지금 힐을 받을 수 있는지를,</span> <span class="kc">미니맵은 아군 위치를,</span> <span class="kc">파티 상태창은 피격과 궁극기 준비를 전달합니다.</span></span> <span class="kc"><span class="kc">시야를 돌리지 않고도</span> <span class="kc">버틸지 빠질지 판단하게 하려는 제안입니다.</span></span></p>
+      <div class="ow-sig" id="ow-signal">
+        <svg class="ow-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><path id="ow-x1" d="M22.4 12h15.2v10.4H48v15.2H37.6V48H22.4V37.6H12V22.4h10.4z"/><path id="ow-x2" d="M24.9 15h10.2v9.9H45v10.2h-9.9V45H24.9v-9.9H15V24.9h9.9z"/><path id="ow-x3" d="M28.1 22.2h3.8v5.9h5.9v3.8h-5.9v5.9h-3.8v-5.9h-5.9v-3.8h5.9z"/><path id="ow-x4" d="M27.4 18.3h5.2v9.1h9.1v5.2h-9.1v9.1h-5.2v-9.1h-9.1v-5.2h9.1z"/><path id="ow-x5" d="M28.35 22.5h3.3v5.85h5.85v3.3h-5.85v5.85h-3.3v-5.85h-5.85v-3.3h5.85z"/><clipPath id="ow-cl"><path d="M0 0H33V21L26.4 28.2L33.6 33L28.2 40.2V60H0Z"/></clipPath><clipPath id="ow-cr"><path d="M33 0H60V60H28.2V40.2L33.6 33L26.4 28.2L33 21Z"/></clipPath><symbol id="ow-b-ok" viewBox="0 0 30 30"><rect x="3" y="3" width="24" height="24" rx="3" fill="#eef2f8"/><path d="M15 8v14M8 15h14" stroke="#0c1018" stroke-width="4"/></symbol><symbol id="ow-b-heal" viewBox="0 0 30 30"><rect x="3" y="3" width="24" height="24" rx="3" fill="#ffd64d"/><path d="M15 8v14M8 15h14" stroke="#0c1018" stroke-width="4"/></symbol><symbol id="ow-b-hit" viewBox="0 0 30 30"><rect x="3" y="3" width="24" height="24" rx="3" fill="#ec3454"/><path d="M15 8v14M8 15h14" stroke="#fff" stroke-width="4"/></symbol><symbol id="ow-b-off" viewBox="0 0 30 30"><rect x="4" y="4" width="22" height="22" rx="3" fill="#0c1018" stroke="#ffd64d" stroke-width="2.5"/><path d="M15 9v12M9 15h12" stroke="#ffd64d" stroke-width="2"/></symbol><symbol id="ow-b-down" viewBox="0 0 30 30"><rect x="3" y="3" width="24" height="24" rx="3" fill="#3a404c"/><path d="M9 9l12 12M21 9L9 21" stroke="#a0a8b6" stroke-width="3.5" stroke-linecap="round"/></symbol></defs></svg>
+        <p class="ow-k">2026년 12월 추가 설계</p>
+        <h3 class="ow-case-h"><span class="kc">앞을 본 채로,</span> <span class="kc">힐 상태를 읽는 신호</span></h3>
+        <p class="v-sub"><span class="kc"><span class="kc">노란 십자는 지금도</span> <span class="kc">“힐을 받는 중”이라는 뜻입니다.</span></span> <span class="kc"><span class="kc">같은 십자가</span> <span class="kc">힐이 왜 끊겼는지까지 말하게 했습니다.</span></span> <span class="kc"><span class="kc">조준하면서 느끼는 가장자리 십자,</span> <span class="kc">흘끗 보는 체력 옆 칸,</span> <span class="kc">누가 어디 있는지 확인하는 파티 상태창과 미니맵,</span> <span class="kc">세 겹으로 알립니다.</span></span></p>
+        <figure class="ow-sig-vid"><video src="../assets/ow-kingsrow-5-signal.mp4" poster="../assets/ow-kingsrow-5-signal.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="왕의 길 라마트라 1인칭 화면에 힐 신호를 얹은 합성 영상. 4분 8초와 9초에 힐러가 맞는다는 붉은 십자가, 4분 11초에 힐을 줄 사람이 없다는 갈라진 십자 둘이 화면 가장자리에 뜬다. 실제 속도로 한 번, 절반 속도로 한 번 보여 준다"></video>
+          <ol class="ow-lines" aria-label="힐 신호 영상의 시각별 설명"><li data-at="0"><b>실제 속도</b><span><span class="kc"><span class="kc">조준점 둘레는 비워 두고,</span> <span class="kc">가장자리 십자는 세 번만 뜹니다.</span></span></span></li><li data-at="8.8"><b>4분 6초</b><span><span class="kc">절반 속도로 다시 봅니다.</span> <span class="kc"><span class="kc">힐러 둘 다 힐을 줄 수 있어,</span> <span class="kc">아무것도 뜨지 않습니다.</span></span></span><span class="ow-hp" role="img" aria-label="체력 옆 칸: 아나 힐 가능, 주노 힐 가능"><i><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg>아나</i><i><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg>주노</i></span></li><li data-at="10.1"><b>4분 6초</b><span><span class="kc">아나의 시야가 잠깐 막힙니다.</span> <span class="kc"><span class="kc">주노가 있으니 가장자리는 조용하고,</span> <span class="kc">아나 칸만 테두리로 바뀝니다.</span></span></span><span class="ow-hp" role="img" aria-label="체력 옆 칸: 아나 닿지 않음, 주노 힐 가능"><i><svg viewBox="0 0 30 30"><use href="#ow-b-off"/></svg>아나</i><i><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg>주노</i></span></li><li data-at="11.0"><b>4분 7초</b><span><span class="kc"><span class="kc">시야가 트이자</span> <span class="kc">아나 칸도 돌아옵니다.</span></span></span><span class="ow-hp" role="img" aria-label="체력 옆 칸: 아나 힐 가능, 주노 힐 가능"><i><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg>아나</i><i><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg>주노</i></span></li><li data-at="13.3"><b>4분 8초</b><span><span class="kc">주노가 맞습니다.</span> <span class="kc"><span class="kc">오른쪽 뒤에 붉은 십자가 뜨고,</span> <span class="kc">제자리에서 두 번 튑니다.</span></span></span><span class="ow-hp" role="img" aria-label="체력 옆 칸: 아나 힐 가능, 주노 맞는 중"><i><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg>아나</i><i><svg viewBox="0 0 30 30"><use href="#ow-b-hit"/></svg>주노</i></span></li><li data-at="14.9"><b>4분 9초</b><span><span class="kc"><span class="kc">방벽을 펴자마자</span> <span class="kc">아나도 맞습니다.</span></span> <span class="kc"><span class="kc">바로 뒤에 붉은 십자가 뜨고,</span> <span class="kc">칸 둘이 모두 붉습니다.</span></span> <span class="kc">버틸지 빠질지 정할 수 있는 순간입니다.</span></span><span class="ow-hp" role="img" aria-label="체력 옆 칸: 아나 맞는 중, 주노 맞는 중"><i><svg viewBox="0 0 30 30"><use href="#ow-b-hit"/></svg>아나</i><i><svg viewBox="0 0 30 30"><use href="#ow-b-hit"/></svg>주노</i></span></li><li data-at="19.3"><b>4분 11초</b><span><span class="kc"><span class="kc">아나와 주노가 쓰러져</span> <span class="kc">힐을 줄 사람이 없습니다.</span></span> <span class="kc"><span class="kc">갈라진 십자 둘과 낮은 소리가 뜨고,</span> <span class="kc">칸 둘은 꺼진 채 남습니다.</span></span></span><span class="ow-hp" role="img" aria-label="체력 옆 칸: 아나 쓰러짐, 주노 쓰러짐"><i><svg viewBox="0 0 30 30"><use href="#ow-b-down"/></svg>아나</i><i><svg viewBox="0 0 30 30"><use href="#ow-b-down"/></svg>주노</i></span></li><li data-at="23.34"><b>4분 13초</b><span><span class="kc">방벽이 깨집니다.</span> <span class="kc"><span class="kc">첫 신호부터 5초,</span> <span class="kc">힐 없음 신호부터 2초 뒤입니다.</span></span></span><span class="ow-hp" role="img" aria-label="체력 옆 칸: 아나 쓰러짐, 주노 쓰러짐"><i><svg viewBox="0 0 30 30"><use href="#ow-b-down"/></svg>아나</i><i><svg viewBox="0 0 30 30"><use href="#ow-b-down"/></svg>주노</i></span></li></ol></figure>
+        <p class="v-cap"><span class="kc">앞 9초는 실제 속도, 뒤 18초는 절반 속도입니다.</span> <span class="kc"><span class="kc">왕의 길 라마트라 화면에</span> <span class="kc">신호를 얹은 합성 시안입니다.</span></span></p>
+        <h4 class="ow-sig-h"><span class="kc">상황별 표식</span></h4>
+        <p class="ow-sig-p"><span class="kc"><span class="kc">가장자리 십자의 모양은 끊긴 이유를,</span> <span class="kc">자리는 힐러가 있는 방향을,</span> <span class="kc">움직임의 세기는 급한 정도를 말합니다.</span></span> <span class="kc"><span class="kc">힐러가 바로 뒤에 있으면 화면 아래 가운데에,</span> <span class="kc">오른쪽 뒤에 있으면 오른쪽 아래에 뜹니다.</span></span> <span class="kc"><span class="kc">체력 옆 칸은</span> <span class="kc">지금 하나인 십자 칸을 힐러 수만큼 늘린 것입니다.</span></span></p>
+        <table class="ow-key" role="table">
+          <caption class="ow-sr">상황마다 뜨는 표식과 움직임, 탱커가 고를 수 있는 것</caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">상황과 표식</th><th scope="col" role="columnheader">언제</th><th scope="col" role="columnheader">표식과 움직임</th><th scope="col" role="columnheader">탱커가 고를 것</th></tr></thead>
+          <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader"><span class="st"><span class="ow-mk" data-name="힐 가능" aria-hidden="true"><span class="eg"></span><span class="bx"><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg></span></span><span class="nm">힐 가능</span></span></th><td role="cell" data-k="언제"><span><span class="kc"><span class="kc">힐러가 살아 있고,</span> <span class="kc">사거리 안에서 시야가 닿고,</span> <span class="kc">기절 같은 상태가 아닐 때</span></span></span></td><td role="cell" data-k="표식"><span><span class="kc">가장자리에는 아무것도 띄우지 않습니다.</span> <span class="kc"><span class="kc">힐을 받으면</span> <span class="kc">지금처럼 칸이 노래집니다.</span></span></span></td><td role="cell" data-k="선택"><span><span class="kc">지금처럼 싸웁니다.</span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><span class="st"><span class="ow-mk" data-name="맞는 중" aria-hidden="true"><span class="eg"><svg viewBox="0 0 60 60"><g class="a-bob"><use href="#ow-x1" fill="#0c1018"/><use href="#ow-x2" fill="#ec3454"/><use href="#ow-x3" fill="#fff"/></g></svg></span><span class="bx"><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg><svg viewBox="0 0 30 30"><use href="#ow-b-hit"/></svg></span></span><span class="nm">맞는 중</span></span></th><td role="cell" data-k="언제"><span><span class="kc"><span class="kc">힐러가 1초 안에</span> <span class="kc">체력의 30% 넘게 잃을 때</span></span></span></td><td role="cell" data-k="표식"><span><span class="kc"><span class="kc">붉은 십자가 제자리에서</span> <span class="kc">위아래로 두 번 튑니다.</span></span></span></td><td role="cell" data-k="선택"><span><span class="kc"><span class="kc">도우러 가거나</span> <span class="kc">함께 물러납니다.</span></span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><span class="st"><span class="ow-mk" data-name="시야 막힘" aria-hidden="true"><span class="eg"><svg viewBox="0 0 60 60"><g class="a-drop"><use href="#ow-x1" fill="#0c1018"/><use href="#ow-x2" fill="#ffd64d"/><use href="#ow-x4" fill="#0c1018"/><rect x="28.5" y="11.4" width="3" height="37.2" fill="#0c1018"/></g></svg></span><span class="bx"><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg><svg viewBox="0 0 30 30"><use href="#ow-b-off"/></svg></span></span><span class="nm">시야 막힘</span></span></th><td role="cell" data-k="언제"><span><span class="kc"><span class="kc">이동 중이거나 벽에 가려</span> <span class="kc">힐이 닿지 않을 때</span></span></span></td><td role="cell" data-k="표식"><span><span class="kc"><span class="kc">가운데가 갈라진 빈 십자가</span> <span class="kc">한 번 내려앉습니다.</span></span></span></td><td role="cell" data-k="선택"><span><span class="kc"><span class="kc">한두 걸음 옮겨</span> <span class="kc">각을 엽니다.</span></span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><span class="st"><span class="ow-mk" data-name="멀어짐" aria-hidden="true"><span class="eg"><svg viewBox="0 0 60 60"><g class="a-drop"><use href="#ow-x1" fill="#0c1018"/><use href="#ow-x2" fill="#ffd64d"/><use href="#ow-x4" fill="#0c1018"/><path d="M50 22l7 8-7 8" fill="none" stroke="#ffd64d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="bx"><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg><svg viewBox="0 0 30 30"><use href="#ow-b-off"/></svg></span></span><span class="nm">멀어짐</span></span></th><td role="cell" data-k="언제"><span><span class="kc"><span class="kc">힐러가 다른 쪽으로 가</span> <span class="kc">사거리를 벗어났을 때</span></span></span></td><td role="cell" data-k="표식"><span><span class="kc"><span class="kc">꺾쇠가 붙은 빈 십자가</span> <span class="kc">한 번 내려앉습니다.</span></span></span></td><td role="cell" data-k="선택"><span><span class="kc"><span class="kc">따라가거나</span> <span class="kc">버틸 시간을 줄입니다.</span></span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><span class="st"><span class="ow-mk" data-name="쓰러짐" aria-hidden="true"><span class="eg"><svg viewBox="0 0 60 60"><g class="a-drop"><g class="hl" clip-path="url(#ow-cl)"><use href="#ow-x1" fill="#0c1018"/><use href="#ow-x2" fill="#969eac"/><use href="#ow-x5" fill="#e2e7f0"/></g><g class="hr" clip-path="url(#ow-cr)"><use href="#ow-x1" fill="#0c1018"/><use href="#ow-x2" fill="#969eac"/><use href="#ow-x5" fill="#e2e7f0"/></g></g></svg></span><span class="bx"><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg><svg viewBox="0 0 30 30"><use href="#ow-b-down"/></svg></span></span><span class="nm">쓰러짐</span></span></th><td role="cell" data-k="언제"><span><span class="kc">힐러가 쓰러졌을 때</span></span></td><td role="cell" data-k="표식"><span><span class="kc"><span class="kc">십자가 둘로 갈라지며</span> <span class="kc">내려앉습니다.</span></span></span></td><td role="cell" data-k="선택"><span><span class="kc"><span class="kc">남은 힐러 쪽으로</span> <span class="kc">물러납니다.</span></span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><span class="st"><span class="ow-mk" data-name="힐 없음" aria-hidden="true"><span class="eg"><svg viewBox="0 0 60 60"><g class="a-drop"><g class="hl" clip-path="url(#ow-cl)"><use href="#ow-x1" fill="#0c1018"/><use href="#ow-x2" fill="#969eac"/><use href="#ow-x5" fill="#e2e7f0"/></g><g class="hr" clip-path="url(#ow-cr)"><use href="#ow-x1" fill="#0c1018"/><use href="#ow-x2" fill="#969eac"/><use href="#ow-x5" fill="#e2e7f0"/></g></g></svg><svg viewBox="0 0 60 60"><g class="a-drop"><g class="hl" clip-path="url(#ow-cl)"><use href="#ow-x1" fill="#0c1018"/><use href="#ow-x2" fill="#969eac"/><use href="#ow-x5" fill="#e2e7f0"/></g><g class="hr" clip-path="url(#ow-cr)"><use href="#ow-x1" fill="#0c1018"/><use href="#ow-x2" fill="#969eac"/><use href="#ow-x5" fill="#e2e7f0"/></g></g></svg></span><span class="bx"><svg viewBox="0 0 30 30"><use href="#ow-b-down"/></svg><svg viewBox="0 0 30 30"><use href="#ow-b-down"/></svg></span></span><span class="nm">힐 없음</span></span></th><td role="cell" data-k="언제"><span><span class="kc"><span class="kc">힐을 줄 사람이</span> <span class="kc">아무도 없을 때</span></span></span></td><td role="cell" data-k="표식"><span><span class="kc"><span class="kc">힐러마다 이유 표식이 뜨고</span> <span class="kc">낮은 소리가 한 번 납니다.</span></span> <span class="kc">칸은 꺼진 채 남습니다.</span></span></td><td role="cell" data-k="선택"><span><span class="kc"><span class="kc">방벽만 펴 두고</span> <span class="kc">빠집니다.</span></span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><span class="st"><span class="ow-mk" data-name="다시 이어짐" aria-hidden="true"><span class="eg"><svg viewBox="0 0 60 60"><g><use href="#ow-x1" fill="#0c1018"/><use href="#ow-x2" fill="#ffd64d"/><use href="#ow-x4" fill="#0c1018"/><use href="#ow-x2" fill="#ffd64d" class="a-fill"/></g></svg></span><span class="bx"><svg viewBox="0 0 30 30"><use href="#ow-b-ok"/></svg><svg viewBox="0 0 30 30"><use href="#ow-b-heal"/></svg></span></span><span class="nm">다시 이어짐</span></span></th><td role="cell" data-k="언제"><span><span class="kc"><span class="kc">끊겼던 힐이</span> <span class="kc">다시 닿을 때</span></span></span></td><td role="cell" data-k="표식"><span><span class="kc"><span class="kc">빈 십자가 노랗게 차오르고,</span> <span class="kc">힐러 화면에도 같이 뜹니다.</span></span></span></td><td role="cell" data-k="선택"><span><span class="kc">다시 버팁니다.</span></span></td></tr>
+          </tbody>
+        </table>
+        <p class="v-cap ow-key-hint" hidden><span class="kc">표식을 누르면 움직임을 다시 볼 수 있습니다.</span></p>
+        <h4 class="ow-sig-h"><span class="kc">조준을 방해하지 않는 규칙</span></h4>
+        <ol class="ow-rules" role="list">
+          <li><b>조준점 둘레는 비워 둡니다.</b><span><span class="kc"><span class="kc">표식은 눈을 옮기지 않아도 보이는</span> <span class="kc">바깥 고리에만 뜹니다.</span></span></span></li>
+          <li><b><span class="kc">바뀌는 순간에만,</span> <span class="kc">제자리에서 움직입니다.</span></b><span><span class="kc"><span class="kc">색만 바꾼 표시는 시선에서 멀어질수록</span> <span class="kc">놓치는 비율이 6%에서 25%로 늘었지만,</span> <span class="kc">움직인 표시는 2% 아래였습니다.</span></span> <span class="kc"><span class="kc">화면을 가로지르는 움직임은 가장 거슬렸고,</span> <span class="kc">제자리에서 오가는 움직임은 덜 거슬리면서도 잘 보였습니다</span> <span class="kc">(<a href="https://www.interruptions.net/literature/Bartram-Interact01.pdf" target="_blank" rel="noopener">Bartram 외, 2001</a>).</span></span></span></li>
+          <li><b>0.5초 넘게 이어질 때만 알립니다.</b><span><span class="kc"><span class="kc">힐러 한 명만 닿지 않을 때는</span> <span class="kc">체력 옆 칸만 바꿉니다.</span></span> <span class="kc"><span class="kc">왕의 길에서 아나의 시야는</span> <span class="kc">4초 사이에 세 번 막혔습니다.</span></span> <span class="kc"><span class="kc">순간마다 알리면</span> <span class="kc">신호가 소음이 됩니다.</span></span></span></li>
+          <li><b>겹치면 급한 것부터 알립니다.</b><span><span class="kc"><span class="kc">힐 없음, 쓰러짐, 맞는 중,</span> <span class="kc">닿지 않음 순입니다.</span></span></span></li>
+          <li><b>알리기만 하고 지시하지 않습니다.</b><span><span class="kc"><span class="kc">버틸지 빠질지는</span> <span class="kc">플레이어가 정합니다.</span></span> <span class="kc"><span class="kc">옵션에서 끄거나,</span> <span class="kc">크기와 투명도를 바꿀 수 있습니다.</span></span></span></li>
+        </ol>
+        <p class="v-note"><span class="kc"><span class="kc">12월 18일 패치 노트까지 찾아본 범위에서는,</span> <span class="kc">탱커에게 힐 상태를 알리는 표시가 없습니다.</span></span> <span class="kc"><span class="kc">다만 <a href="https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/11/" target="_blank" rel="noopener">11월 3일 패치</a>에서</span> <span class="kc">정커퀸의 지휘의 외침과 바티스트의 치유 파동에,</span> <span class="kc">사거리 안 아군과 효과를 받는 아군을 보여 주는 UI가 생겼습니다.</span></span> <span class="kc"><span class="kc">사거리 안 아군을 세는 계산은</span> <span class="kc">이미 게임에 있다는 뜻입니다.</span></span></p>
+      </div>
+      <div class="ow-mar">
+        <p class="ow-k">2026년 3월 제안서</p>
+        <h3 class="ow-case-h"><span class="kc">아군의 자리와 피격은,</span> <span class="kc">미니맵과 파티 상태창으로</span></h3>
+        <p class="v-sub"><span class="kc">원본 전투 화면에 UI를 얹은 합성 시안입니다.</span></p>
+      </div>
       <figure class="v-vis ow-ba">
         <div class="ow-ba-stage" style="--cut:50%">
           <img src="../assets/6bc375dd9a91f4d2fc5bb9e3.webp" alt="제안서에 사용한 기존 전투 화면. 오른쪽 위에 미니맵과 파티 상태창을 추가하기 전입니다.">
@@ -633,6 +729,8 @@ img.zoom{cursor:zoom-in}
       <details class="v-more"><summary>이 화면으로 바뀌는 판단과 예상 반론</summary><div class="in">
         <p><span class="kc">아군 공격수를 따라 지원가가 측면으로 옮겨 갔다면,</span> <span class="kc">탱커는 지원이 줄었다는 것을 보고 진입을 늦추거나 자리를 지킬 수 있습니다.</span></p>
         <p><span class="kc"><span class="kc">화면이 복잡해진다는 반론에는 외곽 배치,</span> <span class="kc">반투명,</span> <span class="kc">필요한 순간에만 드러나는 표시로 답했습니다.</span></span> <span class="kc"><span class="kc">정보 탐색도 실력이라는 반론에는,</span> <span class="kc">이미 음성과 실루엣으로 주는 정보를 읽기 쉽게 정리하는 것이라고 답했습니다.</span></span></p>
+        <p class="ow-sig-qa"><span class="kc">힐 신호에는 선례가 있습니다.</span> <span class="kc"><span class="kc">2024년 <a href="https://us.forums.blizzard.com/en/overwatch/t/idea-support-sightline-proximity-option/923136" target="_blank" rel="noopener">블리자드 포럼</a>에,</span> <span class="kc">힐러가 시야나 사거리를 벗어나면</span> <span class="kc">화면 가장자리 아이콘을 회색으로 바꾸자는 제안이 올라왔습니다.</span></span> <span class="kc"><span class="kc">체력 옆에 작은 표시를 두자는 답글도 붙었고,</span> <span class="kc">실력 요소를 없앤다, 화면이 어지러워진다, 보이스로 충분하다는 반대도 나왔습니다.</span></span></p>
+        <p class="ow-sig-qa"><span class="kc"><span class="kc">그래서 표시를 늘 띄우지 않고</span> <span class="kc">상태가 바뀌는 순간에만, 끊긴 이유까지 알리게 했습니다.</span></span> <span class="kc"><span class="kc">보이스는</span> <span class="kc">힐러에게 말할 틈이 있을 때만 들립니다.</span></span> <span class="kc"><span class="kc">버틸지 빠질지는 여전히 플레이어가 정하고,</span> <span class="kc">끄는 옵션도 둡니다.</span></span></p>
       </div></details>
     </section>
 
@@ -716,6 +814,7 @@ img.zoom{cursor:zoom-in}
           <li><time datetime="2024-06-24">2024.06.24</time><b>메모: 원콤력을 줄여야 하는 이유</b><span>한두 명의 에임보다 팀합이 승부를 정해야 한다는 답글입니다.</span></li>
           <li class="doc"><time datetime="2026-03-10">2026.03.10</time><b>UI 제안서 제출</b><span>미니맵, 파티 상태창, 탑뷰 데스캠</span></li>
           <li class="doc"><time datetime="2026-05-31">2026.05.31</time><b>신규 영웅 룩 제안서(19쪽)</b><span>후방 호위를 공격 역할군에 나눠 주는 영웅</span></li>
+          <li class="doc ow-sig-tl"><time datetime="2026-12-21">2026.12.21</time><b>힐 신호 추가 설계</b><span>왕의 길 장면을 다시 보며, 앞을 본 채 힐 상태를 읽는 표식을 더했습니다.</span></li>
         </ol>
       </div></details>
       <details class="v-more"><summary>공개글과 제안서의 같은 문장</summary><div class="in">
@@ -825,11 +924,27 @@ img.zoom{cursor:zoom-in}
   var stage=q('.ow-ba-stage'), rng=q('.ow-ba-ctl input');
   if(stage&&rng) rng.addEventListener('input',function(){stage.style.setProperty('--cut',rng.value+'%');});
 
-  /* 왕의 길 장면: 화면 가운데에 가장 가까운 영상 하나만 재생하고, 그 시각의 설명 한 줄을 보인다. 스크립트가 없으면 설명이 모두 보인다 */
-  var story=q('.ow-story');
-  if(story){
-    story.classList.add('on');
-    var sv=qa('.ow-step video',story).map(function(v){
+  /* 힐 신호 표식: 줄이 화면에 들어오면 한 번 움직이고, 표식을 누르면 다시 움직인다. 움직임을 줄이는 설정이면 멈춘 그림만 보인다 */
+  var key=q('.ow-key');
+  if(key&&!still&&'IntersectionObserver' in window){
+    var hint=q('.ow-key-hint'); if(hint) hint.hidden=false;
+    var run=function(tr,d){tr.classList.remove('play'); tr.style.setProperty('--d',d+'s'); void tr.offsetWidth; tr.classList.add('play');};
+    var kio=new IntersectionObserver(function(es){var k=0; es.forEach(function(e){if(e.isIntersecting){kio.unobserve(e.target); run(e.target,.25*k++);}});},{rootMargin:'0px 0px -15% 0px',threshold:.9});
+    qa('tbody tr',key).forEach(function(tr){
+      kio.observe(tr);
+      var mk=q('.ow-mk',tr); if(!mk||!q('.a-bob,.a-drop,.a-fill',mk)) return;
+      mk.removeAttribute('aria-hidden'); mk.setAttribute('role','button'); mk.tabIndex=0; mk.setAttribute('aria-label',mk.getAttribute('data-name')+' 표식 움직임 다시 보기');
+      var go=function(){run(tr,0);};
+      mk.addEventListener('click',go);
+      mk.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault(); go();}});
+    });
+  }
+
+  /* 왕의 길 장면: 화면 가운데에 가장 가까운 영상 하나만 재생하고, 그 시각의 설명 한 줄을 보인다. 해법 ①의 힐 신호 영상도 같이 다룬다. 스크립트가 없으면 설명이 모두 보인다 */
+  var scenes=qa('.ow-story,.ow-sig');
+  if(scenes.length){
+    scenes.forEach(function(s){s.classList.add('on');});
+    var sv=qa('.ow-story .ow-step video,.ow-sig video').map(function(v){
       var o={v:v,held:false,mine:false,auto:false}, li=qa('.ow-lines li',v.closest('figure'));
       var line=function(){var n=0; li.forEach(function(x,i){if(v.currentTime+.05>=+x.getAttribute('data-at')) n=i;}); li.forEach(function(x,i){x.classList.toggle('now',i===n);});};
       v.muted=true; line(); ['timeupdate','seeking','seeked'].forEach(function(e){v.addEventListener(e,line);});
