@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오버워치 설계 제안 | 이재민 게임 기획</title>
-<meta name="description" content="탱커의 정보 부담은 UI로, 후방 호위는 공격 영웅으로 나누는 설계">
+<meta name="description" content="오버워치의 핵심 재미는 협력입니다. 등 뒤가 보이지 않아 그 재미에서 빠진 탱커를 위해, 앞을 본 채로 팀이 보이는 UI와 후방을 지키는 영웅을 제안합니다.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23111111'/><circle cx='8' cy='8' r='4.5' fill='%23ffffff'/></svg>">
 <style>
 /* v42 · 여러 권 공용 서식. 한 권 = 한 프로젝트 = 기획력 하나. 기본은 어둡게, 밝게로 바꿀 수 있음 */
@@ -197,102 +197,195 @@ img.zoom{cursor:zoom-in}
 .v-qa.own .a p{margin:0 0 8px}.v-qa.own code{font-size:.85em;color:var(--ink-3)}
 .v-qa.own .a,.v-qa.own summary{overflow-wrap:anywhere;min-width:0}.v-qa.own code{word-break:break-all}
 
-/* 오버워치 설계 제안 · 이 권 전용 */
-.ow-bgcap{margin:18px 0 0;font-size:12.5px;line-height:1.55;color:#b9b8b2;max-width:46em}
-.ow-k{margin:0 0 6px;font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--accent)}
-.ow-pages figure,.ow-docs figure{margin:0;min-width:0}
+/* 오버워치 페이지 시작, 이 권에서만 쓰는 모양. 작업 폴더의 tools/apply_coop.py가 한 번에 넣는다 */
+.kc{display:inline-block}
+.ow-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ow-note{max-width:46em;margin:12px 0 0;font-size:14px;line-height:1.65;color:var(--ink-3)}
+.ow-say{margin:30px 0 0;font-size:clamp(20px,2.3vw,26px);font-weight:800;line-height:1.5;letter-spacing:-.015em;color:var(--ink)}
+.ow-h3{margin:60px 0 16px;font-size:clamp(19px,2.1vw,23px);line-height:1.45;color:var(--ink)}
+.v-beat h2+:not(p){margin-top:28px}
+.v-beat>.v-more{margin-top:30px}
+.v-beat>.v-more+.v-more{margin-top:0}
+.v-more .in p{max-width:47em}
+.v-more .in h4,.v-more .in h3.h4{margin:30px 0 10px;font-size:16px;line-height:1.5;color:var(--ink)}
+.v-more .in a{color:var(--accent);font-weight:700}
 
-/* 분석: GIF + 인용 */
-.ow-start{align-items:start}
-.ow-gif-frame{position:relative;border-radius:14px;overflow:hidden;background:#111;box-shadow:var(--shadow)}
-.ow-gif-frame img{width:100%;height:auto}
-.ow-gif-frame [hidden]{display:none!important}
-.ow-gif-btn{position:absolute;left:12px;bottom:12px;appearance:none;font:700 13.5px/1 "Pretendard Variable",sans-serif;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(11,11,12,.72);color:#fff;cursor:pointer}
-.ow-gif-btn[aria-pressed="true"]{background:var(--pc);border-color:transparent;color:var(--on-pc)}
-.ow-quotes{display:flex;flex-direction:column;gap:24px;padding-top:4px}
-.ow-official{margin:0;padding:18px 0 0;border-top:1px solid var(--line)}
-.ow-official p{margin:0;font:700 17px/1.55 "Pretendard Variable",sans-serif;color:var(--ink)}
-.ow-official p.ko{margin-top:8px;font:400 14.5px/1.65 "Pretendard Variable",sans-serif;color:var(--ink-2)}
-.ow-official footer{font-size:13px;color:var(--ink-3);margin-top:10px}
-.ow-official a{color:var(--accent);font-weight:700}
+/* 첫 화면: 선언과 그 장면을 나란히 */
+.ow-open{align-items:center;padding-top:96px;background:linear-gradient(180deg,rgba(11,11,12,.74),rgba(11,11,12,.88) 62%,#0b0b0c),var(--bg-img,none) center/cover no-repeat}
+.ow-open .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:40px clamp(28px,4vw,60px);align-items:center;max-width:1240px;margin:0 auto}
+.ow-open h1{max-width:none;margin:0 0 20px}
+.ow-open h1 em{font-style:normal;color:#f29068}
+.ow-open .lead{margin:0}
+.ow-open .v-facts,.ow-open .ow-bgcap{grid-column:1/-1}
+.ow-open .v-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 40px}
+.ow-open .v-facts small{display:block;margin-top:2px;font-size:14px;font-weight:500;color:#c9c8c2}
+.ow-bgcap{margin:-22px 0 0;font-size:12.5px;line-height:1.55;color:#b9b8b2}
+@media (max-width:1040px){.ow-open .in{grid-template-columns:minmax(0,1fr);gap:30px;max-width:720px}.ow-bgcap{margin-top:-12px}}
+@media (max-width:760px){.v-hero.ow-open{padding-top:84px;background-position:center,46% 0}}
 
-/* 기준: 정보 넷 */
-.ow-crit{align-items:start}
-.ow-info{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.ow-info li{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--line-soft);min-width:0}
-.ow-info li b{font:800 16px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3)}
-.ow-info li span:last-child{font-size:13.5px;line-height:1.55;color:var(--ink-3)}
-.ow-info .ow-cost{align-self:flex-start;font:800 11.5px/1 "Pretendard Variable",sans-serif;padding:5px 8px;border-radius:999px;border:1px dashed var(--line);color:var(--ink-3)}
-.ow-info li.on{background:color-mix(in srgb,var(--pc) 14%,var(--card));border-color:color-mix(in srgb,var(--pc) 55%,transparent)}
-.ow-info li.on b{color:var(--ink)}
-.ow-info li.on span:last-child{color:var(--ink-2)}
-.ow-info li.on .ow-cost{background:var(--pc);color:var(--on-pc);border:0}
-/* 왕의 길 장면 시작: 내 화면을 먼저 보여 주고 이유를 차례로 밝힌다 */
-.ow-case{margin:44px 0 0;padding:34px 0 0;border-top:1px solid var(--line-soft)}
-.ow-k{margin:0 0 8px;font:800 13px/1.5 "Pretendard Variable",sans-serif;color:var(--accent)}
-.ow-case-h{margin:0 0 10px;font-size:clamp(21px,2.5vw,28px);line-height:1.4}
-.ow-story .v-sub{margin:0}
-.ow-step{margin:48px 0 0}
-.ow-step h4{display:flex;gap:12px;align-items:baseline;margin:0 0 14px;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--ink)}
-.ow-no{flex:none;min-width:1.1em;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-.ow-step>figure,.ow-sig-vid{margin:0;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:var(--shadow)}
-.ow-step>figure.ow-next{margin-top:22px}
-.ow-step video,.ow-sig-vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d1117}
-.ow-lines{display:grid;list-style:none;margin:0;padding:16px 20px 17px;color:#fff;font:700 18px/1.5 "Pretendard Variable",sans-serif}
+/* 영상과 그 시각의 설명 한 줄. 스크립트가 없으면 설명이 모두 보인다 */
+.ow-film{margin:0;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:var(--shadow)}
+.ow-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d1117}
+.ow-open .ow-film video{aspect-ratio:8/5}
+.ow-lines{display:grid;list-style:none;margin:0;padding:15px 20px 16px;color:#fff;font:700 18px/1.5 "Pretendard Variable",sans-serif}
 .ow-lines li{display:flex;gap:14px;align-items:baseline}
-.ow-lines b{flex:none;min-width:4.6em;font-weight:800;color:#ffab7d;font-variant-numeric:tabular-nums}
-.ow-story.on .ow-lines li,.ow-sig.on .ow-lines li{grid-area:1/1;visibility:hidden}
-.ow-story.on .ow-lines li.now,.ow-sig.on .ow-lines li.now{visibility:visible}
-.ow-after{max-width:42em;margin:16px 0 0;font-size:17px;line-height:1.75;color:var(--ink-2)}
-.ow-after+.ow-after{margin-top:8px}
-.ow-after a{color:var(--accent);font-weight:700}
-.ow-step .ow-crit{margin-top:20px}
-.ow-late{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:var(--card);font-size:16px;line-height:1.55}
-.ow-late th,.ow-late td{padding:9px 14px;text-align:left;vertical-align:top;font-weight:400;color:var(--ink-2)}
-.ow-late thead th{padding:13px 14px 11px;font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3)}
-.ow-late tbody th[scope="row"]{width:6.4em;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
-.ow-late td{width:calc(50% - 3.2em)}
-.ow-late .tg th{padding:13px 14px 2px;border-top:1px solid var(--line-soft);font:800 14px/1.45 "Pretendard Variable",sans-serif;color:var(--ink-3)}
-.ow-late tbody tr:last-child>*{padding-bottom:14px}
-.ow-late .on{background:color-mix(in srgb,var(--pc) 16%,var(--card))}
-.ow-late .on .tg th{font-size:16px;color:var(--accent)}
-.ow-late .on td{color:var(--ink)}
+.ow-lines b{flex:none;min-width:4.4em;font-weight:800;color:#ffab7d;font-variant-numeric:tabular-nums}
+.ow-film.on .ow-lines li{grid-area:1/1;visibility:hidden}
+.ow-film.on .ow-lines li.now{visibility:visible}
+@media (max-width:560px){.ow-lines{padding:12px 15px 13px;font-size:16px}.ow-lines li{flex-direction:column;gap:1px}}
+
+/* 누구의 화면인지 밝히는 줄: 탱커는 주황, 힐러는 하늘색, 밖에서 본 화면은 회색 */
+.ow-who{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:56px 0 14px;font-size:16px;font-weight:600;line-height:1.5;color:var(--ink-2)}
+.ow-who.first{margin-top:26px}
+.ow-who .tag{padding:7px 12px;border-radius:8px;font-size:15.5px;font-weight:800;line-height:1.2;color:#0b0b0c}
+.ow-who .tank{background:#f29068}
+.ow-who .heal{background:#8fd0ff}
+.ow-who .out{background:#c9cdd6}
+.ow-who .n{margin-left:auto}
+.ow-who .n b{margin-left:4px;font-size:25px;font-weight:900;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 재미의 고리(장면 그림)와 룩의 고리(글쇠). 마지막 칸에서 첫 칸으로 되돌아온다 */
+.ow-loop{margin:8px 0 0}
+.ow-loop ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;list-style:none;margin:0;padding:0}
+.ow-loop li{position:relative;text-align:center}
+.ow-loop img{display:block;width:100%;height:auto;margin:0 0 14px;border-radius:12px;background:#0d1117;box-shadow:var(--shadow)}
+.ow-loop b{display:block;font-size:clamp(18px,2.1vw,22px);font-weight:800;line-height:1.4;color:var(--ink)}
+.ow-loop li>span{display:block;margin-top:2px;font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.ow-loop li:not(:last-child)::after{content:"";position:absolute;top:calc((100cqw - 68px)/3*.28125 - 9px);right:-24px;border:9px solid transparent;border-left:13px solid var(--accent);border-right:0}
+.ow-loop{container:ow-loop/inline-size}
+.ow-loop .back{position:relative;height:34px;margin:16px 16.667% 24px;border:2px solid var(--accent);border-top:0;border-radius:0 0 24px 24px}
+.ow-loop .back::before{content:"";position:absolute;left:-8px;top:-5px;border:7px solid transparent;border-bottom:10px solid var(--accent);border-top:0}
+.ow-loop .back span{position:absolute;left:50%;bottom:-1px;transform:translate(-50%,50%);padding:2px 16px;background:var(--bg);font-size:clamp(16px,1.8vw,19px);font-weight:800;line-height:1.5;color:var(--accent);white-space:nowrap}
+.ow-loop .back br{display:none}
+.ow-loop i{display:inline-grid;place-items:center;min-width:52px;height:46px;margin:0 0 10px;padding:0 12px;border-radius:9px;background:color-mix(in srgb,var(--pc) 15%,var(--card));box-shadow:inset 0 0 0 2px var(--accent);font-size:15px;font-style:normal;font-weight:900;letter-spacing:.02em;color:var(--ink)}
+.ow-loop.small{max-width:480px}
+.ow-loop.small ol{gap:0 22px}
+.ow-loop.small b{font-size:15.5px}
+.ow-loop.small li:not(:last-child)::after{top:14px;right:-17px}
+.ow-loop.small .back span{font-size:16px}
+@container ow-loop (max-width:560px){.ow-loop:not(.small) ol{gap:0 16px}}
+@media (max-width:560px){.ow-loop .back br{display:inline}.ow-loop .back span{line-height:1.35;text-align:center}.ow-loop ol{gap:0 14px}.ow-loop img{margin-bottom:10px;border-radius:9px}.ow-loop b{font-size:16px}.ow-loop li>span{font-size:14px}.ow-loop li:not(:last-child)::after{top:calc((100cqw - 28px)/3*.28125 - 6px);right:-11px;border-width:6px 0 6px 8px}.ow-loop.small ol{gap:0 12px}.ow-loop.small li:not(:last-child)::after{top:16px;right:-10px}}
+
+/* 끊어진 고리: 같은 모양인데 이어 주는 선이 식고, 되돌아오는 줄이 끊긴다 */
+.ow-loop.cut li:not(:last-child)::after{border-left-color:var(--ink-3)}
+.ow-loop.cut .back{border-style:dashed;border-color:#e2445f}
+.ow-loop.cut .back::before{left:-10px;top:-9px;width:18px;height:18px;border:0;background:linear-gradient(45deg,transparent 43%,#e2445f 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#e2445f 43% 57%,transparent 57%)}
+.ow-loop.cut .back span{color:#ff8b9c}
+[data-theme="light"] .ow-loop.cut .back span{color:#b3213b}
+
+/* 힐러의 눈과 탱커의 눈 */
+.ow-eyes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ow-eyes figure{margin:0;border-radius:14px;overflow:hidden;background:#0d1117;color:#fff;box-shadow:var(--shadow)}
+.ow-eyes svg{display:block;width:100%;height:auto}
+.ow-eyes figcaption{padding:15px 20px 19px}
+.ow-eyes figcaption>b{margin-right:10px;font-size:21px;font-weight:900;color:#8fd0ff}
+.ow-eyes .cut figcaption>b{color:#f29068}
+.ow-eyes figcaption>span{font-size:18px;font-weight:800}
+.ow-mini{display:flex;flex-wrap:wrap;list-style:none;margin:8px 0 0;padding:0;font-size:15.5px;font-weight:600;line-height:1.6;color:#c4cddb}
+.ow-mini li+li::before{content:"";display:inline-block;width:7px;height:7px;margin:0 11px 2px 8px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
+.ow-mini .x{color:#ff8b9c;text-decoration:line-through;text-decoration-thickness:2px}
+.ow-mini .off{color:#7f8ba0}
+@media (max-width:640px){.ow-eyes{grid-template-columns:minmax(0,1fr)}}
+
+/* 시간표: 넓으면 가운데 시간선의 위아래, 좁으면 세로 */
+.ow-q{container:ow-q/inline-size;margin:36px 0 0}
+.v-more .ow-q{margin:0}
+.ow-when{display:grid;grid-template-columns:auto repeat(calc(var(--n)*2),minmax(0,1fr));list-style:none;margin:0;padding:24px 22px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line-soft);font-size:15.5px;line-height:1.45}
+.ow-when>li{display:contents}
+.ow-when>li>*{grid-column:var(--c)/span 2;min-width:0;text-align:center}
+.ow-when .hd>*{grid-column:1;align-self:center;padding-right:18px;text-align:left;font-size:15px;font-weight:800;color:var(--ink)}
+.ow-when .a{grid-row:1;align-self:end}
+.ow-when .t{grid-row:2;position:relative;margin:14px 0 0;padding:15px 0 12px;font-size:15px;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ow-when .hd .t{padding:0;margin:0}
+.ow-when time.t::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:var(--line)}
+.ow-when .pre time.t::before{right:50%}
+.ow-when .jump time.t::before{left:-50%;right:50%;background:repeating-linear-gradient(90deg,var(--ink-3) 0 5px,transparent 5px 11px)}
+.ow-when time.t::after{content:"";position:absolute;left:50%;top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink-3)}
+.ow-when .b{grid-row:3;align-self:start}
+.ow-when .on{margin-inline:4px;padding:8px 6px;border-radius:9px;font-weight:700;color:var(--ink)}
+.ow-when .a.on{background:color-mix(in srgb,#e2445f 24%,var(--card))}
+.ow-when .b.on{background:color-mix(in srgb,var(--pc) 24%,var(--card))}
+.ow-when .band{display:block;grid-row:4;grid-column:var(--s)/var(--e);margin:16px 5px 0;padding:9px 0 0;border-top:3px solid var(--bc);text-align:center;font-size:16px;font-weight:800;color:var(--bi)}
+.ow-when .miss{--bc:#e2445f;--bi:#ff8b9c}
+.ow-when .late{--bc:var(--ink-3);--bi:var(--ink-2)}
+.ow-when .band strong{font-size:1.45em;font-weight:900;letter-spacing:-.02em}
+.ow-when .gain{--bc:var(--accent);--bi:var(--accent)}
+[data-theme="light"] .ow-when .miss{--bi:#b3213b}
+.ow-policy .a.on{background:var(--card2)}
+.ow-policy .on{padding:8px 3px;font-size:14.5px}
+@container ow-q (max-width:680px){
+.ow-when{display:block;padding:10px 16px 12px}
+.ow-when>li{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:0 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line-soft)}
+.ow-when>li>*,.ow-when .hd>*{grid-row:1;align-self:center;padding:0;text-align:left}
+.ow-when>li>.t{grid-column:1}
+.ow-when>li>.a{grid-column:2;align-self:center}
+.ow-when>li>.b{grid-column:3;align-self:center}
+.ow-when .hd{border-top:0}
+.ow-when .t,.ow-when .a,.ow-when .b{grid-row:1}
+.ow-when .t{min-width:3.1em;margin:0;padding:0}
+.ow-policy .t{min-width:4.3em}
+.ow-when time.t::before,.ow-when time.t::after{display:none}
+.ow-when .on{margin:0;padding:7px 10px}
+.ow-when .band{display:block;margin:2px 0 10px;padding:7px 0 7px 13px;border-top:0;border-left:3px solid var(--bc);text-align:left}}
+
+/* 힐러가 살아 있어도 힐이 끊기는 세 상황 */
 .ow-cut{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:var(--shadow);color:#fff}
 .ow-cut li{padding:16px 18px 20px;border-left:1px solid rgba(255,255,255,.13)}
 .ow-cut li:first-child{border-left:0}
 .ow-cut svg{display:block;width:100%;height:auto}
-.ow-cut p{margin:10px 0 0;font:700 16px/1.55 "Pretendard Variable",sans-serif}
-.ow-end{margin:56px 0 0;padding:28px 0 0;border-top:3px solid var(--pc)}
-.ow-lead{margin:0 0 6px;font-size:clamp(18px,2vw,22px);font-weight:800;line-height:1.5;color:var(--ink)}
-.ow-chain{margin:0 0 20px;padding:0}
-@media (min-width:761px){.ow-chain{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.ow-claim{margin:0;font-size:clamp(20px,2.4vw,27px);font-weight:800;line-height:1.5;color:var(--ink)}
-.ow-story>.v-note{margin-top:34px}
-@media (max-width:560px){.ow-lines{padding:13px 15px 14px;font-size:15.5px}.ow-lines li{flex-direction:column;gap:2px}.ow-after{font-size:16px}
-.ow-late{font-size:14.5px}.ow-late th,.ow-late td{padding:8px 10px}.ow-late thead th{padding:11px 10px 9px}.ow-late .tg th{padding:11px 10px 0}.ow-late tbody th[scope="row"]{width:5em}.ow-late td{width:calc(50% - 2.5em)}
-.ow-cut{grid-template-columns:minmax(0,1fr)}.ow-cut li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;padding:12px 15px;border-left:0;border-top:1px solid rgba(255,255,255,.13)}.ow-cut li:first-child{border-top:0}.ow-cut p{margin:0;font-size:15.5px}}
-/* 왕의 길 장면 끝 */
-/* 통합 UI 시작: 방향 신호, 아군 초상화, 미니맵을 한 벌로 보여 준다. 영상과 설명 한 줄은 왕의 길 장면 규칙을 같이 쓴다 */
-.ow-sig{scroll-margin-top:76px;container:ow-sig/inline-size}
-.ow-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ow-cut p{margin:10px 0 0;font:700 16.5px/1.5 "Pretendard Variable",sans-serif}
+@media (max-width:560px){.ow-cut{grid-template-columns:minmax(0,1fr)}.ow-cut li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;padding:12px 15px;border-left:0;border-top:1px solid rgba(255,255,255,.13)}.ow-cut li:first-child{border-top:0}.ow-cut p{margin:0}}
+
+/* 접어 둔 근거: TAB으로 아는 것과 모르는 것 */
+.ow-info{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ow-info li{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line-soft);min-width:0}
+.ow-info li b{font-size:16px;font-weight:800;line-height:1.4;color:var(--ink-3)}
+.ow-info li span:last-child{font-size:14px;line-height:1.55;color:var(--ink-3)}
+.ow-info .ow-cost{align-self:flex-start;font-size:12px;font-weight:800;line-height:1;padding:5px 8px;border-radius:999px;border:1px dashed var(--line);color:var(--ink-3)}
+.ow-info li.on{background:color-mix(in srgb,var(--pc) 14%,var(--card));border-color:color-mix(in srgb,var(--pc) 55%,transparent)}
+.ow-info li.on b{color:var(--ink)}
+.ow-info li.on span:last-child{color:var(--ink-2)}
+.ow-info li.on .ow-cost{background:#f29068;color:#0b0b0c;border:0}
+.ow-p6{max-width:620px;margin:20px 0}
+@media (max-width:760px){.ow-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 공식 발언과 출처 */
+.ow-official{margin:4px 0 22px;padding:0 0 0 18px;border-left:3px solid var(--accent)}
+.ow-official p{margin:0;font-size:17px;font-weight:700;line-height:1.55;color:var(--ink)}
+.ow-official p.ko{margin-top:6px;font-size:15px;font-weight:400;line-height:1.65;color:var(--ink-2)}
+.ow-official footer{margin-top:8px;font-size:13.5px;color:var(--ink-3)}
+.ow-source-list{list-style:none;margin:0 0 18px;padding:0}
+.ow-source-list li{padding:16px 0;border-bottom:1px solid var(--line-soft)}
+.ow-source-list h3{margin:0 0 8px;font-size:16px}
+.ow-source-list small{display:block;font-size:14px;font-weight:500;color:var(--ink-3)}
+.ow-source-list q{display:block;margin:8px 0;font-size:14px;overflow-wrap:anywhere}
+.ow-source-list a{font-size:14px}
+
+/* 새 UI: 큰 그림, 세 부분, 상황표, 비교표 */
 .ow-pin{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#f29068;color:#0b0b0c;font:900 16px/1 "Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums}
-.ow-one{margin:0}
+.ow-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line-soft)}
+.ow-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 14px/1.15 "Pretendard Variable",sans-serif;padding:10px 15px;border-radius:999px;cursor:pointer;text-align:left}
+.ow-seg button small{display:block;font-size:12px;font-weight:500;opacity:.8}
+.ow-seg button[aria-pressed="true"]{background:#f29068;color:#0b0b0c}
+.ow-one{margin:0;container:ow-one/inline-size}
 .ow-one [hidden]{display:none}
 .ow-one-seg{margin:0 0 12px}
 .ow-one-stage{position:relative;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:var(--shadow)}
 .ow-one-stage img{display:block;width:100%;height:auto}
-.ow-one-stage .ow-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(18px,4.4cqw,38px);height:clamp(18px,4.4cqw,38px);font-size:clamp(11px,2.6cqw,22px);box-shadow:0 0 0 3px rgba(11,11,12,.85);pointer-events:none}
-.ow-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:34px 0 0;padding:0}
-.ow-parts img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:var(--shadow);background:#0d1117}
-.ow-parts h3{display:flex;align-items:center;gap:9px;margin:16px 0 2px;font-size:20px;line-height:1.4;color:var(--ink)}
-.ow-parts p{margin:0;font-size:15px;line-height:1.7;color:var(--ink-2)}
-.ow-parts .when{margin:0 0 6px;font-weight:800;color:var(--accent)}
-.ow-gap{margin-top:64px}
-.ow-sig-h{margin:58px 0 8px;font-size:clamp(19px,2.1vw,23px);line-height:1.45;color:var(--ink)}
-.ow-sig-p{max-width:44em;margin:0 0 20px;font-size:16px;line-height:1.75;color:var(--ink-2)}
+.ow-one-stage .ow-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(18px,4.2cqw,36px);height:clamp(18px,4.2cqw,36px);font-size:clamp(11px,2.5cqw,21px);box-shadow:0 0 0 3px rgba(11,11,12,.85);pointer-events:none}
+.ow-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;list-style:none;margin:44px 0 0;padding:0}
+.ow-parts li:first-child{grid-column:1/-1}
+.ow-parts video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#0d1117;box-shadow:var(--shadow)}
+.ow-parts h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:21px;line-height:1.4;color:var(--ink)}
+.ow-parts p{margin:14px 0 0;max-width:44em;font-size:16px;line-height:1.7;color:var(--ink-2)}
+.ow-ping{display:grid;grid-template-columns:54.4fr 45.6fr;margin:0!important;max-width:none!important}
+.ow-ping>span{padding:14px 16px 0 0;font-size:clamp(17px,2.1vw,21px);font-weight:800;line-height:1.45;color:var(--ink)}
+.ow-ping small{display:block;font-size:14px;font-weight:700;color:var(--ink-3)}
+.ow-ping .new{color:var(--accent)}
+@media (max-width:640px){.ow-parts{grid-template-columns:minmax(0,1fr);gap:34px}}
 .ow-key,.ow-diff{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}
 .ow-key th,.ow-key td,.ow-diff th,.ow-diff td{padding:12px 14px 12px 0;border-top:1px solid var(--line-soft);text-align:left;vertical-align:middle;font-weight:400;color:var(--ink-2)}
-.ow-key thead th,.ow-diff thead th{padding-top:0;border-top:0;font:800 13px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3)}
+.ow-key thead th,.ow-diff thead th{padding-top:0;border-top:0;font-size:13.5px;font-weight:800;line-height:1.4;color:var(--ink-3)}
 .ow-key .hd{display:inline-flex;align-items:center;gap:7px}
 .ow-key thead .ow-pin{width:21px;height:21px;font-size:12.5px}
 .ow-key tbody th{width:19%}
@@ -317,499 +410,395 @@ img.zoom{cursor:zoom-in}
 @keyframes ow-drop{from{transform:translateY(-14px);opacity:0}}
 .ow-key tr.play .a-bob{animation:ow-bob .8s ease-in-out var(--d,0s) both}
 .ow-key tr.play .a-drop{animation:ow-drop .35s ease-out var(--d,0s) both}
-.ow-rules{list-style:none;margin:16px 0 0;padding:0;counter-reset:r}
-.ow-rules li{counter-increment:r;position:relative;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:2px 28px;padding:14px 0 15px 30px;border-top:1px solid var(--line-soft);font-size:15px;line-height:1.7;color:var(--ink-2)}
-.ow-rules li::before{content:counter(r);position:absolute;left:0;top:14px;font:800 15px/1.6 "Pretendard Variable",sans-serif;color:var(--accent)}
+.ow-rules{list-style:none;margin:0;padding:0;counter-reset:r}
+.ow-rules li{counter-increment:r;position:relative;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:2px 26px;padding:14px 0 15px 28px;border-top:1px solid var(--line-soft);line-height:1.7}
+.ow-rules li::before{content:counter(r);position:absolute;left:0;top:14px;font-weight:800;color:var(--accent)}
 .ow-rules b{font-size:16px;line-height:1.6;color:var(--ink)}
-.ow-rules a,.ow-sig .v-note a,.ow-sig-qa a{color:var(--accent);font-weight:700}
-.ow-sig>.v-note{margin-top:22px}
-.ow-mar{margin:64px 0 0;padding:36px 0 0;border-top:1px solid var(--line-soft);container:ow-mar/inline-size}
-.ow-mar .ow-diff{margin:20px 0 22px}
+.ow-diff{margin:0 0 18px}
 .ow-diff tbody th{width:17%;font-weight:800;font-size:16px;color:var(--ink)}
 .ow-diff td{width:27%}
-.ow-diff td[data-n="통합안"]{font-weight:700;color:var(--ink)}
+.ow-diff td[data-n="이번 안"]{font-weight:700;color:var(--ink)}
 .ow-diff td.why{width:29%;padding-right:0}
-.ow-mar .ow-sig-p{margin:0 0 6px}
-@container ow-sig (max-width:640px){.ow-rules li{grid-template-columns:minmax(0,1fr)}}
-@container ow-sig (max-width:720px){.ow-parts{grid-template-columns:minmax(0,1fr);gap:30px}}
-@container ow-sig (max-width:799px){
+.ow-pages{margin-top:22px;gap:22px 18px}
+.ow-pages figure{margin:0;min-width:0}
+@media (max-width:640px){.ow-rules li{grid-template-columns:minmax(0,1fr)}}
+@container ow-q (max-width:799px){
 .ow-key,.ow-key tbody,.ow-key th,.ow-key td{display:block;width:auto}
 .ow-key thead{display:none}
-.ow-key tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 12px;padding:18px 0;border-top:1px solid var(--line-soft)}
+.ow-key tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px 0;border-top:1px solid var(--line-soft)}
 .ow-key th,.ow-key td,.ow-key tbody th,.ow-key td.go{width:auto;padding:0;border:0}
 .ow-key th,.ow-key td.go{grid-column:1/-1}
 .ow-key .cel{flex-direction:column;align-items:flex-start;gap:7px}
-.ow-key td[data-k]::before{content:attr(data-k) "  " attr(data-n);display:block;margin:0 0 6px;font-weight:800;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
-.ow-key td.go::before{content:"탱커가 고를 것";margin-right:10px;font-weight:800;font-size:12.5px;color:var(--ink-3)}
+.ow-key td[data-k]::before{content:attr(data-k) "  " attr(data-n);display:block;margin:0 0 6px;font-weight:800;font-size:13px;line-height:1.4;color:var(--ink-3)}
+.ow-key td.go::before{content:"탱커가 고를 것";margin-right:10px;font-weight:800;font-size:13px;color:var(--ink-3)}
 .ow-key td.go>span{font-weight:700}
 .ow-scr{width:100%;max-width:104px}}
-@container ow-mar (max-width:640px){
+@container ow-q (max-width:640px){
 .ow-diff,.ow-diff tbody,.ow-diff th,.ow-diff td{display:block}
 .ow-diff thead{display:none}
 .ow-diff tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;padding:14px 0;border-top:1px solid var(--line-soft)}
 .ow-diff th,.ow-diff td,.ow-diff tbody th,.ow-diff td.why{width:auto;padding:0;border:0}
 .ow-diff th,.ow-diff td.why{grid-column:1/-1}
-.ow-diff td[data-n]::before{content:attr(data-n);display:block;font-weight:800;font-size:12.5px;line-height:1.5;color:var(--ink-3)}}
-/* 통합 UI 끝 */
+.ow-diff td[data-n]::before{content:attr(data-n);display:block;font-weight:800;font-size:13px;line-height:1.5;color:var(--ink-3)}}
+.ow-cards{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0 0 18px;padding:0}
+.ow-cards li{padding:12px 0 13px;border-top:1px solid var(--line-soft)}
+.ow-cards b{display:block;font-size:14px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.ow-cards{grid-template-columns:minmax(0,1fr)}}
 
-/* 방향: 원인별 수단 */
-.ow-way{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0;padding-top:14px;border-top:2px solid var(--pc)}
-.ow-way>b{font:900 clamp(19px,2vw,23px)/1.35 "Pretendard Variable",sans-serif;letter-spacing:-.02em}
-.ow-way>span{font-size:14.5px;line-height:1.65;color:var(--ink-2);margin-bottom:12px}
-.ow-way img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;box-shadow:var(--shadow);background:var(--card)}
-.ow-way figcaption{font-size:13px;color:var(--ink-3);margin-top:8px}
-
-.ow-pages{margin-top:22px}
-
-/* 제안 ②: 룩 콤보 (v41 modules/overwatch를 옮김) */
+/* 네 가지 일과 룩 */
+.ow-jobs4{margin:0 0 40px;padding:20px 22px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line-soft)}
+.ow-jobs4 .r{display:grid;grid-template-columns:3.6em repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.ow-jobs4 .h span{padding:0 2px 2px;font-size:15px;font-weight:700;line-height:1.4;text-align:center;color:var(--ink-2)}
+.ow-jobs4 b{align-self:center;font-size:16px;font-weight:800;color:var(--ink)}
+.ow-jobs4 i{grid-column:span var(--w,1);display:grid;place-items:center;min-height:50px;border-radius:9px;background:color-mix(in srgb,var(--pc) 26%,var(--card2));font-size:16px;font-style:normal;font-weight:800;color:var(--ink)}
+.ow-jobs4 .solo{background:#f29068;color:#0b0b0c}
+.ow-jobs4 .rook{background:transparent;box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+@media (max-width:560px){.ow-jobs4{padding:16px 13px 9px}.ow-jobs4 .r{grid-template-columns:3em repeat(4,minmax(0,1fr));gap:4px}.ow-jobs4 .h span{font-size:13px}.ow-jobs4 b,.ow-jobs4 i{font-size:14.5px}}
+.ow-rookbox{align-items:center;gap:22px 34px}
+.ow-rookbox figure{margin:0}
+.ow-p{margin:0 0 28px;font-size:clamp(18px,2vw,21px);font-weight:700;line-height:1.6;color:var(--ink)}
+.ow-burdens{margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ow-burdens div{border-top:1px solid var(--line);padding-top:12px}
+.ow-burdens dt{font-weight:800;color:var(--accent);font-size:14px}
+.ow-burdens dd{margin:6px 0 0;line-height:1.65}
+.ow-plain{margin:0;padding-left:20px;line-height:1.8}
 .ow-combo [hidden]{display:none!important}
+.ow-combo-more .v-panel{margin:8px 0 20px}
 .ow-opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
-.ow-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line-soft)}
-.ow-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13px/1.15 "Pretendard Variable",sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;text-align:left}
-.ow-seg button small{display:block;font-size:10.5px;font-weight:500;opacity:.75}
-.ow-seg button[aria-pressed="true"]{background:var(--pc);color:var(--on-pc)}
-.ow-play{appearance:none;font:700 13.5px/1 "Pretendard Variable",sans-serif;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.ow-lanes{position:relative;padding:4px 0 22px}
+.ow-combo-more .ow-seg{flex-wrap:wrap;border-radius:12px}
+.ow-play{appearance:none;font:700 14px/1 "Pretendard Variable",sans-serif;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ow-lanes{position:relative;padding:4px 0 22px;overflow:hidden}
 .ow-lane{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}
-.ow-lane>span{font:800 12.5px/1.3 "Pretendard Variable",sans-serif;text-align:right}
+.ow-lane>span{font-size:13px;font-weight:800;line-height:1.3;text-align:right}
 .ow-trk{position:relative;height:24px;background:var(--card2);border-radius:5px}
-.ow-trk b{position:absolute;top:0;bottom:0;border-radius:4px;font:800 10.5px/24px "Pretendard Variable",sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;padding-left:5px}
+.ow-trk b{position:absolute;top:0;bottom:0;border-radius:4px;font-size:11px;font-weight:800;line-height:24px;color:var(--ink);white-space:nowrap;overflow:hidden;padding-left:5px}
 .ow-trk b.cd{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink-3) 30%,transparent) 0 4px,transparent 4px 8px);border:1px solid var(--line)}
 .ow-trk b.on{background:color-mix(in srgb,var(--pc) 55%,var(--card));border:1px solid var(--pc)}
-.ow-trk b.win{background:var(--pc);color:var(--on-pc)}
+.ow-trk b.win{background:#f29068;color:#0b0b0c}
 .ow-trk em{position:absolute;top:-3px;width:4px;height:30px;margin-left:-2px;background:var(--ink);border-radius:2px}
-.ow-scale{position:relative;height:16px;margin-left:106px;font-size:10.5px;color:var(--ink-3)}
+.ow-scale{position:relative;height:16px;margin-left:106px;font-size:11px;color:var(--ink-3)}
 .ow-scale span{position:absolute;transform:translateX(-50%)}
 .ow-head{position:absolute;top:0;bottom:18px;width:2px;background:var(--accent);left:calc(106px + (100% - 106px) * var(--p,0));pointer-events:none;opacity:0}
 .ow-head.run{opacity:1}
-.ow-result{margin:6px 0 0;font:800 15px/1.55 "Pretendard Variable",sans-serif;min-height:1.6em}
+.ow-result{margin:6px 0 0;font-size:15px;font-weight:800;line-height:1.55;min-height:1.6em}
 .ow-result.bad{color:#f07067}
 [data-theme="light"] .ow-result.bad{color:#b3261e}
-.ow-skills{margin-top:20px}
 .ow-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 12px}
+.ow-docs figure{margin:0;min-width:0}
 .ow-docs img{width:100%;border-radius:6px;background:#fff}
-.ow-docs figcaption{font-size:12px;color:var(--ink-3);margin-top:4px}
+.ow-docs figcaption{font-size:13px;color:var(--ink-3);margin-top:4px}
+@media (max-width:560px){.ow-lane{grid-template-columns:62px minmax(0,1fr);gap:6px}.ow-lane>span{font-size:11.5px}.ow-scale{margin-left:68px}.ow-head{left:calc(68px + (100% - 68px) * var(--p,0))}.ow-trk b{font-size:0}.ow-seg button small{display:none}.ow-docs,.ow-burdens{grid-template-columns:minmax(0,1fr)}}
 
-/* 결과: 생각의 연표 */
-.ow-axis{position:relative;height:56px;margin:4px 14px 18px}
-.ow-axis::before{content:"";position:absolute;left:0;right:0;top:36px;height:2px;background:var(--line)}
-.ow-axis .yr{position:absolute;left:var(--x);top:0;font:700 11.5px/1 "Pretendard Variable",sans-serif;color:var(--ink-3);white-space:nowrap}
-.ow-axis .yr::after{content:"";position:absolute;left:0;top:16px;width:1px;height:26px;background:var(--line)}
-.ow-axis i{position:absolute;left:var(--x);top:30px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--card);border:2px solid var(--ink-3)}
-.ow-axis i.pub{border-color:var(--pc)}
-.ow-axis i.doc{background:var(--pc);border-color:var(--pc)}
+/* 짐을 나누는 표와 닫는 장면 */
+.ow-gives{list-style:none;margin:6px 0 0;padding:0}
+.ow-gives li{display:grid;grid-template-columns:minmax(0,9em) 40px minmax(0,1fr);align-items:center;gap:0 14px;padding:15px 0;border-top:1px solid var(--line-soft)}
+.ow-gives li::before{content:"";grid-column:2;grid-row:1;height:2px;background:linear-gradient(var(--accent),var(--accent)) left/calc(100% - 8px) 2px no-repeat}
+.ow-gives li::after{content:"";grid-column:2;grid-row:1;justify-self:end;border:6px solid transparent;border-left:9px solid var(--accent);border-right:0}
+.ow-gives span{grid-column:1;grid-row:1;font-size:17px;font-weight:700;line-height:1.45;color:var(--ink-2)}
+.ow-gives b{grid-column:3;grid-row:1;font-size:clamp(18px,2.1vw,22px);font-weight:800;line-height:1.4;color:var(--ink)}
+.ow-gives small{display:block;font-size:14.5px;font-weight:500;line-height:1.55;color:var(--ink-3)}
+.ow-gives .tank{border-top:2px solid var(--accent)}
+.ow-gives .tank b,.ow-gives .tank span{color:var(--accent)}
+@media (max-width:560px){.ow-gives li{grid-template-columns:minmax(0,6.4em) 26px minmax(0,1fr);gap:0 10px}.ow-gives span{font-size:16px}}
+.ow-close{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 32px;align-items:center;margin:48px 0 0}
+.ow-close img{width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow)}
+.ow-close figcaption{font-size:clamp(19px,2.2vw,25px);font-weight:800;line-height:1.5;letter-spacing:-.015em;color:var(--ink)}
+@media (max-width:640px){.ow-close{grid-template-columns:minmax(0,1fr)}}
+
+/* 작업 기록 */
+.ow-milestones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ow-milestones li{border-top:2px solid var(--accent);padding:14px 0 0;min-width:0}
+.ow-milestones time{display:block;color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.ow-milestones b{display:block;margin:4px 0 2px;font-size:18px;line-height:1.45}
+.ow-milestones span{font-size:15px;line-height:1.6;color:var(--ink-2)}
+@media (max-width:760px){.ow-milestones{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ow-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px}
 .ow-tl li{padding:10px 0 10px 20px;border-top:1px solid var(--line-soft);position:relative;min-width:0}
 .ow-tl li::before{content:"";position:absolute;left:0;top:15px;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink-3);background:var(--card)}
 .ow-tl li.pub::before{border-color:var(--pc)}
 .ow-tl li.doc::before{background:var(--pc);border-color:var(--pc)}
-.ow-tl time{display:block;font:800 12px/1.4 "Pretendard Variable",sans-serif;color:var(--accent)}
-.ow-tl b{display:block;font:800 14.5px/1.45 "Pretendard Variable",sans-serif}
-.ow-tl span{display:block;font-size:13px;line-height:1.55;color:var(--ink-3)}
+.ow-tl time{display:block;font-size:13px;font-weight:800;line-height:1.4;color:var(--accent)}
+.ow-tl b{display:block;font-size:15px;font-weight:800;line-height:1.45;color:var(--ink)}
+.ow-tl span{display:block;font-size:14px;line-height:1.55;color:var(--ink-3)}
+.ow-tl span.kc{display:inline-block}
+@media (max-width:1040px){.ow-tl{grid-template-columns:minmax(0,1fr)}}
 .ow-pairs{list-style:none;margin:0 0 10px;padding:0}
 .ow-pairs li{padding:10px 0;border-top:1px solid var(--line-soft)}
 .ow-pairs q{display:block;color:var(--ink);font-weight:700}
-.ow-pairs span{display:block;font-size:14px;color:var(--ink-2);margin-top:4px}
-
-@media (max-width:1040px){
-  .ow-tl{grid-template-columns:minmax(0,1fr)}
-  .ow-pages{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
-}
-@media (max-width:560px){
-  .ow-info{grid-template-columns:minmax(0,1fr)}
-  .ow-lane{grid-template-columns:62px minmax(0,1fr);gap:6px}
-  .ow-lane>span{font-size:11px}
-  .ow-scale{margin-left:68px}
-  .ow-head{left:calc(68px + (100% - 68px) * var(--p,0))}
-  .ow-trk b{font-size:0}
-  .ow-seg button small{display:none}
-  .ow-pages .v-cap{font-size:11.5px}
-  .ow-axis .yr{font-size:10.5px}
-  .ow-axis .yr:nth-child(2){visibility:hidden}
-  .ow-docs{grid-template-columns:minmax(0,1fr)}
-}
-
-/* v43 첫머리 */
+.ow-pairs span{display:block;margin-top:4px;font-size:14px;color:var(--ink-2)}
+.ow-pairs span.kc{display:inline-block;margin:0}
+.ow-game{margin:14px 0}
 .ow-game figure{margin:0;min-width:0}
-.ow-role ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.75}
-.ow-role .v-panel:first-child{background:color-mix(in srgb,var(--pc) 12%,var(--card))}
-.ow-map{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:28px;border-top:2px solid var(--pc)}
-.ow-map li{break-inside:avoid;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft);font:700 15.5px/1.55 "Pretendard Variable",sans-serif}
-.ow-map span{font:800 12.5px/1.95 "Pretendard Variable",sans-serif;color:var(--accent)}
-@media (max-width:760px){.ow-map{columns:1}}
 .ow-game img{aspect-ratio:16/10;object-fit:cover}
-.ow-nw{white-space:nowrap}
-
-/* v45 · 문제(공식 글 연표) · 이유 ② · 해법 ② · 설계 방향 */
-.ow-map1{columns:1;text-wrap:balance}
-.ow-map1 li{grid-template-columns:72px minmax(0,1fr)}
-.ow-axis i.off{background:var(--ink-3);border-color:var(--ink-3)}
-.ow-offl li::before{background:var(--ink-3);border-color:var(--ink-3)}
-.ow-offl q{display:block;margin-top:6px;font-size:13px;line-height:1.5;color:var(--ink-2);font-style:italic;overflow-wrap:anywhere}
-.ow-offl a{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent)}
-.ow-off .v-note{margin-top:14px}
-.ow-mine{margin-top:16px;background:color-mix(in srgb,var(--pc) 12%,var(--card))}
-.ow-mine p:not(.ow-k){margin:0;font:700 16px/1.6 "Pretendard Variable",sans-serif;color:var(--ink)}
-.ow-load ul{list-style:none;margin:0;padding:0}
-.ow-load li{padding:10px 0;border-top:1px solid var(--line-soft);font-size:15px;line-height:1.6;color:var(--ink-2)}
-.ow-load li b{display:block;font:800 13px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3)}
-.ow-load .on{background:color-mix(in srgb,var(--pc) 12%,var(--card))}
-.ow-load .on li{color:var(--ink);font-weight:700}
-.ow-load p:not(.ow-k){margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--ink-3)}
-.ow-jobs{margin:6px 0 12px;padding-left:18px;color:var(--ink);font-size:15.5px;line-height:1.8}
-.ow-note{margin:0;font-size:14px;line-height:1.65;color:var(--ink-3)}
-.ow-share{border-top:2px solid var(--pc);margin-top:8px}
-.ow-share .r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) minmax(0,1.3fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line-soft);align-items:center}
-.ow-share .r.h span{font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3)}
-.ow-share b{font:800 15.5px/1.5 "Pretendard Variable",sans-serif;min-width:0}
-.ow-share span{font-size:14.5px;line-height:1.55;color:var(--ink-2);min-width:0}
-.ow-share .done{color:var(--ink);font-weight:700}
-.ow-share .done::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc);margin-right:8px;vertical-align:1px}
-.ow-share small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-3);margin:2px 0 0 17px}
-.ow-share .next{color:var(--ink-3);border:1px dashed var(--line);border-radius:8px;padding:6px 10px;justify-self:start}
-@media (max-width:560px){.ow-share .r{grid-template-columns:minmax(0,1fr);gap:4px}.ow-share .r.h{display:none}}
-
-/* v45 finish: chronological evidence uses the existing visual language. */
-.ow-history{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;gap:0 32px}
-.ow-history li{position:relative;padding:18px 0 20px 20px;border-top:1px solid var(--line);min-width:0}
-.ow-history li::before{content:"";position:absolute;left:0;top:24px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.ow-history time{display:block;font-size:14px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-.ow-history b{display:block;margin-top:4px;font-size:19px;line-height:1.4}
-.ow-history span{display:block;margin-top:5px;font-size:14px;color:var(--ink-2);line-height:1.6}
-.ow-history li:last-child{grid-column:1/-1}
-.ow-exception{padding:14px 0;border-top:1px solid var(--line);margin-top:0;max-width:58em}
-.ow-reading{margin-top:24px;max-width:40em}
-.ow-reading h3{font-size:17px;margin:0 0 8px;color:var(--accent)}
-.ow-reading p{font-size:18px;line-height:1.7;color:var(--ink-2);margin:0}
-.ow-reading strong{color:var(--ink)}
-.ow-source-list{list-style:none;margin:0;padding:0}
-.ow-source-list li{padding:16px 0;border-bottom:1px solid var(--line-soft)}
-.ow-source-list h3{font-size:16px;margin:0 0 8px}
-.ow-source-list q{display:block;margin:8px 0;font-size:14px;overflow-wrap:anywhere}
-.ow-source-list a{font-size:14px;color:var(--accent)}
-.ow-burdens{margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.ow-burdens div{border-top:1px solid var(--line);padding-top:12px}
-.ow-burdens dt{font-weight:800;color:var(--accent);font-size:14px}
-.ow-burdens dd{margin:6px 0 0;color:var(--ink-2);font-size:15px;line-height:1.65}
-.ow-milestones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.ow-milestones li{border-top:2px solid var(--accent);padding:16px 0;min-width:0}
-.ow-milestones time{display:block;color:var(--accent);font-weight:800}
-.ow-milestones b{display:block;font-size:18px;margin:6px 0;line-height:1.45}
-.ow-milestones span{font-size:14px;color:var(--ink-2);line-height:1.6}
-.ow-combo-more .v-panel{margin:8px 0 20px}
-.ow-combo-more .ow-seg{flex-wrap:wrap;border-radius:12px}
-.ow-combo-more .ow-seg button small{font-size:12px}
-.ow-combo-more .ow-lanes{overflow:hidden}
-.ow-share [role="cell"]{overflow-wrap:anywhere}
-.v-flow{list-style:none;padding-left:0}
-@media(max-width:600px){.ow-history,.ow-burdens,.ow-milestones{grid-template-columns:minmax(0,1fr)}.ow-history li:last-child{grid-column:auto}.ow-history b{font-size:18px}.ow-milestones{gap:8px}.ow-nw{white-space:normal}.ow-share .r{gap:8px}}
-
-.ow-rook-loop>li{position:relative;padding:18px 22px 18px 0}
-.ow-rook-loop>li::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 "Pretendard Variable",sans-serif;margin-bottom:12px}
-.ow-rook-loop>li:not(:last-child)::after{content:"";position:absolute;top:32px;left:36px;right:8px;height:1px;background:var(--line)}
-@media(max-width:760px){.ow-rook-loop>li{padding:12px 0 12px 44px}.ow-rook-loop>li::before{position:absolute;left:0;top:12px}.ow-rook-loop>li:not(:last-child)::after{left:13px;top:44px;bottom:-12px;right:auto;width:1px;height:auto}}
-
-/* v45 합치기 · 공식 기록 시간축과 펼친 인용 */
-#ow-problem .ow-axis{margin:8px 14px 6px}
-#ow-problem .ow-official{margin:20px 0 4px}
-
-
-/* 2026-12-02 표지: 좁은 화면에서는 가운데 윈스턴 쪽을 보이고, 제목이 읽히게 한 단계 어둡게 */
-@media (max-width:760px){.v-hero{background-position:center,46% 0;box-shadow:inset 0 0 0 2000px rgba(11,11,12,.3)}}
-.kc{display:inline-block}
+/* 오버워치 페이지 끝 */
 </style>
 <link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
 </head>
 <body data-p="overwatch">
-<header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">오버워치 설계 제안: 탱커의 정보 부담은 UI로, 후방 호위는 공격 영웅으로 나누는 설계</span><a class="btn" href="../downloads/오버워치_설계_제안.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero" style="--bg-img:url('../assets/ow-cover-team.webp')">
+<header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">오버워치 설계 제안: 탱커에게 협력의 재미를 돌려주는 UI와 영웅</span><a class="btn" href="../downloads/오버워치_설계_제안.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero ow-open" style="--bg-img:url('../assets/ow-cover-team.webp')">
   <div class="in">
-
-    <h1><span class="ow-nw">〈오버워치〉는</span> 다섯 명씩 두 팀이 겨루는 영웅 슈팅 게임입니다</h1>
-    <p class="lead"><span class="kc">5대5 역할 큐를 기준으로 탱커의 부담을 분석했습니다.</span> <span class="kc"><span class="kc">정보를 전달하는 UI와 후방 호위를 맡는 공격 영웅 ‘룩’,</span> <span class="kc">두 제안서로 풀었습니다.</span></span></p>
-
-    <p class="ow-bgcap"><span class="kc">배경: 〈오버워치〉 공식 영웅 단체 그림.</span> <span class="kc">© Blizzard Entertainment</span></p>
+    <div>
+      <h1><span class="kc">오버워치의 핵심 재미는</span> <span class="kc">총싸움보다 <em>협력</em>입니다</span></h1>
+      <p class="lead"><span class="kc"><span class="kc">가장 짜릿한 순간을 꼽으라면,</span> <span class="kc">혼자 헤드샷으로 다 잡는 장면보다</span> <span class="kc">두 궁극기가 맞물리는 이 장면이</span> <span class="kc">먼저 떠오릅니다.</span></span> <span class="kc"><span class="kc">그런데 맨 앞에 서는 탱커는</span> <span class="kc">등 뒤의 팀이 안 보여,</span> <span class="kc">이 재미를 느끼기 어렵습니다.</span></span> <span class="kc"><span class="kc">탱커 기피의 근본 원인이 여기에 있다고 진단하고,</span> <span class="kc">UI로 풀어 봤습니다.</span></span></p>
+    </div>
+    <figure class="ow-film"><video src="../assets/ow-coop.mp4" poster="../assets/ow-coop.webp" width="640" height="400" controls loop muted playsinline preload="auto" aria-label="오버워치 대회 중계 장면. 탱커 자리야가 중력자탄으로 적을 한곳에 묶고, 공격 영웅 한조가 그 자리에 용의 일격을 쏘아 여럿을 한꺼번에 쓰러뜨린다"></video>
+        <ol class="ow-lines"><li data-at="0"><b>자리야</b><span><span class="kc"><span class="kc">중력자탄으로</span> <span class="kc">적을 한곳에 묶습니다.</span></span></span></li><li data-at="2.4"><b>한조</b><span><span class="kc"><span class="kc">그 자리로</span> <span class="kc">용의 일격을 쏩니다.</span></span></span></li><li data-at="4.4"><b>함께</b><span><span class="kc"><span class="kc">용이 지나가며</span> <span class="kc">여럿이 쓰러집니다.</span></span></span></li></ol></figure>
+    <dl class="v-facts">
+      <div><dt>게임</dt><dd><span class="kc">5대5</span> <span class="kc">영웅 슈팅</span><small><span class="kc">탱커 1, 공격 2,</span> <span class="kc">힐러 2</span></small></dd></div>
+      <div><dt>제안</dt><dd><span class="kc">등 뒤가</span> <span class="kc">보이는 UI</span><small><span class="kc">후방을 지키는</span> <span class="kc">신규 영웅 룩</span></small></dd></div>
+      <div><dt>작업</dt><dd><span class="kc">개인 기획,</span> <span class="kc">제안서 두 편</span><small><span class="kc">UI 13장,</span> <span class="kc">룩 19쪽</span></small></dd></div>
+    </dl>
+    <p class="ow-bgcap"><span class="kc">영상: OGN 중계.</span> <span class="kc">배경: 공식 영웅 그림 © Blizzard Entertainment</span></p>
   </div>
 </header>
 
 <div class="v-wrap">
   <aside class="v-spine" aria-label="기획의 핵심"><p>핵심만 이어 읽기</p><ol></ol></aside>
   <main class="v-main">
-
-    <section class="v-beat" id="ow-game" data-step="게임" data-short="5대5 영웅 슈팅, 탱커 1, 공격 2, 지원 2">
-      <h2><span class="kc">탱커 1, 공격 2, 지원 2,</span> <span class="kc">역할이 다른 <em>다섯 영웅</em>이 한 팀입니다</span></h2>
-      <p class="v-sub"><span class="kc">1인칭으로 싸우며 화물 호위나 거점 점령 같은 목표를 다툽니다.</span> <span class="kc"><span class="kc">총싸움의 모양이지만,</span> <span class="kc">서로 다른 역할이 맞물리는 팀플레이가</span> <span class="kc">핵심 재미라고 봤습니다.</span></span> <span class="kc"><span class="kc">제안서는 여기에 등 뒤의 팀을 읽는 UI와,</span> <span class="kc">후방을 지키는 공격 영웅을 더합니다.</span></span></p>
-      <div class="v-two ow-game">
-        <figure class="v-vis"><img class="v-shot zoom" src="../assets/4101036e57f61a91dfa8a218.webp" alt="오버워치 영웅 여럿이 함께 선 공식 그림의 일부"></figure>
-        <figure class="v-vis"><img class="v-shot zoom" src="../assets/1370dc4d290f0a23f2e6ad23.webp" alt="탱커 영웅 자리야가 입자포를 들고 적에게 다가가는 장면"></figure>
-      </div>
-      <p class="v-cap">© Blizzard Entertainment</p>
+    <section class="v-beat" id="ow-fun" data-step="핵심 재미" data-short="협력의 재미는 팀을 보는 데서 시작한다">
+      <h2><span class="kc">협력의 재미는</span> <span class="kc"><em>팀을 보는</em> 데서</span> <span class="kc">시작합니다</span></h2>
+      <p class="v-sub"><span class="kc"><span class="kc">조준을 겨루는 다른 총게임과 달리,</span> <span class="kc">오버워치는 역할이 다른 영웅들이</span> <span class="kc">합을 맞춰 전황을 뒤집는 재미로 합니다.</span></span></p>
+      <div class="ow-loop"><ol aria-label="협력의 재미가 도는 루프"><li><img src="../assets/ow-coop-see.webp" width="480" height="270" loading="lazy" alt="한조의 화면. 통로 끝에 적이 묶인 보랏빛 자리가 보인다"><b>팀을 본다</b><span><span class="kc">자리야가</span> <span class="kc">적을 묶은 자리를</span> <span class="kc">한조가 보고</span></span></li><li><img src="../assets/ow-coop-aim.webp" width="480" height="270" loading="lazy" alt="한조가 그 자리로 용의 일격을 쏜 순간"><b>때를 맞춘다</b><span><span class="kc">그 자리로</span> <span class="kc">용을 쏘면</span></span></li><li><img src="../assets/ow-coop-win.webp" width="480" height="270" loading="lazy" alt="붉은 용이 묶인 적들을 지나가는 관전 화면"><b>함께 터뜨린다</b><span><span class="kc">적 여럿이</span> <span class="kc">한꺼번에 쓰러집니다</span></span></li></ol><p class="back"><span>또 하고 싶어집니다</span></p></div>
+      <details class="v-more"><summary>오버워치 소개와, 협력을 핵심 재미로 본 근거</summary><div class="in">
+        <p><span class="kc">1인칭으로 싸우며 화물 호위나 거점 점령 같은 목표를 다툽니다.</span> <span class="kc"><span class="kc">한 팀은 앞을 막는 탱커 1명,</span> <span class="kc">적을 쓰러뜨리는 공격 2명,</span> <span class="kc">아군을 회복시키는 지원 2명입니다.</span></span> <span class="kc">이 페이지에서는 지원을 힐러라고 부릅니다.</span></p>
+        <div class="v-two ow-game">
+          <figure><img class="v-shot zoom" src="../assets/4101036e57f61a91dfa8a218.webp" loading="lazy" alt="오버워치 영웅 여럿이 함께 선 공식 그림의 일부"></figure>
+          <figure><img class="v-shot zoom" src="../assets/1370dc4d290f0a23f2e6ad23.webp" loading="lazy" alt="탱커 영웅 자리야가 입자포를 들고 적에게 다가가는 장면"></figure>
+        </div>
+        <p class="v-cap">© Blizzard Entertainment</p>
+        <p><span class="kc"><span class="kc">3월 UI 제안서에서는</span> <span class="kc">순수한 조준 대결을 원하는 유저는 카운터 스트라이크나 발로란트를 고르고,</span> <span class="kc">오버워치 유저는 전황을 뒤집는 궁극기 연계와 팀원과의 협력을 기대한다고 봤습니다.</span></span> <span class="kc"><span class="kc">겉은 FPS지만</span> <span class="kc">본질은 AOS에 더 가깝고,</span> <span class="kc">맵과 영웅 조합에 맞춰 역할을 나누는 데서 핵심 재미가 나온다는 주장입니다.</span></span></p>
+        <p><span class="kc"><span class="kc">첫 화면의 중계 영상은</span> <span class="kc">한 팀이 여섯 명이던 때의 프로 경기입니다.</span></span></p>
+      </div></details>
     </section>
 
-    <section class="v-beat" id="ow-role" data-step="역할" data-short="혼자 분석하고 쓴 제안서 두 편">
-      <h2><span class="kc">탱커 기피의 원인을 <em>혼자 분석</em>하고,</span> <span class="kc">제안서 두 편으로 답했습니다</span></h2>
-      <p class="v-sub"><span class="kc">2023년 게시판에 처음 쓴 문제의식을,</span> <span class="kc">2026년 UI 제안서와 신규 영웅 제안서로 정리했습니다.</span></p>
-      <div class="v-two ow-role">
-        <div class="v-panel"><h3>UI 제안서, 2026.03</h3><ul><li>탱커 기피를 정보 부족과 역할 과부하로 나눈 분석</li><li>미니맵, 파티 상태창, 탑뷰 데스캠, 13장</li></ul></div>
-        <div class="v-panel"><h3>신규 영웅 룩 제안서, 2026.05</h3><ul><li>6대6에서 두 탱커가 나누던 후방 호위를 공격 역할군에</li><li>스킬, 수치, 콤보 설계, 19쪽</li></ul></div>
+    <section class="v-beat" id="ow-blind" data-step="빠진 탱커" data-short="탱커는 등 뒤가 안 보여 그 재미에서 빠진다">
+      <h2><span class="kc">탱커는 등 뒤가 안 보여</span> <span class="kc">이 재미의 <em>루프에서 빠져</em></span> <span class="kc">있습니다</span></h2>
+      <p class="v-sub"><span class="kc"><span class="kc">방금 그 장면을 연 탱커 자리야의 화면에도</span> <span class="kc">한조는 보이지 않습니다.</span></span> <span class="kc"><span class="kc">힐러는 뒤에서 팀을 다 보지만,</span> <span class="kc">탱커는 보이스로 듣지 못하면</span> <span class="kc">까막눈으로 싸워야 합니다.</span></span></p>
+      <div class="ow-eyes">
+        <figure><svg viewBox="0 0 444 286" fill="none" role="img" aria-label="위에서 본 대형. 맨 뒤 힐러의 시야가 탱커와 아군, 적을 모두 덮는다"><defs><linearGradient id="ow-g1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8fd0ff" stop-opacity=".55"/><stop offset="1" stop-color="#8fd0ff" stop-opacity=".12"/></linearGradient></defs><rect width="444" height="286" fill="#0d1117"/><path d="M96 0h252l30 286H66z" fill="#18212f"/><path d="M222 250L-92 0h628z" fill="url(#ow-g1)"/><circle cx="148" cy="40" r="9" fill="#e2445f"/><circle cx="196" cy="26" r="9" fill="#e2445f"/><circle cx="248" cy="28" r="9" fill="#e2445f"/><circle cx="298" cy="42" r="9" fill="#e2445f"/><path d="M176 88Q222 58 268 88" stroke="#8fd0ff" stroke-width="5" stroke-linecap="round"/><path transform="translate(222 112) scale(1.0)" d="M0-19l16 6v12c0 11-7.500 17-16 21-8.500-4-16-10-16-21v-12z" fill="#f29068"/><circle cx="146" cy="148" r="14" fill="#2f8fd0"/><circle cx="302" cy="144" r="14" fill="#2f8fd0"/><circle cx="264" cy="196" r="14" fill="#2f8fd0"/><path d="M256 196h16M264 188v16" stroke="#ffd34d" stroke-width="5"/><circle cx="222" cy="252" r="14" fill="#2f8fd0" stroke="#fff" stroke-width="3"/><path d="M214 252h16M222 244v16" stroke="#ffd34d" stroke-width="5"/></svg><figcaption><b>힐러의 눈</b><span>앞의 팀이 다 보입니다</span><ol class="ow-mini"><li>팀을 본다</li><li>때를 맞춘다</li><li>함께 터뜨린다</li></ol></figcaption></figure>
+        <figure class="cut"><svg viewBox="0 0 444 286" fill="none" role="img" aria-label="같은 대형. 맨 앞 탱커의 시야에는 적만 들어오고, 등 뒤의 아군은 어둠 속에 있다"><defs><linearGradient id="ow-g2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f29068" stop-opacity=".6"/><stop offset="1" stop-color="#f29068" stop-opacity=".14"/></linearGradient></defs><rect width="444" height="286" fill="#0d1117"/><path d="M96 0h252l30 286H66z" fill="#18212f"/><path d="M0 118h444v168H0z" fill="#07090d" fill-opacity=".72"/><path d="M222 108L86 0h272z" fill="url(#ow-g2)"/><circle cx="148" cy="40" r="9" fill="#e2445f"/><circle cx="196" cy="26" r="9" fill="#e2445f"/><circle cx="248" cy="28" r="9" fill="#e2445f"/><circle cx="298" cy="42" r="9" fill="#e2445f"/><path d="M176 88Q222 58 268 88" stroke="#8fd0ff" stroke-width="5" stroke-linecap="round"/><path transform="translate(222 112) scale(1.0)" d="M0-19l16 6v12c0 11-7.500 17-16 21-8.500-4-16-10-16-21v-12z" fill="#f29068"/><circle cx="146" cy="160" r="14" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 4"/><text x="146" y="166" text-anchor="middle" fill="#fff" fill-opacity=".7" font-family="Pretendard Variable, sans-serif" font-weight="800" font-size="17">?</text><circle cx="302" cy="156" r="14" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 4"/><text x="302" y="162" text-anchor="middle" fill="#fff" fill-opacity=".7" font-family="Pretendard Variable, sans-serif" font-weight="800" font-size="17">?</text><circle cx="264" cy="204" r="14" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 4"/><text x="264" y="210" text-anchor="middle" fill="#fff" fill-opacity=".7" font-family="Pretendard Variable, sans-serif" font-weight="800" font-size="17">?</text><circle cx="222" cy="254" r="14" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 4"/><text x="222" y="260" text-anchor="middle" fill="#fff" fill-opacity=".7" font-family="Pretendard Variable, sans-serif" font-weight="800" font-size="17">?</text></svg><figcaption><b>탱커의 눈</b><span>적만 보입니다</span><ol class="ow-mini" aria-label="팀을 볼 수 없어 때를 맞추지도, 함께 터뜨리지도 못한다"><li class="x">팀을 본다</li><li class="off">때를 맞춘다</li><li class="off">함께 터뜨린다</li></ol></figcaption></figure>
       </div>
+      <p class="ow-note">방패는 탱커, 십자는 힐러, 파란 원은 공격, 빨간 점은 적입니다.</p>
+      <h3 class="ow-who"><span class="tag tank">탱커의 화면</span> <span class="d">제가 플레이한 라마트라</span> <span class="n">힐러가 쓰러질 때까지 보인 아군 <b>0명</b></span></h3>
+      <figure class="ow-film"><video src="../assets/ow-kingsrow-1-ramattra.mp4" poster="../assets/ow-kingsrow-1-ramattra.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="라마트라 1인칭 영상. 방벽을 펴고 정면의 적 넷을 막다가, 방벽이 깨진 뒤 네메시스로 버티지만 힐을 받지 못한 채 쓰러진다. 등 뒤의 힐러는 한 번도 보이지 않는다"></video>
+        <ol class="ow-lines"><li data-at="0"><b>4분 4초</b><span><span class="kc">앞의 적과 싸웁니다.</span> <span class="kc"><span class="kc">노란 십자가 뜨면</span> <span class="kc">힐을 받는 중입니다.</span></span></span></li><li data-at="5"><b>4분 9초</b><span><span class="kc">방벽을 펴고 적 넷을 막습니다.</span> <span class="kc">체력은 가득합니다.</span></span></li><li data-at="7.4"><b>4분 11초</b><span><span class="kc"><span class="kc">등 뒤에서 힐러 둘이 쓰러지지만,</span> <span class="kc">보이지 않습니다.</span></span></span></li><li data-at="9.45"><b>4분 13초</b><span><span class="kc">방벽이 깨집니다.</span> <span class="kc"><span class="kc">힐이 끊긴 줄도 모르고,</span> <span class="kc">네메시스 형태로 변신해</span> <span class="kc">더 버팁니다.</span></span></span></li><li data-at="16.4"><b>4분 20초</b><span><span class="kc"><span class="kc">힐을 받지 못한 채</span> <span class="kc">쓰러집니다.</span></span></span></li></ol></figure>
+      <p class="ow-note"><span class="kc"><span class="kc">처치 기록(킬로그)과 생존 인원,</span> <span class="kc">자막은 지웠습니다.</span></span> <span class="kc"><span class="kc">처치 기록은 힐러가 쓰러진 뒤에야 떠서,</span> <span class="kc">보고 알면 늦습니다.</span></span> <span class="kc">시각은 리플레이 기준입니다.</span></p>
+      <h3 class="ow-who"><span class="tag heal">힐러의 화면</span> <span class="d">같은 시간의 아나</span> <span class="n">계속 보인 아군 <b>2명</b></span></h3>
+      <figure class="ow-film"><video src="../assets/ow-kingsrow-2-ana.mp4" poster="../assets/ow-kingsrow-2-ana.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="아나 1인칭 영상. 라마트라와 주노를 보며 힐을 주다가 4분 9초에 공격받고, 4분 11초에 시온에게 쓰러진다"></video>
+        <ol class="ow-lines"><li data-at="0"><b>4분 5초</b><span><span class="kc"><span class="kc">라마트라도, 다른 힐러 주노도</span> <span class="kc">다 보입니다.</span></span></span></li><li data-at="4.2"><b>4분 9초</b><span><span class="kc"><span class="kc">공격을 받아 체력이</span> <span class="kc">절반으로 줄어듭니다.</span></span></span></li><li data-at="6.2"><b>4분 11초</b><span><span class="kc">적 시온에게 쓰러집니다.</span> <span class="kc">곧바로 주노도 쓰러집니다.</span></span></li></ol></figure>
+      <details class="v-more"><summary>영상에서 손댄 곳</summary><div class="in">
+        <p><span class="kc"><span class="kc">왕의 길 빠른 대전의 리플레이,</span> <span class="kc">4분 4초부터 22초까지입니다.</span></span> <span class="kc"><span class="kc">영상과 그림 모두 처치 기록과 생존 인원을 지웠고,</span> <span class="kc">탱커와 힐러의 화면에서는 리플레이에만 있는 위쪽 정보창까지 지웠습니다.</span></span> <span class="kc"><span class="kc">라마트라 화면에서는 가운데의 덫 파괴 알림과</span> <span class="kc">게임 자막도 지웠습니다.</span></span> <span class="kc"><span class="kc">닉네임은 흐리게 가리거나</span> <span class="kc">영웅 이름으로 바꿨습니다.</span></span></p>
+        <p><span class="kc"><span class="kc">실제 게임에서는 4분 11초에</span> <span class="kc">오른쪽 위 처치 기록에 아나와 주노가 뜨고,</span> <span class="kc">자막에도 ‘죽어가는 소리’가 나옵니다.</span></span> <span class="kc">둘 다 힐러가 쓰러진 뒤입니다.</span> <span class="kc"><span class="kc">그 전인 4분 9초에는 시온의 궁극기 대사가 나오지만,</span> <span class="kc">누구를 노리는지는 알 수 없습니다.</span></span></p>
+        <p><span class="kc"><span class="kc">적힌 시각은 리플레이 재생 시각이고,</span> <span class="kc">영상 위 주황 숫자는 남은 경기 시간입니다.</span></span> <span class="kc"><span class="kc">영상은 아군 트레이서가 먼저 쓰러져</span> <span class="kc">네 명이 다섯 명을 상대하는 때에 시작합니다.</span></span></p>
+      </div></details>
     </section>
 
-    <section class="v-beat" id="ow-intent" data-step="보여 줄 것" data-short="기피의 이유를 찾고, 짐을 역할군마다 나눈다">
-      <h2><span class="kc">탱커가 기피되는 <em>이유</em>를 찾고,</span> <span class="kc">그 짐을 <em>역할군마다 나눠 지는</em> 설계</span></h2>
-      <div class="v-two ow-start">
-        <figure class="v-vis ow-gif">
-          <div class="ow-gif-frame">
-            <img class="still" src="../assets/792bfe26c0a5b1e1051fcf9a.webp" alt="중력자탄에 묶인 적들 위로 용의 일격이 지나가는 오버워치 중계 화면">
-            <img class="anim" src="../assets/7710ab189ea13570c918622d.gif" alt="중력자탄으로 적을 모은 뒤 용의 일격을 이어 맞히는 7초 장면" hidden>
-            <button type="button" class="ow-gif-btn" aria-pressed="false" hidden>움직이는 장면 보기</button>
-          </div>
-          <figcaption class="v-cap">중력자탄과 용의 일격, OGN 중계 영상</figcaption>
-        </figure>
-        <ol class="ow-map ow-map1" aria-label="이어질 장면">
-          <li><span>이유</span>등 뒤는 보이지 않고, 맡을 일은 많습니다</li>
-          <li><span>공식 기록</span>대기 방식을 바꿔도 탱커 부족은 반복됩니다</li>
-          <li><span>UI 제안</span>앞의 싸움을 놓지 않고, 등 뒤를 읽게 합니다</li>
-          <li><span>영웅 제안</span>공격 영웅 룩이 후방 호위를 나눠 맡습니다</li>
-          <li><span>설계 방향</span>룩을 시작으로, 역할군마다 부담을 나눌 선택지를 더합니다</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="v-beat" id="ow-information" data-step="이유 ①" data-short="협력이 재미인데, 탱커는 등 뒤의 팀을 볼 수 없다">
-      <h2><span class="kc">협력이 재미인 게임에서,</span> <span class="kc">탱커는 <em>등 뒤의 팀</em>을</span> <span class="kc">볼 수 없습니다</span></h2>
-      <p class="v-sub"><span class="kc"><span class="kc">오버워치의 핵심 재미는 총싸움이 아니라</span> <span class="kc">팀플레이, 곧 협력이라고 봤습니다.</span></span> <span class="kc"><span class="kc">하지만 앞에서 싸우는 탱커는</span> <span class="kc">팀이 지금 어떤 상황인지 모릅니다.</span></span> <span class="kc"><span class="kc">힐이 끊겨도 모른 채 버티고,</span> <span class="kc">알게 됐을 때는 이미 늦습니다.</span></span> <span class="kc"><span class="kc">협력할 수 없다는 이 답답함을,</span> <span class="kc">탱커가 기피되는 근본 원인으로 봤습니다.</span></span></p>
-      <div class="ow-case ow-story">
-        <p class="ow-k">실제 장면, 왕의 길 4분 4초~22초</p>
-        <h3 class="ow-case-h"><span class="kc">힐이 끊긴 것을 제때 몰라,</span> <span class="kc">앞에서 버티다 쓰러졌습니다</span></h3>
-        <p class="v-sub"><span class="kc">제가 라마트라로 플레이한 빠른 대전입니다.</span> <span class="kc"><span class="kc">앞에서 버틸지 뒤로 빠질지는</span> <span class="kc">힐이 계속 들어오느냐에 달려 있습니다.</span></span> <span class="kc">먼저 제 화면만 보여 드리겠습니다.</span></p>
-        <section class="ow-step">
-          <h4><span class="ow-no">1</span><span><span class="kc">제 화면에서는,</span> <span class="kc">등 뒤를 알 수 없었습니다</span></span></h4>
-          <figure><video src="../assets/ow-kingsrow-1-ramattra.mp4" poster="../assets/ow-kingsrow-1-ramattra.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="라마트라 1인칭 영상. 방벽을 펴고 정면의 적 넷을 막는 동안 처치 기록에 아나와 주노가 뜨고, 방벽이 깨진 뒤 네메시스로 버티다 힐을 받지 못한 채 쓰러진다"></video>
-            <ol class="ow-lines" aria-label="라마트라 1인칭 영상의 시각별 설명"><li data-at="0"><b>4분 4초</b><span><span class="kc">앞으로 나가며 싸웁니다.</span> <span class="kc"><span class="kc">노란 십자가 뜨면</span> <span class="kc">힐을 받는 중입니다.</span></span></span></li><li data-at="5"><b>4분 9초</b><span><span class="kc">방벽을 펴고 적 넷을 막습니다.</span> <span class="kc"><span class="kc">더 버틸지, 뒤로 빠질지</span> <span class="kc">정할 때입니다.</span></span></span></li><li data-at="7.5"><b>4분 11초</b><span><span class="kc">오른쪽 위에 처치 기록 두 줄이 뜹니다.</span> <span class="kc">힐러 둘이 이미 쓰러졌습니다.</span></span></li><li data-at="9.45"><b>4분 13초</b><span><span class="kc">방벽이 깨집니다.</span> <span class="kc"><span class="kc">곧 네메시스로 바꿔</span> <span class="kc">더 버팁니다.</span></span></span></li><li data-at="14.5"><b>4분 18초</b><span><span class="kc">막기를 올립니다.</span> <span class="kc"><span class="kc">정면 피해만 줄어,</span> <span class="kc">뒤를 돌아볼 수 없습니다.</span></span></span></li><li data-at="16.4"><b>4분 20초</b><span><span class="kc">힐을 받지 못한 채</span> <span class="kc">쓰러집니다.</span></span></li></ol></figure>
-          <p class="ow-after"><span class="kc">1인칭 화면에는 앞의 적만 보입니다.</span> <span class="kc"><span class="kc">등 뒤에서 오는 힐은</span> <span class="kc">노란 십자로만 짐작하는데,</span> <span class="kc">그 십자가 4분 10초를 끝으로</span> <span class="kc">다시 뜨지 않았습니다.</span></span> <span class="kc"><span class="kc"><span class="kc">하지만 방벽이 공격을 막는 동안에는</span> <span class="kc">체력이 가득해서,</span></span> <span class="kc"><span class="kc">힐이 끊긴 건지</span> <span class="kc">받을 필요가 없는 건지</span> <span class="kc">알 수 없었습니다.</span></span></span></p>
-        </section>
-        <section class="ow-step">
-          <h4><span class="ow-no">2</span><span><span class="kc">처치 기록(킬로그)을 보고 알면,</span> <span class="kc">이미 늦습니다</span></span></h4>
-          <table class="ow-late">
-            <caption class="ow-sr">같은 시각에 등 뒤에서 벌어진 일과 제 화면에 보인 것</caption>
-            <thead><tr><th scope="col">시각</th><th scope="col">등 뒤에서는</th><th scope="col">제 화면에서는</th></tr></thead>
-            <tbody class="on"><tr class="tg"><th colspan="3" scope="rowgroup">여기서 알았어야 합니다</th></tr><tr><th scope="row">4분 8초</th><td><span class="kc">시온이 주노를</span> <span class="kc">쏘기 시작합니다</span></td><td><span class="kc">알려 주는 표시가</span> <span class="kc">없습니다</span></td></tr><tr><th scope="row">4분 9초</th><td><span class="kc">아나의 체력이</span> <span class="kc">절반으로 줄어듭니다</span></td><td><span class="kc">방벽을 펴고</span> <span class="kc">적 넷을 막습니다</span></td></tr></tbody>
-            <tbody class="mid"><tr class="tg"><th colspan="3" scope="rowgroup">처치 기록은 여기서 뜹니다</th></tr><tr><th scope="row">4분 11초</th><td>아나와 주노가 쓰러집니다</td><td><span class="kc">처치 기록 두 줄로</span> <span class="kc">처음 알 수 있습니다</span></td></tr></tbody>
-            <tbody class="end"><tr class="tg"><th colspan="3" scope="rowgroup">알아도 늦습니다</th></tr><tr><th scope="row">4분 13초</th><td><span class="kc">힐을 줄 사람이</span> <span class="kc">없습니다</span></td><td>방벽이 깨집니다</td></tr><tr><th scope="row">4분 20초</th><td><span class="kc">힐러 둘은 아직</span> <span class="kc">부활 전입니다</span></td><td><span class="kc">힐 없이 버티다</span> <span class="kc">쓰러집니다</span></td></tr></tbody>
-          </table>
-          <p class="ow-after"><span class="kc"><span class="kc">처치 기록은</span> <span class="kc">힐러가 쓰러진 뒤에야 뜹니다.</span></span> <span class="kc"><span class="kc"><span class="kc">그때는 힐을 줄 사람이 없고</span> <span class="kc">방벽도 2초 뒤에 깨지니,</span></span> <span class="kc"><span class="kc">탱커에게 남은 일은</span> <span class="kc">힐 없이 버티다 쓰러지는 것뿐입니다.</span></span></span></p>
-          <p class="ow-after"><span class="kc"><span class="kc">그래서 힐러가 맞기 시작하거나</span> <span class="kc">힐을 받을 각이 무너지는 순간,</span></span> <span class="kc"><span class="kc">처치 기록보다 먼저</span> <span class="kc">판단할 수 있어야 합니다.</span></span></p>
-        </section>
-        <section class="ow-step">
-          <h4><span class="ow-no">3</span><span><span class="kc">처치 기록이 뜨기 전부터,</span> <span class="kc">힐러는 맞고 있었습니다</span></span></h4>
-          <figure><video src="../assets/ow-kingsrow-2-ana.mp4" poster="../assets/ow-kingsrow-2-ana.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="아나 1인칭 영상. 라마트라 뒤에서 힐을 주다가 4분 9초에 공격받고, 4분 11초에 시온에게 쓰러진다"></video>
-            <ol class="ow-lines" aria-label="아나 1인칭 영상의 시각별 설명"><li data-at="0"><b>4분 5초</b><span><span class="kc">같은 시간, 아나의 화면입니다.</span> <span class="kc"><span class="kc">뒤에서 라마트라에게</span> <span class="kc">힐을 주고 있습니다.</span></span></span></li><li data-at="4.2"><b>4분 9초</b><span><span class="kc">공격을 받아 체력이</span> <span class="kc">절반으로 줄어듭니다.</span></span></li><li data-at="6.2"><b>4분 11초</b><span><span class="kc">시온에게 쓰러집니다.</span> <span class="kc">곧바로 주노도 쓰러집니다.</span></span></li></ol></figure>
-          <p class="ow-after"><span class="kc"><span class="kc">제가 방벽을 펴는 순간,</span> <span class="kc">아나의 체력은 절반으로 줄었습니다.</span></span> <span class="kc"><span class="kc">같은 때를 아나의 뒤에서 보면,</span> <span class="kc">앞과 뒤가 한 화면에 들어옵니다.</span></span></p>
-          <figure class="ow-next"><video src="../assets/ow-kingsrow-3-third.mp4" poster="../assets/ow-kingsrow-3-third.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="아나 뒤에서 본 3인칭 영상. 멀리 문 앞에서는 라마트라가 버티고, 가까이에서는 시온이 날아들어 힐러를 쓰러뜨린다"></video>
-            <ol class="ow-lines" aria-label="3인칭 영상의 시각별 설명"><li data-at="0"><b>4분 6초</b><span><span class="kc">문 앞에 라마트라,</span> <span class="kc">그 뒤에 아나가 있습니다.</span></span></li><li data-at="3.8"><b>4분 10초</b><span><span class="kc">오른쪽에서</span> <span class="kc">시온이 날아듭니다.</span></span></li><li data-at="5.2"><b>4분 11초</b><span><span class="kc">아나와 주노가 쓰러집니다.</span> <span class="kc"><span class="kc">라마트라는 여전히</span> <span class="kc">앞을 막고 있습니다.</span></span></span></li></ol></figure>
-        </section>
-        <section class="ow-step">
-          <h4><span class="ow-no">4</span><span><span class="kc">위에서 보면,</span> <span class="kc">빠져야 했던 순간이 보입니다</span></span></h4>
-          <figure><video src="../assets/ow-kingsrow-4-sky.mp4" poster="../assets/ow-kingsrow-4-sky.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="위에서 내려다본 영상. 라마트라가 앞에서 적 넷을 막는 동안 시온이 오른쪽 골목으로 돌아 들어와 아나와 주노를 쓰러뜨린다"></video>
-            <ol class="ow-lines" aria-label="스카이뷰 영상의 시각별 설명"><li data-at="0"><b>4분 4초</b><span><span class="kc">시온이 오른쪽 골목으로</span> <span class="kc">돌아 들어옵니다.</span></span></li><li data-at="5"><b>4분 9초</b><span><span class="kc">라마트라가 방벽을 펴는 사이,</span> <span class="kc">시온이 힐러 쪽으로 파고듭니다.</span></span></li><li data-at="7.2"><b>4분 11초</b><span><span class="kc">아나와 주노가 쓰러집니다.</span> <span class="kc">이제 힐을 줄 사람이 없습니다.</span></span></li><li data-at="9.45"><b>4분 13초</b><span><span class="kc">방벽이 깨집니다.</span> <span class="kc"><span class="kc">빠질 때를 놓친 라마트라는</span> <span class="kc">곧 네메시스로 바꿔 더 버팁니다.</span></span></span></li><li data-at="16.4"><b>4분 20초</b><span><span class="kc">힐러 둘이 쓰러지고 9초 뒤,</span> <span class="kc">라마트라도 쓰러집니다.</span></span></li></ol></figure>
-          <p class="ow-after"><span class="kc"><span class="kc">4분 9초에 알았다면,</span> <span class="kc">방벽만 펴 두고 바로 뒤로</span> <span class="kc">빠졌을 장면입니다.</span></span> <span class="kc"><span class="kc"><span class="kc">그때 알 수 없어서</span> <span class="kc">물러날 때를 놓쳤고,</span></span> <span class="kc"><span class="kc">네메시스로 더 버티며</span> <span class="kc">적 넷의 공격을</span> <span class="kc">힐 없이 받아 냈습니다.</span></span></span></p>
-        </section>
-        <section class="ow-step">
-          <h4><span class="ow-no">5</span><span><span class="kc">힐러가 살아 있어도,</span> <span class="kc">힐은 끊깁니다</span></span></h4>
-          <ul class="ow-cut" aria-label="힐러가 살아 있어도 힐을 받지 못하는 세 상황">
-            <li><svg viewBox="0 0 300 190" fill="none" role="img" aria-label="탱커 뒤에 있어야 할 힐러가 옆길로 멀리 가 버린 그림"><path d="M90 38L120 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="90" cy="26" r="9" fill="#e2445f"/><path d="M130 38L140 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="130" cy="26" r="9" fill="#e2445f"/><path d="M170 38L160 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="170" cy="26" r="9" fill="#e2445f"/><path d="M210 38L180 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="210" cy="26" r="9" fill="#e2445f"/><path d="M106 76Q150 52 194 76" stroke="#8fd0ff" stroke-width="5" stroke-linecap="round"/><path d="M150 82l15 6v11c0 10-7 16-15 20-8-4-15-10-15-20V88z" fill="#2f8fd0"/><path d="M133 166C92 182 46 172 44 136" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/><circle cx="150" cy="160" r="14" stroke="#fff" stroke-opacity=".65" stroke-width="2" stroke-dasharray="4 4"/><text x="150" y="166" text-anchor="middle" fill="#fff" fill-opacity=".85" font-family="Pretendard Variable, sans-serif" font-weight="800" font-size="17">?</text><circle cx="44" cy="114" r="14" fill="#2f8fd0"/><path d="M36 114h16M44 106v16" stroke="#ffd34d" stroke-width="5"/></svg><p><span class="kc">힐러가 아예</span> <span class="kc">다른 쪽으로 갔을 때</span></p></li>
-            <li><svg viewBox="0 0 300 190" fill="none" role="img" aria-label="힐러가 탱커 뒤에 있지만 벽에 가려 힐이 닿지 않는 그림"><path d="M90 38L120 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="90" cy="26" r="9" fill="#e2445f"/><path d="M130 38L140 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="130" cy="26" r="9" fill="#e2445f"/><path d="M170 38L160 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="170" cy="26" r="9" fill="#e2445f"/><path d="M210 38L180 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="210" cy="26" r="9" fill="#e2445f"/><path d="M106 76Q150 52 194 76" stroke="#8fd0ff" stroke-width="5" stroke-linecap="round"/><path d="M150 82l15 6v11c0 10-7 16-15 20-8-4-15-10-15-20V88z" fill="#2f8fd0"/><path d="M234 154L166 110" stroke="#ffd34d" stroke-width="4" stroke-dasharray="7 6"/><rect x="176" y="88" width="30" height="62" rx="3" fill="#3b4557" stroke="#64718a" stroke-width="1.5"/><path d="M184 120l14 14M198 120l-14 14" stroke="#ff8093" stroke-width="5" stroke-linecap="round"/><circle cx="246" cy="162" r="14" fill="#2f8fd0"/><path d="M238 162h16M246 154v16" stroke="#ffd34d" stroke-width="5"/></svg><p><span class="kc">뒤에 있어도,</span> <span class="kc">이동 중이거나 시야가 막혀</span> <span class="kc">힐이 닿지 않을 때</span></p></li>
-            <li><svg viewBox="0 0 300 190" fill="none" role="img" aria-label="힐러가 탱커 바로 뒤에 있지만 적에게 공격받아 힐을 주지 못하는 그림"><path d="M90 38L120 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="90" cy="26" r="9" fill="#e2445f"/><path d="M130 38L140 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="130" cy="26" r="9" fill="#e2445f"/><path d="M170 38L160 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="170" cy="26" r="9" fill="#e2445f"/><path d="M210 38L180 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="210" cy="26" r="9" fill="#e2445f"/><path d="M106 76Q150 52 194 76" stroke="#8fd0ff" stroke-width="5" stroke-linecap="round"/><path d="M150 82l15 6v11c0 10-7 16-15 20-8-4-15-10-15-20V88z" fill="#2f8fd0"/><path d="M196 158l-27 1M196 169l-27-2" stroke="#e2445f" stroke-width="3.5" stroke-linecap="round"/><circle cx="208" cy="164" r="10" fill="#e2445f"/><path d="M143 126l14 14M157 126l-14 14" stroke="#ff8093" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="162" r="14" fill="#2f8fd0"/><path d="M142 162h16M150 154v16" stroke="#ffd34d" stroke-width="5"/></svg><p><span class="kc">뒤에서 적에게 시달려</span> <span class="kc">힐을 줄 틈이 없을 때</span></p></li>
+    <section class="v-beat" id="ow-miss" data-step="놓친 3초" data-short="힐러 둘이 쓰러지는 3초를 몰랐다">
+      <h2><span class="kc">힐러 둘이 쓰러지는</span> <span class="kc"><em>3초 동안</em></span> <span class="kc">탱커는 몰랐습니다</span></h2>
+      <p class="v-sub"><span class="kc"><span class="kc">적 영웅 시온이 뒤로 돌아 들어와</span> <span class="kc">힐러 둘을 쓰러뜨렸습니다.</span></span></p>
+      <h3 class="ow-who first"><span class="tag out">밖에서 본 화면</span> <span class="d">아나의 뒤에서 본 같은 순간</span></h3>
+      <figure class="ow-film"><video src="../assets/ow-kingsrow-3-third.mp4" poster="../assets/ow-kingsrow-3-third.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="아나 뒤에서 본 3인칭 영상. 멀리 문 앞에서는 라마트라가 버티고, 가까이에서는 시온이 날아들어 힐러를 쓰러뜨린다"></video>
+        <ol class="ow-lines"><li data-at="0"><b>4분 6초</b><span><span class="kc"><span class="kc">문 앞에 라마트라,</span> <span class="kc">그 뒤에 아나가 있습니다.</span></span></span></li><li data-at="3.8"><b>4분 10초</b><span><span class="kc"><span class="kc">오른쪽에서</span> <span class="kc">시온이 날아듭니다.</span></span></span></li><li data-at="5.2"><b>4분 11초</b><span><span class="kc"><span class="kc">아나가 쓰러지고,</span> <span class="kc">화면 위로 뛰어오른 주노도 쓰러집니다.</span></span> <span class="kc"><span class="kc">라마트라는 여전히</span> <span class="kc">앞을 막고 있습니다.</span></span></span></li></ol></figure>
+      <h3 class="ow-who"><span class="tag out">밖에서 본 화면</span> <span class="d">위에서 내려다본 전체 장면</span></h3>
+      <figure class="ow-film"><video src="../assets/ow-kingsrow-4-sky.mp4" poster="../assets/ow-kingsrow-4-sky.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="위에서 내려다본 영상. 라마트라가 앞에서 적 넷을 막는 동안 시온이 오른쪽 골목으로 돌아 들어와 아나와 주노를 쓰러뜨린다"></video>
+        <ol class="ow-lines"><li data-at="0"><b>4분 4초</b><span><span class="kc"><span class="kc">시온이 오른쪽 골목으로</span> <span class="kc">돌아 들어옵니다.</span></span></span></li><li data-at="5"><b>4분 9초</b><span><span class="kc"><span class="kc">라마트라가 방벽을 펴는 사이,</span> <span class="kc">시온이 힐러 쪽으로 파고듭니다.</span></span></span></li><li data-at="7.2"><b>4분 11초</b><span><span class="kc">아나와 주노가 쓰러집니다.</span></span></li><li data-at="9.45"><b>4분 13초</b><span><span class="kc">방벽이 깨집니다.</span> <span class="kc"><span class="kc">물러날 때를 놓친 채</span> <span class="kc">더 버팁니다.</span></span></span></li><li data-at="16.4"><b>4분 20초</b><span><span class="kc"><span class="kc">힐러 둘이 쓰러지고 9초 뒤,</span> <span class="kc">라마트라도 쓰러집니다.</span></span></span></li></ol></figure>
+      <div class="ow-q"><ol class="ow-when" style="--n:6" aria-label="등 뒤에서 벌어진 일과 제 화면에 보인 것">
+        <li class="hd"><span class="t"></span><b class="a">등 뒤</b><b class="b">제 화면</b></li>
+        <li style="--c:2"><time class="t">4:08</time><span class="a on"><span class="kc">주노가</span> <span class="kc">맞기 시작</span></span><span class="b on"><span class="kc">맞는다는</span> <span class="kc">표시 없음</span></span></li>
+        <li style="--c:4"><time class="t">4:09</time><span class="a on"><span class="kc">아나의 체력</span> <span class="kc">절반</span></span><span class="b on"><span class="kc">방벽을 폄</span></span></li>
+        <li style="--c:6"><time class="t">4:10</time><span class="a"></span><span class="b on"><span class="kc">마지막 힐</span></span></li>
+        <li style="--c:8"><time class="t">4:11</time><span class="a on"><span class="kc">힐러 둘</span> <span class="kc">쓰러짐</span></span><span class="b"></span></li>
+        <li class="band miss" style="--s:3;--e:9"><span><span class="kc"><strong>3초</strong></span> <span class="kc"><span class="kc">모르고</span> <span class="kc">지나간 시간</span></span></span></li>
+        <li class="pre" style="--c:10"><time class="t">4:13</time><span class="a"></span><span class="b on"><span class="kc">방벽이</span> <span class="kc">깨짐</span></span></li>
+        <li class="jump" style="--c:12"><time class="t">4:20</time><span class="a"></span><span class="b on"><span class="kc">저도</span> <span class="kc">쓰러짐</span></span></li>
+        <li class="band late" style="--s:9;--e:13"><span><span class="kc"><strong>9초</strong></span> <span class="kc"><span class="kc">힐러 없이</span> <span class="kc">버틴 시간</span></span></span></li>
+      </ol></div>
+      <p class="ow-say"><span class="kc"><span class="kc">알았다면 방벽만 펴 두고</span> <span class="kc">뒤로 쭉 빠졌을 장면입니다.</span></span></p>
+      <h3 class="ow-h3"><span class="kc">힐러가 살아 있어도</span> <span class="kc">힐은 끊깁니다</span></h3>
+      <ul class="ow-cut" aria-label="힐러가 살아 있어도 힐을 받지 못하는 세 상황">
+            <li><svg viewBox="0 0 300 190" fill="none" role="img" aria-label="탱커 뒤에 있어야 할 힐러가 옆길로 멀리 가 버린 그림"><path d="M90 38L120 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="90" cy="26" r="9" fill="#e2445f"/><path d="M130 38L140 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="130" cy="26" r="9" fill="#e2445f"/><path d="M170 38L160 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="170" cy="26" r="9" fill="#e2445f"/><path d="M210 38L180 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="210" cy="26" r="9" fill="#e2445f"/><path d="M106 76Q150 52 194 76" stroke="#8fd0ff" stroke-width="5" stroke-linecap="round"/><path d="M150 82l15 6v11c0 10-7 16-15 20-8-4-15-10-15-20V88z" fill="#f29068"/><path d="M133 166C92 182 46 172 44 136" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/><circle cx="150" cy="160" r="14" stroke="#fff" stroke-opacity=".65" stroke-width="2" stroke-dasharray="4 4"/><text x="150" y="166" text-anchor="middle" fill="#fff" fill-opacity=".85" font-family="Pretendard Variable, sans-serif" font-weight="800" font-size="17">?</text><circle cx="44" cy="114" r="14" fill="#2f8fd0"/><path d="M36 114h16M44 106v16" stroke="#ffd34d" stroke-width="5"/></svg><p><span class="kc">아예 다른 쪽으로</span> <span class="kc">갔을 때</span></p></li>
+            <li><svg viewBox="0 0 300 190" fill="none" role="img" aria-label="힐러가 탱커 뒤에 있지만 벽에 가려 힐이 닿지 않는 그림"><path d="M90 38L120 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="90" cy="26" r="9" fill="#e2445f"/><path d="M130 38L140 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="130" cy="26" r="9" fill="#e2445f"/><path d="M170 38L160 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="170" cy="26" r="9" fill="#e2445f"/><path d="M210 38L180 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="210" cy="26" r="9" fill="#e2445f"/><path d="M106 76Q150 52 194 76" stroke="#8fd0ff" stroke-width="5" stroke-linecap="round"/><path d="M150 82l15 6v11c0 10-7 16-15 20-8-4-15-10-15-20V88z" fill="#f29068"/><path d="M234 154L166 110" stroke="#ffd34d" stroke-width="4" stroke-dasharray="7 6"/><rect x="176" y="88" width="30" height="62" rx="3" fill="#3b4557" stroke="#64718a" stroke-width="1.5"/><path d="M184 120l14 14M198 120l-14 14" stroke="#ff8093" stroke-width="5" stroke-linecap="round"/><circle cx="246" cy="162" r="14" fill="#2f8fd0"/><path d="M238 162h16M246 154v16" stroke="#ffd34d" stroke-width="5"/></svg><p><span class="kc">뒤에 있어도</span> <span class="kc">힐이 닿지 않는 각일 때</span></p></li>
+            <li><svg viewBox="0 0 300 190" fill="none" role="img" aria-label="힐러가 탱커 바로 뒤에 있지만 적에게 공격받아 힐을 주지 못하는 그림"><path d="M90 38L120 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="90" cy="26" r="9" fill="#e2445f"/><path d="M130 38L140 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="130" cy="26" r="9" fill="#e2445f"/><path d="M170 38L160 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="170" cy="26" r="9" fill="#e2445f"/><path d="M210 38L180 60" stroke="#e2445f" stroke-width="2.5" opacity=".7"/><circle cx="210" cy="26" r="9" fill="#e2445f"/><path d="M106 76Q150 52 194 76" stroke="#8fd0ff" stroke-width="5" stroke-linecap="round"/><path d="M150 82l15 6v11c0 10-7 16-15 20-8-4-15-10-15-20V88z" fill="#f29068"/><path d="M196 158l-27 1M196 169l-27-2" stroke="#e2445f" stroke-width="3.5" stroke-linecap="round"/><circle cx="208" cy="164" r="10" fill="#e2445f"/><path d="M143 126l14 14M157 126l-14 14" stroke="#ff8093" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="162" r="14" fill="#2f8fd0"/><path d="M142 162h16M150 154v16" stroke="#ffd34d" stroke-width="5"/></svg><p><span class="kc">뒤에서 적에게</span> <span class="kc">시달릴 때</span></p></li>
           </ul>
-          <p class="v-cap"><span class="kc">방패는 탱커, 십자는 힐러, 빨간 점은 적입니다.</span></p>
-          <p class="ow-after"><span class="kc"><span class="kc">왕의 길에서는 힐러가 쓰러져서</span> <span class="kc">처치 기록에라도 떴습니다.</span></span> <span class="kc"><span class="kc"><span class="kc">힐러가 쓰러지지 않고</span> <span class="kc">시온과 싸우고만 있었더라도,</span></span> <span class="kc"><span class="kc">힐을 줄 틈이 없으면</span> <span class="kc">힐은 똑같이 끊깁니다.</span></span></span> <span class="kc"><span class="kc">그럴 때는 처치 기록조차</span> <span class="kc">뜨지 않습니다.</span></span></p>
-        </section>
-        <section class="ow-step">
-          <h4><span class="ow-no">6</span><span><span class="kc">그렇다고 뒤를 돌아보면,</span> <span class="kc">앞의 싸움을 포기해야 합니다</span></span></h4>
-          <p class="ow-after"><span class="kc"><span class="kc">앞의 적을 겨누는 신경과</span> <span class="kc">등 뒤의 팀을 살피는 신경은</span> <span class="kc">서로 부딪칩니다.</span></span> <span class="kc"><span class="kc">라마트라의 방벽은 앞만 가리고,</span> <span class="kc">네메시스의 막기도 정면 피해만 줄여 줍니다.</span></span> <span class="kc"><span class="kc">힐러를 확인하려고 시야를 돌리는 순간</span> <span class="kc">적 넷에게 등을 내줍니다.</span></span> <span class="kc"><span class="kc">실력이 비등할수록</span> <span class="kc">그 한순간이 승부를 가르니,</span></span> <span class="kc">사실상 돌아볼 수 없습니다.</span> <span class="kc"><span class="kc">남은 방법은 보이스인데,</span> <span class="kc">맞고 있는 힐러에게는</span> <span class="kc">말할 틈이 없습니다.</span></span></p>
-          <div class="v-two ow-crit">
-            <ul class="ow-info" aria-label="협력에 필요한 정보 네 가지와 확인 비용">
+      <details class="v-more"><summary>힐이 끊긴 줄 몰랐던 까닭</summary><div class="in">
+        <p><span class="kc"><span class="kc">앞에서 버틸지 뒤로 빠질지는</span> <span class="kc">힐이 계속 들어오느냐에 달려 있습니다.</span></span> <span class="kc"><span class="kc">등 뒤에서 오는 힐은 노란 십자로만 짐작하는데,</span> <span class="kc">그 십자는 4분 10초를 끝으로 다시 뜨지 않았습니다.</span></span> <span class="kc"><span class="kc">방벽이 공격을 막는 동안에는 체력이 가득해서,</span> <span class="kc">힐이 끊긴 건지 받을 필요가 없는 건지 알 수 없었습니다.</span></span></p>
+        <p><span class="kc"><span class="kc">4분 11초에 처치 기록을 보더라도</span> <span class="kc">그때는 힐을 줄 사람이 없고, 방벽도 2초 뒤에 깨집니다.</span></span> <span class="kc"><span class="kc">힐러가 쓰러지지 않고 시온에게 시달리기만 했다면</span> <span class="kc">처치 기록조차 뜨지 않습니다.</span></span> <span class="kc"><span class="kc">그래서 힐러가 맞기 시작하거나 힐을 받을 각이 무너지는 순간에</span> <span class="kc">먼저 판단할 수 있어야 합니다.</span></span></p>
+        <p><span class="kc"><span class="kc">그때 알 수 없어서 물러날 때를 놓쳤고,</span> <span class="kc">네메시스로 더 버티며 적 넷의 공격을 힐 없이 받아 냈습니다.</span></span> <span class="kc"><span class="kc">4분 18초에는 막기까지 올렸지만,</span> <span class="kc">막기는 정면 피해만 줄여 줍니다(<a href="https://overwatch.blizzard.com/en-us/news/23875436/" target="_blank" rel="noopener">블리자드 라마트라 개발 이야기</a>).</span></span></p>
+        <p><span class="kc">3인칭과 스카이뷰는 리플레이의 자유 시점입니다.</span></p>
+      </div></details>
+    </section>
+
+    <section class="v-beat" id="ow-cause" data-step="근본 원인" data-short="핵심 재미에서 빠져 있어 탱커를 피한다">
+      <h2><span class="kc">핵심 재미에서 빠져 있는 것을</span> <span class="kc"><em>탱커 기피의 근본 원인</em>으로</span> <span class="kc">진단했습니다</span></h2>
+      <p class="v-sub"><span class="kc"><span class="kc">앞을 겨누는 신경과</span> <span class="kc">등 뒤를 살피는 신경이 부딪칩니다.</span></span> <span class="kc"><span class="kc">실력이 비등할수록</span> <span class="kc">뒤를 돌아보기는 사실상 불가능합니다.</span></span></p>
+      <div class="ow-loop cut"><ol aria-label="끊어진 탱커의 루프"><li><img src="../assets/ow-tank-blind.webp" width="480" height="270" loading="lazy" alt="라마트라의 화면. 방벽 너머로 적만 보인다"><b>팀이 안 보인다</b><span><span class="kc">돌아보는 순간</span> <span class="kc">앞의 싸움을 포기합니다</span></span></li><li><img src="../assets/ow-tank-hold.webp" width="480" height="270" loading="lazy" alt="라마트라가 두 팔을 올려 막으며 버티는 화면"><b>믿고 버틴다</b><span><span class="kc">그 믿음이 깨진</span> <span class="kc">순간을 모릅니다</span></span></li><li><img src="../assets/ow-tank-fall.webp" width="480" height="270" loading="lazy" alt="라마트라가 쓰러진 화면"><b>혼자 쓰러진다</b></li></ol><p class="back"><span>협력할 수 없는 답답함에<br> 탱커를 피합니다</span></p></div>
+      <details class="v-more"><summary>점수판(TAB)과 보이스만으로는 부족한 까닭</summary><div class="in">
+        <p><span class="kc">협력에 필요한 정보는 네 가지입니다.</span> <span class="kc"><span class="kc">조합과 궁극기는 TAB으로 볼 수 있지만,</span> <span class="kc">아군의 위치와 피격은</span> <span class="kc">시야를 돌려야 알 수 있습니다.</span></span></p>
+        <ul class="ow-info" aria-label="협력에 필요한 정보 네 가지와 확인 비용">
               <li><span class="ow-cost">TAB 한 번</span><b>아군, 적군 조합</b><span><span class="kc">내 기본 역할이 정해집니다</span></span></li>
               <li><span class="ow-cost">TAB 한 번</span><b>궁극기 현황</b><span><span class="kc">교전의 변수가 됩니다</span></span></li>
               <li class="on"><span class="ow-cost">시야를 돌려 확인</span><b>아군의 위치</b><span><span class="kc">힐러가 닿는 범위 안에서</span> <span class="kc">내가 움직일 폭이 정해집니다</span></span></li>
               <li class="on"><span class="ow-cost">시야를 돌려 확인</span><b>아군의&nbsp;피격, 스킬&nbsp;상황</b><span><span class="kc">후방 위협과</span> <span class="kc">연계 시점을 판단합니다</span></span></li>
             </ul>
-            <figure class="v-vis"><img class="v-shot zoom" src="../assets/203983044824b133deeb79ff.webp" alt="UI 제안서 6쪽. 정보 파악의 필요성에서 탱커 기피까지 다섯 단계로 이어지는 원인 분석"><figcaption class="v-cap">UI 제안서 6쪽, 원인 분석</figcaption></figure>
-          </div>
-        </section>
-        <div class="ow-end">
-          <p class="ow-lead"><span class="kc">그래서 탱커는</span> <span class="kc"><span class="kc">팀을 믿고</span> <span class="kc">버틸 수밖에 없습니다.</span></span></p>
-          <ol class="v-flow ow-rook-loop ow-chain" style="--n:4" aria-label="신경의 경합에서 탱커 기피까지">
-            <li><b>신경이 부딪칩니다</b><span><span class="kc">총싸움과 팀플레이가</span> <span class="kc">같은 신경을 나눠 씁니다.</span></span></li>
-            <li><b>돌아볼 수 없습니다</b><span><span class="kc">뒤를 보는 순간</span> <span class="kc">앞의 싸움을 포기하게 됩니다.</span></span></li>
-            <li><b>믿고 버팁니다</b><span><span class="kc">팀이 이렇게 해 줄 거라는</span> <span class="kc">머릿속 그림에 기댑니다.</span></span></li>
-            <li><b>깨진 순간을 모릅니다</b><span><span class="kc">팀이 그림과 달리 움직여도</span> <span class="kc">알 수 없어 답답합니다.</span></span></li>
-          </ol>
-          <p class="ow-claim"><span class="kc">협력이 재미인 게임에서</span> <span class="kc">협력할 수 없다는 답답함이,</span> <span class="kc">탱커 기피의 뿌리라고 봤습니다.</span></p>
-          <p class="ow-after"><span class="kc"><span class="kc">그래서 탱커의 신경을</span> <span class="kc">화면이 아껴 줘야 합니다.</span></span> <span class="kc"><span class="kc"><span class="kc">팀이 기대와 다르게 움직여도,</span> <span class="kc">시야를 돌리거나</span> <span class="kc">앞의 싸움을 포기하는 손해 없이</span></span> <span class="kc"><span class="kc">바로 알아차리고,</span> <span class="kc">그에 맞춰 움직일 수 있어야 합니다.</span></span></span> <span class="kc"><span class="kc">그래야 협력의 재미가 살아나고,</span> <span class="kc">탱커를 피할 이유도 줄어든다고 봤습니다.</span></span> <span class="kc"><span class="kc">이 생각으로 그린 화면이</span> <span class="kc"><a href="#ow-ui">해법 ①의 UI</a>입니다.</span></span></p>
-        </div>
-        <p class="v-note"><span class="kc">닉네임은 가리고 그 자리에 영웅 이름을 적었습니다.</span> <span class="kc">첫 영상에서는 리플레이에만 있는 위쪽 정보창을 지웠습니다.</span> <span class="kc">3인칭과 스카이뷰는 리플레이의 자유 시점입니다.</span> <span class="kc">막기가 정면 피해만 줄인다는 설명은</span> <span class="kc"><a href="https://overwatch.blizzard.com/en-us/news/23875436/" target="_blank" rel="noopener">블리자드 라마트라 개발 이야기</a>에 있습니다.</span></p>
-      </div>
-      <details class="v-more"><summary>원문의 분류</summary><div class="in">
-        <p><span class="kc"><span class="kc">논리 초안(OW-05)⁠은</span> <span class="kc">정보의 파악 방법을 넷으로 나눴습니다.</span></span> <span class="kc"><span class="kc">① 아군, 상대 조합</span> <span class="kc">(TAB으로 해결 가능)</span></span> <span class="kc"><span class="kc">② 아군 궁극기 현황</span> <span class="kc">(TAB으로 해결 가능)</span></span> <span class="kc"><span class="kc">③ 아군의 위치(1인칭 화면에 다 담기지 않아</span> <span class="kc">화면을 계속 돌려야 하고,</span> <span class="kc">교전이 급박하면 보이스로만 가능)</span></span> <span class="kc">④ 아군의 피상황, 스킬 여부.</span></p>
-        <p><span class="kc"><span class="kc">④에는 확인 수단을 따로 적지 않았고,</span> <span class="kc">이어서 “1인칭 화면의 특성상 에임을 희생하면서 정보를 획득해야함”⁠으로 묶었습니다.</span></span> <span class="kc"><span class="kc">6번에 넣은 네 칸의 설명은</span> <span class="kc">원문 문단 4~7과 기획 정리 노트에서 옮겼습니다.</span></span></p>
+        <p><span class="kc"><span class="kc">라마트라의 방벽은 앞만 가리고,</span> <span class="kc">네메시스의 막기도 정면 피해만 줄여 줍니다.</span></span> <span class="kc"><span class="kc">힐러를 확인하려고 시야를 돌리는 순간</span> <span class="kc">적 넷에게 등을 내줍니다.</span></span> <span class="kc"><span class="kc">보이스도 맞고 있는 힐러에게</span> <span class="kc">말할 틈이 있을 때만 들립니다.</span></span></p>
+        <p><span class="kc"><span class="kc">그래서 탱커의 신경을</span> <span class="kc">화면이 아껴 줘야 합니다.</span></span> <span class="kc"><span class="kc">팀이 기대와 다르게 움직여도</span> <span class="kc">앞의 싸움을 포기하지 않고 알아차려야,</span> <span class="kc">협력의 재미가 살아나고 탱커를 피할 이유도 줄어든다고 봤습니다.</span></span></p>
+        <figure class="v-vis ow-p6"><img class="v-shot zoom" src="../assets/203983044824b133deeb79ff.webp" loading="lazy" alt="UI 제안서 6쪽. 정보 파악의 필요성에서 탱커 기피까지 다섯 단계로 이어지는 원인 분석"><figcaption class="v-cap">3월 UI 제안서 6쪽, 원인 분석</figcaption></figure>
+        <p><span class="kc"><span class="kc">논리 초안⁠은</span> <span class="kc">정보의 파악 방법을 넷으로 나눴습니다.</span></span> <span class="kc"><span class="kc">① 아군, 상대 조합</span> <span class="kc">(TAB으로 해결 가능)</span></span> <span class="kc"><span class="kc">② 아군 궁극기 현황</span> <span class="kc">(TAB으로 해결 가능)</span></span> <span class="kc"><span class="kc">③ 아군의 위치(1인칭 화면에 다 담기지 않아</span> <span class="kc">화면을 계속 돌려야 하고,</span> <span class="kc">교전이 급박하면 보이스로만 가능)</span></span> <span class="kc">④ 아군의 피상황, 스킬 여부.</span></p>
+        <p><span class="kc"><span class="kc">④에는 확인 수단을 따로 적지 않았고,</span> <span class="kc">이어서 “1인칭 화면의 특성상 에임을 희생하면서 정보를 획득해야함”⁠으로 묶었습니다.</span></span> <span class="kc"><span class="kc">위 네 칸의 설명은</span> <span class="kc">원문 문단 4~7과 기획 정리 노트에서 옮겼습니다.</span></span></p>
         <p class="ow-src2"><span class="kc">같은 초안에 원인과 방향도 적었습니다.</span> <span class="kc"><span class="kc">“전투를 위한 FPS 신경 요소와</span> <span class="kc">AOS 신경 요소가 경합을 함.”</span></span> <span class="kc"><span class="kc">“협력의 재미가 핵심인 게임에서</span> <span class="kc">협력 불가능성의 구조가 존재.”</span></span> <span class="kc"><span class="kc">“협력을 위한 정보를 시스템이 떠먹여 줘야</span> <span class="kc">협력의 재미가 부활한다.”</span></span></p>
       </div></details>
     </section>
 
-    <section class="v-beat" id="ow-responsibility" data-step="이유 ②" data-short="둘이 나누던 일을 혼자 진다">
-      <h2><span class="kc">6대6에서 탱커 둘이 나누던 일을,</span> <span class="kc">5대5에서는 <em>혼자</em> 집니다</span></h2>
-      <p class="v-sub"><span class="kc">정면을 유지하면서 후방 침투까지 막기는 어렵습니다.</span> <span class="kc">여기에 책임 집중과 영웅 교체를 위한 숙련 부담이 겹친다고 봤습니다.</span></p>
-      <div class="v-two ow-load">
-        <div class="v-panel"><p class="ow-k">6대6, 탱커 둘</p>
-          <ul><li><b>메인 탱커</b>정면 싸움, 화물</li><li><b>서브 탱커</b>전면 보조, 후방 견제</li></ul></div>
-        <div class="v-panel on"><p class="ow-k">5대5, 탱커 하나</p>
-          <ul><li><b>탱커</b>정면 싸움, 화물, 전면 보조, 후방 견제</li></ul>
-          <p><span class="kc">정면을 떠나면 전선이,</span> <span class="kc">머무르면 후방이 비는 선택에 놓입니다.</span></p></div>
-      </div>
-      <dl class="ow-burdens">
-        <div><dt>책임 집중</dt><dd>한 명의 판단이 전선과 아군 생존에 함께 영향을 줍니다.</dd></div>
-        <div><dt>숙련 부담</dt><dd>맵과 상대 조합에 맞춰 여러 탱커를 다룰 수 있어야 합니다.</dd></div>
-      </dl>
-      <details class="v-more"><summary>역할 과부하로 본 근거</summary><div class="in">
-        <p><span class="kc">룩 제안서 5쪽에서 6대6과 5대5의 역할 분담을 비교했습니다.</span> <span class="kc">2024년 블리자드 Director’s Take도 6대6 시절에는 탱커 둘 중 한 명이 후방을 지킬 수 있었다고 적었습니다.</span></p>
-      </div></details>
-    </section>
-
-    <section class="v-beat" id="ow-problem" data-step="공식 기록" data-short="대기 방식을 바꿔도 탱커 부족은 반복됐다">
-      <h2><span class="kc">대기 방식을 바꿔도,</span> <span class="kc"><em>탱커 부족</em>은 다시 등장했습니다</span></h2>
-      <p class="v-sub"><span class="kc">2019–2026년 블리자드 공식 기록입니다.</span> <span class="kc"><span class="kc">대기열, 보상,</span> <span class="kc">팀 인원을 바꾼 조치와 이후의 설명을 나란히 놓았습니다.</span></span></p>
-      <div class="ow-axis" aria-hidden="true">
-        <span class="yr" style="--x:0%">2019</span><span class="yr" style="--x:12.5%">2020</span><span class="yr" style="--x:37.5%">2022</span><span class="yr" style="--x:62.5%">2024</span><span class="yr" style="--x:87.5%">2026</span>
-        <i class="off" style="--x:6.3%"></i><i class="off" style="--x:13.5%"></i><i class="off" style="--x:22.9%"></i><i class="off" style="--x:46.9%"></i><i class="off" style="--x:68.8%"></i><i class="off" style="--x:93.8%"></i><i class="off" style="--x:97.9%"></i>
-      </div>
-      <ol class="ow-history" aria-label="공식 조치와 발언, 시간순">
-<li><time>2019.07</time><b>역할별 대기열과 보상</b><span>2-2-2 역할 큐, 부족한 역할에 보상</span></li>
-<li><time>2020.02</time><b>탱커 1명, 공격 3명 실험</b><span>역할별 실제 인원 비율에 맞춘 1-3-2 시험</span></li>
-<li><time>2020.11</time><b>유연한 역할 선택에 우선권</b><span>Flex로 플레이하면 이후 대기 우선권 제공</span></li>
-<li><time>2022.10</time><b>5대5로 대기시간 감소</b><span>한 팀의 탱커 2명 → 1명</span></li>
-<li><time>2024.07</time><b>여전히 적은 탱커 대기 인원</b><span>우선권의 효과는 몇 주 뒤 약해졌다는 회고</span></li>
-<li><time>2026.07</time><b>탱커를 다시 병목으로 지목</b><span>Flex Queue와 Dynamic Queue 시험 예고</span></li>
-<li><time>2026.11</time><b>6대6 역할 큐를 다시 시험</b><span>시즌 6 첫 4주, 전용 밸런스 조정과 함께</span></li>
-      </ol>
-      <blockquote class="ow-official">
+    <section class="v-beat" id="ow-problem" data-step="공식 기록" data-short="대기열을 바꿔도 탱커는 부족했다">
+      <h2><span class="kc">대기열과 인원을 바꿔도</span> <span class="kc"><em>탱커 부족은 되풀이</em>됐습니다</span></h2>
+      <div class="ow-q"><ol class="ow-when ow-policy" style="--n:7" aria-label="블리자드의 조치와 그 뒤에도 남은 탱커 부족">
+        <li class="hd"><span class="t"></span><b class="a">바꾼 것</b><b class="b">남은 문제</b></li>
+        <li style="--c:2"><time class="t">2019.07</time><span class="a on"><span class="kc">역할별 대기열과</span> <span class="kc">보상</span></span><span class="b"></span></li>
+        <li style="--c:4"><time class="t">2020.02</time><span class="a on"><span class="kc">탱커 1,</span> <span class="kc">공격 3</span> <span class="kc">실험</span></span><span class="b"></span></li>
+        <li style="--c:6"><time class="t">2020.11</time><span class="a on"><span class="kc">어떤 역할이든</span> <span class="kc">맡으면 우선권</span></span><span class="b"></span></li>
+        <li style="--c:8"><time class="t">2022.10</time><span class="a on"><span class="kc">5대5 전환,</span> <span class="kc">대기시간 감소</span></span><span class="b"></span></li>
+        <li style="--c:10"><time class="t">2024.07</time><span class="a"></span><span class="b on"><span class="kc">탱커가</span> <span class="kc">여전히 부족</span></span></li>
+        <li style="--c:12"><time class="t">2026.07</time><span class="a"></span><span class="b on"><span class="kc">탱커가</span> <span class="kc">다시 병목</span></span></li>
+        <li style="--c:14"><time class="t">2026.11</time><span class="a on"><span class="kc">6대6 역할별</span> <span class="kc">대기열 재시험</span></span><span class="b"></span></li>
+      </ol></div>
+      <p class="ow-say"><span class="kc"><span class="kc">대기열과 인원은 바뀌었지만,</span> <span class="kc">탱커가 핵심 재미에서 빠지는 구조는</span> <span class="kc">그대로라고 봤습니다.</span></span></p>
+      <p class="ow-note"><span class="kc">기록은 블리자드 공식 발표이고,</span> <span class="kc">원인 해석은 제 분석입니다.</span></p>
+      <details class="v-more"><summary>공식 발언과 출처 7건</summary><div class="in">
+        <blockquote class="ow-official">
         <p lang="en">“players generally queue tank less, leading to longer wait times for all”</p>
         <p class="ko"><span class="kc">탱커로 대기하는 사람이 적어,</span> <span class="kc">모든 역할의 대기시간이 길어진다는 설명입니다.</span></p>
         <footer>애런 켈러(게임 디렉터), Director’s Take, 2024.07, <a href="https://news.blizzard.com/en-us/article/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6" target="_blank" rel="noopener">원문</a></footer>
       </blockquote>
-      <p class="v-note ow-exception"><span class="kc">시기마다 부족한 역할은 달랐습니다.</span> <span class="kc"><span class="kc">2022년 11월에는 지원가 수급이 문제였고,</span> <span class="kc">2024년과 2026년 7월에는 탱커 부족을 다시 언급했습니다.</span></span></p>
-      <div class="ow-reading"><h3>제가 풀고 싶은 지점</h3><p><span class="kc"><span class="kc">대기열과 보상,</span> <span class="kc">인원 조정에 더해 <strong>탱커를 맡기 부담스러운 이유</strong>를 줄여야 한다고 봤습니다.</span></span> <span class="kc">제안서는 교전 중의 정보 부담과 역할 집중에 초점을 맞췄습니다.</span></p></div>
-      <details class="v-more"><summary>공식 발언과 출처 7건</summary><div class="in"><ol class="ow-source-list">
-<li><h3>2019.07 역할별 대기열과 보상</h3><p><span class="kc">각 역할의 대기 인원에 따라 예상 대기시간을 보여 주고,</span> <span class="kc">필요한 역할에 보상을 주는 방식을 소개했습니다.</span></p><a href="https://news.blizzard.com/en-gb/article/23060961/introducing-role-queue" target="_blank" rel="noopener">Introducing Role Queue 원문 ↗</a></li>
-<li><h3>2020.02 탱커 1명, 공격 3명 실험</h3><p><span class="kc">카플란은 탱커가 팀의 기대를 짊어지는 고압적인 역할이라고 설명했습니다.</span> <span class="kc">1-3-2 실험의 목표는 대기시간 단축이었습니다.</span></p><a href="https://news.blizzard.com/en-us/article/23317715/jeff-kaplan-and-michael-heiberg-on-experimental-mode-triple-damage-and-ice-cream-economics" target="_blank" rel="noopener">Triple Damage 공식 인터뷰 원문 ↗</a></li>
-<li><h3>2020.11 유연한 역할 선택에 우선권</h3><p><span class="kc">탱커, 공격,</span> <span class="kc">지원 중 어떤 역할이든 맡는 Flex 참여자에게 우선권을 주어,</span> <span class="kc">역할별 대기 인원 차이를 줄이려 했습니다.</span></p><a href="https://news.blizzard.com/en-us/article/23572231/the-whats-whys-and-hows-of-the-overwatch-priority-pass" target="_blank" rel="noopener">Priority Pass 공식 설명 원문 ↗</a></li>
-<li><h3>2022.10 5대5로 대기시간 감소</h3><p><span class="kc">2024년 공식 회고는 5대5 전환 뒤 대기시간이 크게 줄었다고 설명합니다.</span> <span class="kc">인원 변경이 실제 개선을 만든 점도 함께 봅니다.</span></p><a href="https://news.blizzard.com/en-us/article/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6" target="_blank" rel="noopener">2024 Director’s Take의 2022년 회고 원문 ↗</a></li>
-<li><h3>2024.07 여전히 적은 탱커 대기 인원</h3><p><span class="kc">탱커로 대기하는 비율이 낮아 모든 역할이 기다리게 된다고 설명합니다.</span> <span class="kc">6대6에서는 두 탱커가 전선과 후방 보호를 나눌 수 있었다는 장점도 함께 짚었습니다.</span></p><q lang="en">players generally queue tank less, leading to longer wait times for all</q><a href="https://news.blizzard.com/en-us/article/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6" target="_blank" rel="noopener">5v5와 6v6에 관한 Director’s Take 원문 ↗</a></li>
-<li><h3>2026.07 탱커를 다시 병목으로 지목</h3><p><span class="kc">탱커 두 명을 기다리는 문제를 줄이기 위해,</span> <span class="kc">공격 역할의 일부가 탱커로 전환하거나 대기 인원에 따라 팀 구성을 바꾸는 시험을 예고했습니다.</span></p><q lang="en">Tank (which is our current bottleneck)</q><a href="https://overwatch.blizzard.com/en-us/news/24289101/director-s-take-future-formats/" target="_blank" rel="noopener">Director’s Take: Future Formats 원문 ↗</a></li>
-<li><h3>2026.11 6대6 역할 큐를 다시 시험</h3><p><span class="kc">두 대기 방식 실험이 역할 큐에 대한 기대를 충족하지 못했다고 돌아봤습니다.</span> <span class="kc"><span class="kc">5대5와 6대6을 함께 운영하며,</span> <span class="kc">2-2-2 역할 큐 경쟁전의 4주 시험을 예고했습니다.</span></span></p><a href="https://overwatch.blizzard.com/en-us/news/24316733/directors-take-5v5-and-6v6-better-together/" target="_blank" rel="noopener">Director’s Take: 5v5 and 6v6, Better Together 원문 ↗</a></li>
-      </ol><p><span class="kc">2022년 말의 다른 상황은 <a href="https://overwatch.blizzard.com/en-us/news/23875435/" target="_blank" rel="noopener">시즌 1 개발자 블로그</a>에서 다뤘습니다.</span> <span class="kc"><span class="kc">공식 기록은 문제의 반복을 보여 주는 근거이며,</span> <span class="kc">정보 부담과 역할 집중을 원인으로 연결한 부분은 제 분석입니다.</span></span></p></div></details>
-    </section>
-
-    <section class="v-beat" id="ow-ui" data-step="해법 ①" data-short="앞을 본 채로, 등 뒤를 읽는 화면">
-      <h2><span class="kc">앞의 싸움을 포기하지 않고,</span> <span class="kc"><em>등 뒤를 읽는 화면</em>을</span> <span class="kc">제안합니다</span></h2>
-      <p class="v-sub"><span class="kc"><span class="kc">힐러가 맞기 시작하거나</span> <span class="kc">힐이 막히는 순간을,</span> <span class="kc">처치 기록보다 먼저 알려 줍니다.</span></span> <span class="kc"><span class="kc"><span class="kc">탱커가 신경을 아껴</span> <span class="kc">팀에 맞춰 움직일 수 있어야,</span></span> <span class="kc"><span class="kc">협력의 재미가 살아나고</span> <span class="kc">기피도 줄어든다고 봤습니다.</span></span></span> <span class="kc"><span class="kc">3월 제안서의 미니맵, 핑, 아군 초상화에</span> <span class="kc">힐 상태를 더해 한 화면으로 합쳤습니다.</span></span></p>
-      <div class="ow-sig" id="ow-signal">
-        <figure class="ow-one">
-          <div class="ow-seg ow-one-seg" role="group" aria-label="제안 화면과 지금 화면 바꿔 보기" hidden><button type="button" data-o="new" aria-pressed="true">제안 화면</button><button type="button" data-o="now" aria-pressed="false">지금 화면</button></div>
-          <div class="ow-one-stage"><img class="zoom" data-o="new" src="../assets/ow-ui-total.webp" width="1920" height="1080" alt="라마트라가 방벽으로 적 넷을 막는 화면에 통합 UI를 얹은 시안. 조준점 아래에 붉게 빛나는 아나의 초상화, 오른쪽 아래 스킬 위에 아군 초상화 넷, 왼쪽 위에 반투명한 미니맵이 있다"><img class="zoom" data-o="now" src="../assets/ow-ui-now.webp" width="1920" height="1080" loading="lazy" alt="같은 순간의 지금 화면. 등 뒤의 힐러가 맞고 있다는 표시가 없다" hidden><span class="ow-pin" style="--x:51.6%;--y:73%" aria-hidden="true">1</span><span class="ow-pin" style="--x:75.6%;--y:71.5%" aria-hidden="true">2</span><span class="ow-pin" style="--x:17.4%;--y:6.9%" aria-hidden="true">3</span></div>
-          <figcaption class="v-cap"><span data-o="new"><span class="kc"><span class="kc">왕의 길 리플레이 4분 9초,</span> <span class="kc">라마트라 화면에 얹은 합성 시안입니다.</span></span> <span class="kc"><span class="kc">체력, 스킬, 위치, 부활 시간은</span> <span class="kc">리플레이에서 읽었습니다.</span></span> <span class="kc"><span class="kc"><span class="kc">주노의 힐이 닿는지는</span> <span class="kc">주노의 4분 9초 화면과 위치로 판단했고,</span></span> <span class="kc"><span class="kc">핑은 아나가 시온에게</span> <span class="kc">찍었다고 가정했습니다.</span></span></span> <span class="kc">아래 영상도 같은 기준입니다.</span></span><span data-o="now" hidden><span class="kc">같은 순간의 지금 화면입니다.</span> <span class="kc"><span class="kc">시온의 궁극기 대사는 뜨지만,</span> <span class="kc">등 뒤에서 누가 맞고 있는지는</span> <span class="kc">알 수 없습니다.</span></span></span> <span class="kc"><span class="kc">리플레이에만 있는 위쪽 정보창은 지웠고,</span> <span class="kc">노란 십자는 지금 게임에 있는 회복 표시입니다.</span></span></figcaption>
-        </figure>
-        <ol class="ow-parts" role="list" aria-label="통합 UI의 세 부분">
-          <li><img class="zoom" src="../assets/ow-ui-sign.webp" width="960" height="540" loading="lazy" alt="조준점 아래쪽 고리 위에, 붉게 빛나는 아나의 초상화가 아나가 있는 방향으로 떠 있는 확대 그림"><h3><span class="ow-pin" aria-hidden="true">1</span><span class="ow-sr">1. </span>방향 신호</h3><p class="when">조준하면서 느낍니다</p><p><span class="kc"><span class="kc">힐러가 크게 맞거나 쓰러질 때,</span> <span class="kc">또는 힐을 줄 사람이 없을 때,</span> <span class="kc"><span class="kc">그 힐러의 초상화가</span> <span class="kc">조준점 둘레에 잠깐 뜹니다.</span></span></span> <span class="kc"><span class="kc">아래쪽은 바로 뒤,</span> <span class="kc">오른쪽 아래는 오른쪽 뒤입니다.</span></span></p></li>
-          <li><img class="zoom" src="../assets/ow-ui-party.webp" width="960" height="540" loading="lazy" alt="스킬 위에 놓인 아군 초상화 확대 그림. 아나는 체력이 절반이고 힐이 막혔으며 수면총 7초, 수류탄 3초가 남았다. 주노는 어뢰가 준비됐고, 쓰러진 트레이서는 부활까지 4초 남았다. 주노의 고리에서 파란 칸은 보호막이다"><h3><span class="ow-pin" aria-hidden="true">2</span><span class="ow-sr">2. </span>아군 초상화</h3><p class="when">스킬을 볼 때 함께 봅니다</p><p><span class="kc">내 스킬 바로 위에 있습니다.</span> <span class="kc"><span class="kc">고리는 실시간 체력,</span> <span class="kc">붉은 빛은 피격입니다.</span></span> <span class="kc"><span class="kc">힐이 닿으면 흰 십자,</span> <span class="kc">막히면 빗금 십자가 뜹니다.</span></span> <span class="kc"><span class="kc">숫자는 스킬을 다시 쓸 때까지</span> <span class="kc">남은 초입니다.</span></span> <span class="kc"><span class="kc">쓰러지면 흑백으로 남고,</span> <span class="kc">부활까지 남은 초가 뜹니다.</span></span> <span class="kc"><span class="kc">궁극기가 준비되면</span> <span class="kc">푸른 빛과 체크가 붙습니다.</span></span></p></li>
-          <li><img class="zoom" src="../assets/ow-ui-map.webp" width="960" height="540" loading="lazy" alt="왼쪽 위 미니맵 확대 그림. 나와 주노는 이어진 선, 나와 아나는 끊긴 선으로 이어져 있고, 핑이 찍힌 시온이 붉은 마름모로, 트레이서가 쓰러진 자리가 엑스로 떠 있다"><h3><span class="ow-pin" aria-hidden="true">3</span><span class="ow-sr">3. </span>미니맵</h3><p class="when">판단할 때 봅니다</p><p><span class="kc"><span class="kc">처치 기록을 피해 왼쪽 위에,</span> <span class="kc">뒤가 비치게 둡니다.</span></span> <span class="kc"><span class="kc">아군의 자리와 보는 방향이</span> <span class="kc">실시간으로 움직입니다.</span></span> <span class="kc"><span class="kc">나와 힐러를 이은 선이 끊기면</span> <span class="kc">힐이 막힌 것입니다.</span></span> <span class="kc"><span class="kc">아군이 적에게 핑을 찍으면,</span> <span class="kc">그 자리가 붉은 마름모로 뜨고</span> <span class="kc">②에 말풍선이 붙습니다.</span></span></p></li>
-        </ol>
-        <h3 class="ow-case-h ow-gap"><span class="kc">라마트라 장면에 얹으면,</span> <span class="kc">처치 기록보다 3초 먼저 압니다</span></h3>
-        <p class="ow-sig-p"><span class="kc"><span class="kc">여섯 순간에 멈춰</span> <span class="kc">위 그림과 같은 번호로 설명하고,</span></span> <span class="kc"><span class="kc">이어서 실제 속도로</span> <span class="kc">다시 보여 드립니다.</span></span></p>
-          <figure class="ow-sig-vid"><video src="../assets/ow-kingsrow-5-ui.mp4" poster="../assets/ow-kingsrow-5-ui.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="왕의 길 라마트라 1인칭 화면에 통합 UI를 얹은 합성 영상. 여섯 순간에 멈춰 방향 신호, 아군 초상화, 미니맵을 번호로 설명하고, 첫 신호가 처치 기록보다 3초 먼저 뜬다는 시간선을 보여 준 뒤 실제 속도로 다시 재생한다"></video>
-            <ol class="ow-lines" aria-label="통합 UI 영상의 시각별 설명"><li data-at="0"><b>4분 6초</b><span><span class="kc">평소에는 조용합니다.</span> <span class="kc"><span class="kc">힐러 둘의 힐이 모두 닿아</span> <span class="kc">② 흰 십자와</span> <span class="kc">③ 이어진 선만 보입니다.</span></span></span></li><li data-at="3.1"><b>4분 6초</b><span><span class="kc">곧 벽에 가려, 아나의 힐이 막힙니다.</span> <span class="kc"><span class="kc">② 빗금 십자와</span> <span class="kc">③ 끊긴 선으로 바뀝니다.</span></span></span></li><li data-at="8.83"><b>4분 8초</b><span><span class="kc">주노가 맞습니다.</span> <span class="kc"><span class="kc">① 오른쪽 뒤에 첫 신호가 뜨고,</span> <span class="kc">②와 ③도 함께 붉어집니다.</span></span></span></li><li data-at="13.8"><b>4분 9초</b><span><span class="kc">방벽을 펴자마자, 아나의 체력이 절반입니다.</span> <span class="kc"><span class="kc">② 수면총과 수류탄은</span> <span class="kc">재사용 대기 중.</span></span> <span class="kc">③ 핑이 찍힌 시온이 뜹니다.</span></span></li><li data-at="21.33"><b>4분 11초</b><span><span class="kc">힐러 둘이 쓰러졌습니다.</span> <span class="kc"><span class="kc">① 흑백 초상화 둘,</span> <span class="kc">② 부활까지 12초,</span> <span class="kc">③ 쓰러진 자리가 남습니다.</span></span></span></li><li data-at="28.33"><b>4분 13초</b><span><span class="kc">방벽이 깨집니다.</span> <span class="kc">첫 신호부터 5초 뒤입니다.</span></span></li><li data-at="33.67"><b>실제 속도</b><span><span class="kc">멈추지 않고</span> <span class="kc">처음부터 다시 봅니다.</span></span></li></ol></figure>
-        <p class="ow-after"><span class="kc">첫 신호는 방벽을 펴기도 전에 뜹니다.</span> <span class="kc"><span class="kc">그때 알았다면</span> <span class="kc">방벽만 펴 두고 물러났을 것입니다.</span></span> <span class="kc"><span class="kc"><span class="kc">힐러가 쓰러지지 않고</span> <span class="kc">멀어지거나 가려지기만 해도,</span></span> <span class="kc"><span class="kc">아군 초상화와 미니맵이</span> <span class="kc">바로 바뀝니다.</span></span></span></p>
-        <h3 class="ow-sig-h"><span class="kc"><span class="kc">아군 초상화와 미니맵은</span> <span class="kc">늘 바뀌고,</span></span> <span class="kc"><span class="kc">방향 신호는</span> <span class="kc">급할 때만 뜹니다</span></span></h3>
-        <p class="ow-sig-p"><span class="kc"><span class="kc">팀이 기대와 다르게 움직여도,</span> <span class="kc">앞을 본 채로 알아차리고</span> <span class="kc">다음 행동을 고를 수 있게 했습니다.</span></span> <span class="kc"><span class="kc"><span class="kc">흰 십자는</span> <span class="kc">힐이 닿을 각이 열렸다는 뜻이고,</span></span> <span class="kc"><span class="kc">붉은 빛은</span> <span class="kc">그 힐러가 힐을 줄 틈이</span> <span class="kc">없을 수 있다는 뜻입니다.</span></span></span> <span class="kc"><span class="kc"><span class="kc">한 명이 벽에 가리거나 멀어져도</span> <span class="kc">다른 힐러의 힐이 닿고 있으면,</span></span> <span class="kc">방향 신호는 뜨지 않습니다.</span></span></p>
-        <table class="ow-key" role="table">
-          <caption class="ow-sr">상황마다 방향 신호, 아군 초상화, 미니맵이 어떻게 바뀌고 탱커가 무엇을 고를 수 있는지</caption>
-          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">상황</th><th scope="col" role="columnheader"><span class="hd"><span class="ow-pin" aria-hidden="true">1</span>방향 신호</span></th><th scope="col" role="columnheader"><span class="hd"><span class="ow-pin" aria-hidden="true">2</span>아군 초상화</span></th><th scope="col" role="columnheader"><span class="hd"><span class="ow-pin" aria-hidden="true">3</span>미니맵</span></th><th scope="col" role="columnheader">탱커가 고를 것</th></tr></thead>
-          <tbody role="rowgroup">
-          <tr role="row"><th scope="row" role="rowheader"><b>힐이 닿음</b><small><span class="kc">사거리 안이고,</span> <span class="kc">시야가 트였을 때</span></small></th><td role="cell" data-k="1" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐이 닿음" aria-hidden="true"></span><span>뜨지 않음</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-ok.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>흰 십자</span></span></td><td role="cell" data-k="3" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-ok.webp" width="220" height="220" loading="lazy" alt=""></span><span>이어진 선</span></span></td><td role="cell" class="go"><span><span class="kc">지금처럼</span> <span class="kc">싸웁니다.</span></span></td></tr>
-          <tr role="row"><th scope="row" role="rowheader"><b>힐러가 맞는 중</b><small><span class="kc">방향 신호는 1초 안에</span> <span class="kc">30% 넘게 잃을 때만</span></small></th><td role="cell" data-k="1" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐러가 맞는 중" aria-hidden="true"><img src="../assets/ow-ui-st-p-hit.webp" width="220" height="220" loading="lazy" alt="" class="a-bob"></span><span><span class="kc">붉은 초상화,</span> <span class="kc">두 번 튐</span></span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-hit.webp" width="220" height="220" loading="lazy" alt=""></span></span><span><span class="kc">붉은 빛,</span> <span class="kc">줄어든 고리</span></span></span></td><td role="cell" data-k="3" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-hit.webp" width="220" height="220" loading="lazy" alt=""></span><span>붉은 빛</span></span></td><td role="cell" class="go"><span><span class="kc">도우러 가거나</span> <span class="kc">함께 물러납니다.</span></span></td></tr>
-          <tr role="row"><th scope="row" role="rowheader"><b>힐이 막힘</b><small><span class="kc">벽이나 화물에</span> <span class="kc">시야가 가렸을 때</span></small></th><td role="cell" data-k="1" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐이 막힘" aria-hidden="true"></span><span>뜨지 않음</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-block.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>빗금 십자</span></span></td><td role="cell" data-k="3" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-block.webp" width="220" height="220" loading="lazy" alt=""></span><span>끊긴 선</span></span></td><td role="cell" class="go"><span><span class="kc">몇 걸음 옮겨</span> <span class="kc">각을 엽니다.</span></span></td></tr>
-          <tr role="row"><th scope="row" role="rowheader"><b>힐러가 멀어짐</b><small><span class="kc">다른 쪽으로 가</span> <span class="kc">사거리를 벗어날 때</span></small></th><td role="cell" data-k="1" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐러가 멀어짐" aria-hidden="true"></span><span>뜨지 않음</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-block.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>빗금 십자</span></span></td><td role="cell" data-k="3" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-far.webp" width="220" height="220" loading="lazy" alt=""></span><span><span class="kc">가장자리에</span> <span class="kc">붙은 얼굴</span></span></span></td><td role="cell" class="go"><span><span class="kc">따라가거나</span> <span class="kc">버틸 시간을 줄입니다.</span></span></td></tr>
-          <tr role="row"><th scope="row" role="rowheader"><b>힐러가 쓰러짐</b><small><span class="kc">처치 기록과</span> <span class="kc">같은 순간</span></small></th><td role="cell" data-k="1" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐러가 쓰러짐" aria-hidden="true"><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt="" class="a-drop"></span><span><span class="kc">흑백 초상화,</span> <span class="kc">내려앉음</span></span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt=""></span></span><span><span class="kc">흑백,</span> <span class="kc">부활 시간</span></span></span></td><td role="cell" data-k="3" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-down.webp" width="220" height="220" loading="lazy" alt=""></span><span>쓰러진 자리</span></span></td><td role="cell" class="go"><span><span class="kc">남은 힐러 쪽으로</span> <span class="kc">물러납니다.</span></span></td></tr>
-          <tr role="row"><th scope="row" role="rowheader"><b>힐을 줄 사람이 없음</b><small><span class="kc">0.5초 넘게</span> <span class="kc">이어질 때</span></small></th><td role="cell" data-k="1" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐을 줄 사람이 없음" aria-hidden="true"><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt="" class="a-drop l"><img src="../assets/ow-ui-st-p-block2.webp" width="220" height="220" loading="lazy" alt="" class="a-drop"></span><span><span class="kc">둘 다 뜨고</span> <span class="kc">낮은 소리</span></span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span class="two"><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt=""><img src="../assets/ow-ui-st-p-block2.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>흰 십자 없음</span></span></td><td role="cell" data-k="3" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-none.webp" width="220" height="220" loading="lazy" alt=""></span><span>이어진 선 없음</span></span></td><td role="cell" class="go"><span><span class="kc">방벽만 펴 두고</span> <span class="kc">빠집니다.</span></span></td></tr>
-          <tr role="row"><th scope="row" role="rowheader"><b>아군이 핑을 찍음</b><small><span class="kc">적에게 찍었을 때</span></small></th><td role="cell" data-k="1" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="아군이 핑을 찍음" aria-hidden="true"></span><span>뜨지 않음</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-ping.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>말풍선</span></span></td><td role="cell" data-k="3" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-ping.webp" width="220" height="220" loading="lazy" alt=""></span><span>붉은 마름모</span></span></td><td role="cell" class="go"><span><span class="kc">뒤로 파고든</span> <span class="kc">적에 대비합니다.</span></span></td></tr>
-          </tbody>
-        </table>
-        <p class="v-cap ow-key-hint" hidden>방향 신호 그림을 누르면 움직임을 다시 볼 수 있습니다.</p>
-        <h3 class="ow-sig-h"><span class="kc">앞의 싸움에 쓸 신경을</span> <span class="kc">뺏지 않는 규칙</span></h3>
-        <ol class="ow-rules" role="list">
-          <li><b>조준점 가까이는 비워 둡니다.</b><span><span class="kc"><span class="kc">방향 신호는</span> <span class="kc">조준점에서 떨어진 고리 위에만 뜨고,</span> <span class="kc">2초 안에 사라집니다.</span></span></span></li>
-          <li><b><span class="kc">바뀌는 순간에만,</span> <span class="kc">제자리에서 움직입니다.</span></b><span><span class="kc"><span class="kc">움직이는 아이콘 실험(<a href="https://www.interruptions.net/literature/Bartram-Interact01.pdf" target="_blank" rel="noopener">Bartram 외, 2001</a>)에서,</span> <span class="kc"><span class="kc">색만 바꾼 표시는 시선에서 멀어질수록</span> <span class="kc">놓치는 비율이 6%에서 25%로 늘었지만,</span></span> <span class="kc">움직인 표시는 2% 아래였습니다.</span></span> <span class="kc"><span class="kc"><span class="kc">화면을 가로지르는 움직임은</span> <span class="kc">가장 거슬렸고,</span></span> <span class="kc"><span class="kc">제자리에서 오가는 움직임은</span> <span class="kc">덜 거슬리면서도 잘 보였습니다.</span></span></span></span></li>
-          <li><b><span class="kc">정말 급할 때만</span> <span class="kc">방향 신호를 띄웁니다.</span></b><span><span class="kc"><span class="kc"><span class="kc">힐러가 1초 안에 체력을</span> <span class="kc">30% 넘게 잃거나, 쓰러지거나,</span></span> <span class="kc"><span class="kc">힐을 줄 사람이</span> <span class="kc">0.5초 넘게 없을 때입니다.</span></span></span> <span class="kc"><span class="kc">왕의 길에서 아나의 시야는</span> <span class="kc">4초 사이에 세 번 막혔습니다.</span></span> <span class="kc"><span class="kc">매번 띄우면 신호가 소음이 되므로,</span> <span class="kc"><span class="kc">이때는 아군 초상화와 미니맵만</span> <span class="kc">바뀝니다.</span></span></span></span></li>
-          <li><b><span class="kc">알리기만 하고,</span> <span class="kc">지시하지 않습니다.</span></b><span><span class="kc">버틸지 빠질지는 플레이어가 정합니다.</span> <span class="kc"><span class="kc"><span class="kc">옵션에서 끄거나,</span> <span class="kc">크기와 투명도를 바꾸거나,</span></span> <span class="kc"><span class="kc">아군 초상화를 왼쪽 아래나</span> <span class="kc">미니맵 밑으로 옮길 수 있습니다.</span></span></span></span></li>
-        </ol>
-        <p class="v-note"><span class="kc"><span class="kc">지금 게임에도 아군 상태를 알리는</span> <span class="kc">표시가 있습니다.</span></span> <span class="kc"><span class="kc"><span class="kc">다만 처치 기록 위의</span> <span class="kc">생존 인원과 부활 진행(<a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/08/" target="_blank" rel="noopener">2026년 8월 패치</a>)은</span> <span class="kc">아군이 쓰러진 뒤에야 바뀌고,</span></span> <span class="kc"><span class="kc">벽 너머로 보이는</span> <span class="kc">아군 체력(<a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/" target="_blank" rel="noopener">2월 패치</a>)은</span> <span class="kc">그쪽으로 시야를 돌려야 보입니다.</span></span></span> <span class="kc"><span class="kc"><span class="kc">정커퀸과 바티스트에게는</span> <span class="kc">사거리 안 아군을 보여 주는 UI가</span> <span class="kc"><a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/11/" target="_blank" rel="noopener">11월 패치</a>에서 생겼으니,</span></span> <span class="kc"><span class="kc">사거리를 재는 계산은</span> <span class="kc">이미 게임에 있습니다.</span></span></span> <span class="kc"><span class="kc"><span class="kc">12월 18일 패치 노트까지</span> <span class="kc">찾아본 범위에서는,</span></span> <span class="kc"><span class="kc">힐러의 힐이 탱커에게 닿는지</span> <span class="kc">막혔는지 알려 주는 표시를</span> <span class="kc">찾지 못했습니다.</span></span></span></p>
-      </div>
-      <div class="ow-mar">
-        <p class="ow-k">2026년 3월 제안서에서 이어진 것</p>
-        <h3 class="ow-case-h"><span class="kc"><span class="kc">미니맵과 초상화의</span> <span class="kc">자리를 옮기고,</span></span> <span class="kc"><span class="kc">핑 말풍선과</span> <span class="kc">힐 상태를 더했습니다</span></span></h3>
-        <table class="ow-diff" role="table">
-          <caption class="ow-sr">3월 제안서와 통합안의 차이, 바꾼 까닭</caption>
-          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">요소</th><th scope="col" role="columnheader">3월 제안서</th><th scope="col" role="columnheader">통합안</th><th scope="col" role="columnheader">까닭</th></tr></thead>
-          <tbody role="rowgroup">
-          <tr role="row"><th scope="row" role="rowheader">미니맵</th><td role="cell" data-n="3월"><span><span class="kc">오른쪽 위,</span> <span class="kc">반투명 회전형</span></span></td><td role="cell" data-n="통합안"><span><span class="kc">왼쪽 위로 옮기고,</span> <span class="kc">나머지는 그대로</span></span></td><td role="cell" class="why"><span><span class="kc">오른쪽 위에는</span> <span class="kc">처치 기록이 뜹니다.</span></span></td></tr>
-          <tr role="row"><th scope="row" role="rowheader">핑</th><td role="cell" data-n="3월"><span><span class="kc">찍힌 적이</span> <span class="kc">미니맵에 뜸</span></span></td><td role="cell" data-n="통합안"><span><span class="kc">그대로 두고,</span> <span class="kc">찍은 아군 위에</span> <span class="kc">말풍선을 더함</span></span></td><td role="cell" class="why"><span><span class="kc">누가 위험을 알렸는지</span> <span class="kc">함께 보입니다.</span></span></td></tr>
-          <tr role="row"><th scope="row" role="rowheader">아군 초상화</th><td role="cell" data-n="3월"><span><span class="kc">미니맵 아래</span> <span class="kc">파티 상태창</span></span></td><td role="cell" data-n="통합안"><span><span class="kc">내 스킬</span> <span class="kc">바로 위</span></span></td><td role="cell" class="why"><span><span class="kc">스킬을 볼 때</span> <span class="kc">함께 보입니다.</span></span></td></tr>
-          <tr role="row"><th scope="row" role="rowheader">맞는 아군</th><td role="cell" data-n="3월"><span><span class="kc">초상화가</span> <span class="kc">붉게 점멸</span></span></td><td role="cell" data-n="통합안"><span><span class="kc">붉은 빛에</span> <span class="kc">방향 신호를 더함</span></span></td><td role="cell" class="why"><span><span class="kc">조준하는 중에도</span> <span class="kc">알아차리기 쉽습니다.</span></span></td></tr>
-          <tr role="row"><th scope="row" role="rowheader">쓰러진 아군</th><td role="cell" data-n="3월"><span><span class="kc">그림에는 남은 초,</span> <span class="kc">글에는 흑백 뒤 사라짐</span></span></td><td role="cell" data-n="통합안"><span><span class="kc">사라지지 않고 흑백으로 남아,</span> <span class="kc">부활까지 남은 초가 뜸</span></span></td><td role="cell" class="why"><span><span class="kc">누가 언제 돌아오는지</span> <span class="kc">알 수 있습니다.</span></span></td></tr>
-          <tr role="row"><th scope="row" role="rowheader">궁극기 준비</th><td role="cell" data-n="3월"><span><span class="kc">테두리에</span> <span class="kc">빛무리</span></span></td><td role="cell" data-n="통합안"><span><span class="kc">푸른 빛무리에</span> <span class="kc">체크를 더함</span></span></td><td role="cell" class="why"><span><span class="kc">함께 싸움을 걸 때를</span> <span class="kc">맞출 수 있습니다.</span></span></td></tr>
-          <tr role="row"><th scope="row" role="rowheader">힐</th><td role="cell" data-n="3월"><span><span class="kc">표시 없음</span></span></td><td role="cell" data-n="통합안"><span><span class="kc">힐 십자, 이어진 선,</span> <span class="kc">방향 신호</span></span></td><td role="cell" class="why"><span><span class="kc">힐이 끊긴 순간을</span> <span class="kc">알 수 있습니다.</span></span></td></tr>
-          </tbody>
-        </table>
-        <p class="ow-sig-p"><span class="kc"><span class="kc"><span class="kc">3월 시안에서 왼쪽 위에 떠 있는</span> <span class="kc">아군 이름 칸은</span></span> <span class="kc"><span class="kc">미니맵 아래로 내리며,</span> <span class="kc">위 예시에는 그리지 않았습니다.</span></span></span> <span class="kc"><span class="kc"><span class="kc">적 시점 킬캠을 대신하는 탑뷰 데스캠은</span> <span class="kc">쓰러진 뒤에 보는 화면이라,</span></span> <span class="kc">3월 제안 그대로 둡니다.</span></span></p>
-        <details class="v-more"><summary>3월 제안서의 원안 보기</summary><div class="in">
-          <figure class="v-vis"><img class="v-shot zoom" src="../assets/2401538190c730f9219cd276.webp" loading="lazy" alt="3월 제안서의 합성 시안. 오른쪽 위에 미니맵과 아군 초상화 넷을 얹었다"><figcaption class="v-cap"><span class="kc">3월 합성 시안입니다.</span> <span class="kc"><span class="kc">미니맵과 파티 상태창이</span> <span class="kc">모두 오른쪽 위에 있습니다.</span></span></figcaption></figure>
-          <div class="v-three ow-pages">
-            <figure><img class="v-shot zoom" src="../assets/5ec8900db2f7ba496a14ec7d.webp" loading="lazy" alt="UI 제안서 8쪽. 반투명 회전형 미니맵과 핑 연동"><figcaption class="v-cap">8쪽, 회전형 미니맵과 핑</figcaption></figure>
-            <figure><img class="v-shot zoom" src="../assets/c890051bcafb5402333f75e6.webp" loading="lazy" alt="UI 제안서 9쪽. 파티 상태창의 궁극기 준비, 피격, 사망 표시"><figcaption class="v-cap">9쪽, 파티 상태창</figcaption></figure>
-            <figure><img class="v-shot zoom" src="../assets/0aff53c8ef36009c7a7f594f.webp" loading="lazy" alt="UI 제안서 10쪽. 적 시점 킬캠을 탑뷰 데스캠으로 바꾸는 전후 비교"><figcaption class="v-cap">10쪽, 탑뷰 데스캠</figcaption></figure>
-          </div>
-        </div></details>
-      </div>
-      <details class="v-more"><summary>이 화면으로 바뀌는 판단, 예상 반론, 시험 방법</summary><div class="in">
-        <p><span class="kc"><span class="kc"><span class="kc">힐러가 아군 공격 영웅을 따라</span> <span class="kc">측면으로 갔다면,</span></span> <span class="kc"><span class="kc">탱커는 미니맵에서 멀어진 힐러를 보고</span> <span class="kc">진입을 늦추거나</span> <span class="kc">자리를 지킬 수 있습니다.</span></span></span></p>
-        <p><span class="kc"><span class="kc">화면이 복잡해진다는 반론에는,</span> <span class="kc"><span class="kc">세 곳이 같은 초상화를 써서</span> <span class="kc">하나를 익히면 나머지도 읽히고,</span></span> <span class="kc"><span class="kc">조준점 둘레에는</span> <span class="kc">급할 때만 잠깐 뜬다고 답합니다.</span></span></span> <span class="kc"><span class="kc">정보 탐색도 실력이라는 반론에는,</span> <span class="kc"><span class="kc">이미 음성과 실루엣으로 주는 정보를</span> <span class="kc">읽기 쉽게 정리하는 것이라고</span> <span class="kc">답했습니다.</span></span></span></p>
-        <p class="ow-sig-qa"><span class="kc"><span class="kc">블리자드는 <a href="https://overwatch.blizzard.com/en-us/news/24053284/" target="_blank" rel="noopener">2024년 1월</a>에</span> <span class="kc">아군의 체력을 보여 주는 파티 프레임은</span> <span class="kc">나올 가능성이 높고, 미니맵은 낮다고 밝혔습니다.</span></span> <span class="kc"><span class="kc">그래서 미니맵이 빠져도</span> <span class="kc">방향 신호와 아군 초상화만으로</span> <span class="kc"><span class="kc">힐러가 맞는 순간과 힐이 막힌 상태를</span> <span class="kc">알 수 있게 했습니다.</span></span></span> <span class="kc"><span class="kc">미니맵은 힐러가 어디로 갔는지와</span> <span class="kc">핑의 위치를 더해 줍니다.</span></span></p>
-        <p class="ow-sig-qa"><span class="kc"><span class="kc">2024년 <a href="https://us.forums.blizzard.com/en/overwatch/t/idea-support-sightline-proximity-option/923136" target="_blank" rel="noopener">블리자드 포럼</a>에는</span> <span class="kc">힐러가 시야나 사거리를 벗어나면</span> <span class="kc"><span class="kc">화면 가장자리 아이콘을</span> <span class="kc"><span class="kc">회색으로 바꾸자는</span> <span class="kc">제안이 올라왔습니다.</span></span></span></span> <span class="kc"><span class="kc"><span class="kc">실력 요소를 없앤다,</span> <span class="kc">화면이 어지러워진다,</span></span> <span class="kc"><span class="kc">보이스로 충분하다는</span> <span class="kc">반대도 나왔습니다.</span></span></span> <span class="kc"><span class="kc">하지만 보이스는 힐러에게</span> <span class="kc">말할 틈이 있을 때만 들립니다.</span></span></p>
-        <p class="ow-sig-qa"><span class="kc"><span class="kc">아직 게임 안에서</span> <span class="kc">시험하지 않은 시안입니다.</span></span> <span class="kc"><span class="kc"><span class="kc">시험한다면 같은 장면을</span> <span class="kc">지금 화면과 제안 화면으로 나눠 플레이하게 하고,</span></span> <span class="kc"><span class="kc">힐이 끊긴 뒤</span> <span class="kc">물러나기까지 걸린 시간과</span></span> <span class="kc"><span class="kc">앞의 적을 맞힌 비율을</span> <span class="kc">함께 비교하겠습니다.</span></span></span> <span class="kc"><span class="kc"><span class="kc">빨리 물러나더라도</span> <span class="kc">맞힌 비율이 떨어지면,</span></span> <span class="kc"><span class="kc">앞의 싸움에 쓸 신경을</span> <span class="kc">뺏은 것이니 고쳐야 합니다.</span></span></span></p>
+        <ol class="ow-source-list">
+<li><h3>2019.07 역할별 대기열과 보상<small>2-2-2 역할 큐, 부족한 역할에 보상</small></h3><p><span class="kc">각 역할의 대기 인원에 따라 예상 대기시간을 보여 주고,</span> <span class="kc">필요한 역할에 보상을 주는 방식을 소개했습니다.</span></p><a href="https://news.blizzard.com/en-gb/article/23060961/introducing-role-queue" target="_blank" rel="noopener">Introducing Role Queue 원문 ↗</a></li>
+<li><h3>2020.02 탱커 1명, 공격 3명 실험<small>역할별 실제 인원 비율에 맞춘 1-3-2 시험</small></h3><p><span class="kc">카플란은 탱커가 팀의 기대를 짊어지는, 압박이 큰 역할이라고 설명했습니다.</span> <span class="kc">1-3-2 실험의 목표는 대기시간 단축이었습니다.</span></p><a href="https://news.blizzard.com/en-us/article/23317715/jeff-kaplan-and-michael-heiberg-on-experimental-mode-triple-damage-and-ice-cream-economics" target="_blank" rel="noopener">Triple Damage 공식 인터뷰 원문 ↗</a></li>
+<li><h3>2020.11 유연한 역할 선택에 우선권<small>Flex로 플레이하면 이후 대기 우선권 제공</small></h3><p><span class="kc">탱커, 공격,</span> <span class="kc">지원 중 어떤 역할이든 맡는 Flex 참여자에게 우선권을 주어,</span> <span class="kc">역할별 대기 인원 차이를 줄이려 했습니다.</span></p><a href="https://news.blizzard.com/en-us/article/23572231/the-whats-whys-and-hows-of-the-overwatch-priority-pass" target="_blank" rel="noopener">Priority Pass 공식 설명 원문 ↗</a></li>
+<li><h3>2022.10 5대5로 대기시간 감소<small>한 팀의 탱커 2명 → 1명</small></h3><p><span class="kc">2024년 공식 회고는 5대5 전환 뒤 대기시간이 크게 줄었다고 설명합니다.</span> <span class="kc">인원 변경이 실제 개선을 만든 점도 함께 봅니다.</span></p><a href="https://news.blizzard.com/en-us/article/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6" target="_blank" rel="noopener">2024 Director’s Take의 2022년 회고 원문 ↗</a></li>
+<li><h3>2024.07 여전히 적은 탱커 대기 인원<small>우선권의 효과는 몇 주 뒤 약해졌다는 회고</small></h3><p><span class="kc">탱커로 대기하는 비율이 낮아 모든 역할이 기다리게 된다고 설명합니다.</span> <span class="kc">6대6에서는 두 탱커가 전선과 후방 보호를 나눌 수 있었다는 장점도 함께 짚었습니다.</span></p><a href="https://news.blizzard.com/en-us/article/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6" target="_blank" rel="noopener">5v5와 6v6에 관한 Director’s Take 원문 ↗</a></li>
+<li><h3>2026.07 탱커를 다시 병목으로 지목<small>Flex Queue와 Dynamic Queue 시험 예고</small></h3><p><span class="kc">탱커 두 명을 기다리는 문제를 줄이기 위해,</span> <span class="kc">공격 역할의 일부가 탱커로 전환하거나 대기 인원에 따라 팀 구성을 바꾸는 시험을 예고했습니다.</span></p><q lang="en">Tank (which is our current bottleneck)</q><a href="https://overwatch.blizzard.com/en-us/news/24289101/director-s-take-future-formats/" target="_blank" rel="noopener">Director’s Take: Future Formats 원문 ↗</a></li>
+<li><h3>2026.11 6대6 역할 큐를 다시 시험<small>시즌 6 첫 4주, 전용 밸런스 조정과 함께</small></h3><p><span class="kc">두 대기 방식 실험이 역할 큐에 대한 기대를 충족하지 못했다고 돌아봤습니다.</span> <span class="kc"><span class="kc">5대5와 6대6을 함께 운영하며,</span> <span class="kc">2-2-2 역할 큐 경쟁전의 4주 시험을 예고했습니다.</span></span></p><a href="https://overwatch.blizzard.com/en-us/news/24316733/directors-take-5v5-and-6v6-better-together/" target="_blank" rel="noopener">Director’s Take: 5v5 and 6v6, Better Together 원문 ↗</a></li>
+      </ol>
+        <p><span class="kc">시기마다 부족한 역할은 달랐습니다.</span> <span class="kc"><span class="kc">2022년 11월에는 지원 대기만 대부분 1분 미만이라(<a href="https://overwatch.blizzard.com/en-us/news/23875435/" target="_blank" rel="noopener">시즌 1 개발자 블로그</a>)</span> <span class="kc">지원가가 모자랐던 것으로 보이고,</span> <span class="kc">2024년과 2026년 7월에는 탱커 부족을 다시 언급했습니다.</span></span></p>
       </div></details>
     </section>
 
-    <section class="v-beat" id="ow-share-role" data-step="해법 ②" data-short="후방 호위를 공격 역할군에">
-      <h2><span class="kc">역할 과부하에는,</span> <span class="kc">후방 호위를 <em>공격 역할군</em>이 나눠 맡게 합니다</span></h2>
-      <p class="v-sub"><span class="kc">후방의 지원가를 지키는 일을 룩의 기본 운영으로 삼았습니다.</span> <span class="kc">지원가가 안전할 때는 전방 탱커에게 합류합니다.</span></p>
-      <div class="v-two ow-start">
-        <figure class="v-vis"><img class="v-shot zoom" src="../assets/dc099226772c2092a364e66a.webp" alt="신규 영웅 룩 콘셉트 시안. 딜러, 안티 플랭커, 팀 보호형"></figure>
-        <div class="v-panel"><p class="ow-k">룩이 맡는 일</p>
-          <ul class="ow-jobs"><li>지원가 곁에서 적의 진입을 관찰합니다</li><li>공격받는 아군에게 도약해 보호합니다</li><li>후방이 안전하면 전면을 지원합니다</li></ul>
-          <p class="ow-note"><span class="kc">룩 기획서 15~16쪽의 운영 우선순위입니다.</span> <span class="kc"><span class="kc">호위가 기본이며,</span> <span class="kc">전면 지원은 상황에 따라 선택합니다.</span></span></p></div>
-      </div>
+    <section class="v-beat" id="ow-ui" data-step="UI 제안" data-short="앞을 본 채로 등 뒤가 보이게 한다">
+      <h2><span class="kc">그래서 앞을 본 채로</span> <span class="kc"><em>등 뒤가 보이는 화면</em>을</span> <span class="kc">제안합니다</span></h2>
+      <p class="v-sub"><span class="kc"><span class="kc">팀이 기대와 다르게 움직여도,</span> <span class="kc">앞의 싸움을 포기하지 않고</span> <span class="kc">바로 알아차려 팀에 맞출 수 있게 했습니다.</span></span> <span class="kc"><span class="kc">버틸지 물러날지, 언제 함께 터뜨릴지</span> <span class="kc">탱커가 스스로 정할 수 있어야</span> <span class="kc">협력의 재미가 돌아옵니다.</span></span></p>
+      <figure class="ow-one">
+        <div class="ow-seg ow-one-seg" role="group" aria-label="제안 화면과 지금 화면 바꿔 보기" hidden><button type="button" data-o="new" aria-pressed="true">제안 화면</button><button type="button" data-o="now" aria-pressed="false">지금 화면</button></div>
+        <div class="ow-one-stage"><img class="zoom" data-o="new" src="../assets/ow-ui-total.webp" width="1920" height="1080" alt="라마트라가 방벽으로 적을 막는 화면에 새 UI를 얹은 시안. 왼쪽 위 반투명한 미니맵에 핑이 찍힌 시온의 초상화가 붉게 켜져 있고, 오른쪽 아래 스킬 위에 아군 초상화 넷, 조준점 아래에 붉게 빛나는 아나의 초상화가 있다"><img class="zoom" data-o="now" src="../assets/ow-ui-now.webp" width="1920" height="1080" loading="lazy" alt="같은 순간의 지금 화면. 등 뒤의 힐러가 맞고 있다는 표시가 없다" hidden><span class="ow-pin" style="--x:17%;--y:6.9%" aria-hidden="true">1</span><span class="ow-pin" style="--x:76.1%;--y:71.5%" aria-hidden="true">2</span><span class="ow-pin" style="--x:54.6%;--y:73.6%" aria-hidden="true">3</span></div>
+        <figcaption class="v-cap"><span data-o="new"><span class="kc"><span class="kc">앞에서 본 장면의 4분 10초에</span> <span class="kc">얹은 합성 시안입니다.</span></span> <span class="kc"><span class="kc">아나가 시온에게</span> <span class="kc">핑을 찍었다고 가정했습니다.</span></span></span><span data-o="now" hidden><span class="kc">같은 순간의 지금 화면입니다.</span> <span class="kc"><span class="kc">처치 기록과 생존 인원,</span> <span class="kc">자막은 지웠습니다.</span></span> <span class="kc"><span class="kc">시온의 궁극기 대사는 들리지만,</span> <span class="kc">등 뒤에서 누가 맞고 있는지는</span> <span class="kc">알 수 없습니다.</span></span></span></figcaption>
+      </figure>
+      <ol class="ow-parts" role="list" aria-label="새 UI의 세 부분">
+        <li><h3><span class="ow-pin" aria-hidden="true">1</span><span class="ow-sr">1. </span>미니맵과 핑</h3><video data-auto src="../assets/ow-ui-ping.mp4" poster="../assets/ow-ui-ping.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="왼쪽은 아나의 화면, 오른쪽은 라마트라의 미니맵. 아나가 시온에게 핑을 찍는 순간 라마트라의 미니맵에 시온의 초상화가 켜진다"></video><p class="ow-ping"><span><small>지금 있는 핑</small><span class="kc">아군이 적에게</span> <span class="kc">핑을 찍으면</span></span><span class="new"><small>새로 넣는 미니맵</small><span class="kc">그 적의 초상화가</span> <span class="kc">바로 켜집니다</span></span></p><p><span class="kc">반투명 회전형 미니맵입니다.</span> <span class="kc"><span class="kc">아군의 위치와 시야각이 늘 보이고,</span> <span class="kc">나(흰 화살표)와 힐러를 잇는 선이 끊기면</span> <span class="kc">힐이 막힌 것입니다.</span></span></p></li>
+        <li><h3><span class="ow-pin" aria-hidden="true">2</span><span class="ow-sr">2. </span>아군 초상화</h3><video data-auto src="../assets/ow-ui-party.mp4" poster="../assets/ow-ui-party.webp" width="960" height="540" controls loop muted playsinline preload="metadata" aria-label="스킬 바로 위 아군 초상화 넷. 아나와 주노가 맞을 때 붉게 빛나고 체력 고리가 줄며, 쓰러지면 흑백으로 바뀌고 부활까지 남은 초가 뜬다"></video><p><span class="kc"><span class="kc">고리는 실시간 체력,</span> <span class="kc">주황 칸은 스킬이 돌아올 때까지 남은 초,</span> <span class="kc">십자는 힐이 닿는 각,</span> <span class="kc">체크는 궁극기 준비입니다.</span></span> <span class="kc"><span class="kc">맞으면 붉어지고,</span> <span class="kc">쓰러지면 부활 시간이 뜹니다.</span></span></p></li>
+        <li><h3><span class="ow-pin" aria-hidden="true">3</span><span class="ow-sr">3. </span>방향 신호</h3><video data-auto src="../assets/ow-ui-sign.mp4" poster="../assets/ow-ui-sign.webp" width="960" height="540" controls loop muted playsinline preload="metadata" aria-label="조준점 아래쪽에 맞고 있는 힐러의 초상화가 그 힐러가 있는 방향으로 잠깐 떴다가 사라진다"></video><p><span class="kc"><span class="kc">힐러가 크게 맞거나 쓰러질 때,</span> <span class="kc">또는 힐을 줄 사람이 없을 때만</span> <span class="kc">조준점 둘레에 잠깐 뜹니다.</span></span> <span class="kc">아래쪽이 바로 등 뒤입니다.</span></p></li>
+      </ol>
+      <details class="v-more"><summary>상황별 표시, 다섯 가지 규칙, 지금 게임과 다른 점</summary><div class="in">
+        <div class="ow-q"><table class="ow-key" role="table">
+          <caption class="ow-sr">상황마다 미니맵, 아군 초상화, 방향 신호가 어떻게 바뀌고 탱커가 무엇을 고를 수 있는지</caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">상황</th><th scope="col" role="columnheader"><span class="hd"><span class="ow-pin" aria-hidden="true">1</span>미니맵</span></th><th scope="col" role="columnheader"><span class="hd"><span class="ow-pin" aria-hidden="true">2</span>아군 초상화</span></th><th scope="col" role="columnheader"><span class="hd"><span class="ow-pin" aria-hidden="true">3</span>방향 신호</span></th><th scope="col" role="columnheader">탱커가 고를 것</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader"><b>힐이 닿음</b><small><span class="kc">사거리 안이고,</span> <span class="kc">시야가 트였을 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-ok.webp" width="220" height="220" loading="lazy" alt=""></span><span>이어진 선</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-ok.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>흰 십자</span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐이 닿음" aria-hidden="true"></span><span>뜨지 않음</span></span></td><td role="cell" class="go"><span><span class="kc">지금처럼</span> <span class="kc">싸웁니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>힐러가 맞는 중</b><small><span class="kc">방향 신호는 1초 안에</span> <span class="kc">30% 넘게 잃을 때만</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-hit.webp" width="220" height="220" loading="lazy" alt=""></span><span>붉은 빛</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-hit.webp" width="220" height="220" loading="lazy" alt=""></span></span><span><span class="kc">붉은 빛,</span> <span class="kc">줄어든 고리</span></span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐러가 맞는 중" aria-hidden="true"><img src="../assets/ow-ui-st-p-hit.webp" width="220" height="220" loading="lazy" alt="" class="a-bob"></span><span><span class="kc">붉은 초상화,</span> <span class="kc">두 번 튐</span></span></span></td><td role="cell" class="go"><span><span class="kc">도우러 가거나</span> <span class="kc">함께 물러납니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>힐이 막힘</b><small><span class="kc">벽이나 화물에</span> <span class="kc">시야가 가렸을 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-block.webp" width="220" height="220" loading="lazy" alt=""></span><span>끊긴 선</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-block.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>빗금 십자</span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐이 막힘" aria-hidden="true"></span><span>뜨지 않음</span></span></td><td role="cell" class="go"><span><span class="kc">몇 걸음 옮겨</span> <span class="kc">각을 엽니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>힐러가 멀어짐</b><small><span class="kc">다른 쪽으로 가</span> <span class="kc">사거리를 벗어날 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-far.webp" width="220" height="220" loading="lazy" alt=""></span><span><span class="kc">가장자리에</span> <span class="kc">붙은 얼굴</span></span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-block.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>빗금 십자</span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐러가 멀어짐" aria-hidden="true"></span><span>뜨지 않음</span></span></td><td role="cell" class="go"><span><span class="kc">따라가거나</span> <span class="kc">버틸 시간을 줄입니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>힐러가 쓰러짐</b><small><span class="kc">체력이 다한 순간</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-down.webp" width="220" height="220" loading="lazy" alt=""></span><span>쓰러진 자리</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt=""></span></span><span><span class="kc">흑백,</span> <span class="kc">부활 시간</span></span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐러가 쓰러짐" aria-hidden="true"><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt="" class="a-drop"></span><span><span class="kc">흑백 초상화,</span> <span class="kc">내려앉음</span></span></span></td><td role="cell" class="go"><span><span class="kc">남은 힐러 쪽으로</span> <span class="kc">물러납니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>힐을 줄 사람이 없음</b><small><span class="kc">0.5초 넘게</span> <span class="kc">이어질 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-none.webp" width="220" height="220" loading="lazy" alt=""></span><span>이어진 선 없음</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span class="two"><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt=""><img src="../assets/ow-ui-st-p-block2.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>흰 십자 없음</span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐을 줄 사람이 없음" aria-hidden="true"><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt="" class="a-drop l"><img src="../assets/ow-ui-st-p-block2.webp" width="220" height="220" loading="lazy" alt="" class="a-drop"></span><span><span class="kc">둘 다 뜨고</span> <span class="kc">낮은 소리</span></span></span></td><td role="cell" class="go"><span><span class="kc">방벽만 펴 두고</span> <span class="kc">빠집니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>아군이 핑을 찍음</b><small><span class="kc">적에게 찍었을 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-ping.webp" width="220" height="220" loading="lazy" alt=""></span><span><span class="kc">켜진 적의</span> <span class="kc">초상화</span></span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-ok.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>그대로</span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="아군이 핑을 찍음" aria-hidden="true"></span><span>뜨지 않음</span></span></td><td role="cell" class="go"><span><span class="kc">뒤로 파고든</span> <span class="kc">적에 대비합니다.</span></span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="ow-note"><span class="kc"><span class="kc">흰 십자는 힐이 닿을 각이 열렸다는 뜻이고,</span> <span class="kc">붉은 빛은 그 힐러가 힐을 줄 틈이 없을 수 있다는 뜻입니다.</span></span></p>
+        <p class="ow-note ow-key-hint" hidden>방향 신호 그림을 누르면 움직임을 다시 볼 수 있습니다.</p>
+        <h4>앞의 싸움에 쓸 신경을 뺏지 않는 규칙</h4>
+        <ol class="ow-rules" role="list">
+          <li><b><span class="kc">조준점 가까이는</span> <span class="kc">비워 둡니다.</span></b><span><span class="kc"><span class="kc">방향 신호는 조준점에서 떨어진 고리 위에만 뜨고,</span> <span class="kc">2초 안에 사라집니다.</span></span> <span class="kc"><span class="kc">아래쪽은 바로 뒤,</span> <span class="kc">오른쪽 아래는 오른쪽 뒤입니다.</span></span></span></li>
+          <li><b><span class="kc">미니맵은 바깥쪽에</span> <span class="kc">흐리게 둡니다.</span></b><span><span class="kc"><span class="kc">평소에는 반투명하다가</span> <span class="kc">새 일이 생기면 또렷해집니다.</span></span> <span class="kc"><span class="kc">적은 늘 보여 주지 않고,</span> <span class="kc">핑이 찍히거나 피격이 일어날 때만 점멸합니다.</span></span> <span class="kc"><span class="kc">이번 시안에는</span> <span class="kc">핑으로 켜지는 경우만 그렸습니다.</span></span></span></li>
+          <li><b><span class="kc">바뀌는 순간에만</span> <span class="kc">제자리에서 움직입니다.</span></b><span><span class="kc"><span class="kc">움직이는 아이콘 실험(<a href="https://www.interruptions.net/literature/Bartram-Interact01.pdf" target="_blank" rel="noopener">Bartram 외, 2001</a>)에서,</span> <span class="kc">색만 바꾼 표시는 시선에서 멀어질수록 놓치는 비율이 6%에서 25%로 늘었지만,</span> <span class="kc">움직인 표시는 2% 아래였습니다.</span></span> <span class="kc"><span class="kc">화면을 가로지르는 움직임은 가장 거슬렸고,</span> <span class="kc">제자리에서 오가는 움직임은 덜 거슬리면서도 잘 보였습니다.</span></span></span></li>
+          <li><b><span class="kc">정말 급할 때만</span> <span class="kc">방향 신호를 띄웁니다.</span></b><span><span class="kc"><span class="kc">힐러가 1초 안에 체력을 30% 넘게 잃거나, 쓰러지거나,</span> <span class="kc">힐을 줄 사람이 0.5초 넘게 없을 때로 잡았습니다.</span></span> <span class="kc">시험하며 조정할 값입니다.</span> <span class="kc">왕의 길에서 아나의 시야는 4초 사이에 세 번 막혔습니다.</span> <span class="kc"><span class="kc">매번 띄우면 소음이 되므로</span> <span class="kc">이때는 미니맵과 아군 초상화만 바뀝니다.</span></span></span></li>
+          <li><b><span class="kc">알리기만 하고</span> <span class="kc">지시하지 않습니다.</span></b><span><span class="kc">버틸지 빠질지는 플레이어가 정합니다.</span> <span class="kc"><span class="kc">옵션에서 끄거나, 크기와 투명도를 바꾸거나,</span> <span class="kc">아군 초상화를 왼쪽 아래나 미니맵 밑으로 옮길 수 있습니다.</span></span></span></li>
+        </ol>
+        <h4>지금 게임의 표시와 다른 점</h4>
+        <p><span class="kc">지금 게임에도 아군 상태를 알리는 표시가 있습니다.</span> <span class="kc"><span class="kc">다만 생존 인원과 부활 진행(<a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/08/" target="_blank" rel="noopener">2026년 8월 패치</a>)은</span> <span class="kc">아군이 쓰러진 뒤에야 바뀌고,</span> <span class="kc">벽 너머로 보이는 아군 체력(<a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/" target="_blank" rel="noopener">2월 패치</a>)은</span> <span class="kc">그쪽으로 시야를 돌려야 보입니다.</span></span> <span class="kc"><span class="kc">정커퀸과 바티스트에게는 사거리 안 아군을 보여 주는 UI가</span> <span class="kc"><a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/11/" target="_blank" rel="noopener">11월 패치</a>에서 생겼으니,</span> <span class="kc">사거리를 재는 계산은 이미 게임에 있습니다.</span></span> <span class="kc"><span class="kc">12월 18일 패치 노트까지 찾아본 범위에서는,</span> <span class="kc">힐러의 힐이 탱커에게 닿는지 막혔는지 알려 주는 표시를</span> <span class="kc">찾지 못했습니다.</span></span></p>
+      </div></details>
+      <details class="v-more"><summary>3월 제안서와 달라진 점</summary><div class="in">
+        <div class="ow-q"><table class="ow-diff" role="table">
+          <caption class="ow-sr">3월 제안서와 이번 안의 차이, 바꾼 까닭</caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">요소</th><th scope="col" role="columnheader">3월 제안서</th><th scope="col" role="columnheader">이번 안</th><th scope="col" role="columnheader">까닭</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">미니맵</th><td role="cell" data-n="3월"><span><span class="kc">오른쪽 위,</span> <span class="kc">반투명 회전형</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">왼쪽 위로 옮기고,</span> <span class="kc">나머지는 그대로</span></span></td><td role="cell" class="why"><span><span class="kc">오른쪽 위에는</span> <span class="kc">처치 기록이 뜹니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">핑</th><td role="cell" data-n="3월"><span><span class="kc">찍힌 적의 초상화가</span> <span class="kc">미니맵에 켜짐</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">그대로</span></span></td><td role="cell" class="why"><span><span class="kc">지금 있는 핑을</span> <span class="kc">미니맵까지 잇습니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">아군 초상화</th><td role="cell" data-n="3월"><span><span class="kc">미니맵 아래</span> <span class="kc">파티 상태창</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">내 스킬</span> <span class="kc">바로 위</span></span></td><td role="cell" class="why"><span><span class="kc">스킬을 볼 때</span> <span class="kc">함께 보입니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">맞는 아군</th><td role="cell" data-n="3월"><span><span class="kc">초상화가</span> <span class="kc">붉게 점멸</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">붉은 빛에</span> <span class="kc">방향 신호를 더함</span></span></td><td role="cell" class="why"><span><span class="kc">조준하는 중에도</span> <span class="kc">알아차리기 쉽습니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">쓰러진 아군</th><td role="cell" data-n="3월"><span><span class="kc">그림에는 남은 초,</span> <span class="kc">글에는 흑백 뒤 사라짐</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">사라지지 않고 흑백으로 남아,</span> <span class="kc">부활까지 남은 초가 뜸</span></span></td><td role="cell" class="why"><span><span class="kc">누가 언제 돌아오는지</span> <span class="kc">알 수 있습니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">궁극기 준비</th><td role="cell" data-n="3월"><span><span class="kc">테두리에</span> <span class="kc">빛무리</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">푸른 빛무리에</span> <span class="kc">체크를 더함</span></span></td><td role="cell" class="why"><span><span class="kc">함께 싸움을 걸 때를</span> <span class="kc">맞출 수 있습니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">힐</th><td role="cell" data-n="3월"><span><span class="kc">표시 없음</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">힐 십자, 이어진 선,</span> <span class="kc">방향 신호</span></span></td><td role="cell" class="why"><span><span class="kc">힐이 끊긴 순간을</span> <span class="kc">알 수 있습니다.</span></span></td></tr>
+          </tbody>
+        </table></div>
+        <p><span class="kc"><span class="kc">적 시점 킬캠을 대신하는 탑뷰 데스캠은</span> <span class="kc">쓰러진 뒤에 보는 화면이라 3월 제안 그대로 둡니다.</span></span> <span class="kc"><span class="kc">3월 시안에서 왼쪽 위에 있던 아군 이름 칸은</span> <span class="kc">미니맵 아래로 내리며, 위 그림에는 그리지 않았습니다.</span></span></p>
+        <div class="v-two ow-pages">
+          <figure><img class="v-shot zoom" src="../assets/5ec8900db2f7ba496a14ec7d.webp" loading="lazy" alt="UI 제안서 8쪽. 반투명 회전형 미니맵과 핑 연동"><figcaption class="v-cap">3월 제안서 8쪽, 회전형 미니맵과 핑</figcaption></figure>
+          <figure><img class="v-shot zoom" src="../assets/c890051bcafb5402333f75e6.webp" loading="lazy" alt="UI 제안서 9쪽. 파티 상태창의 궁극기 준비, 피격, 사망 표시"><figcaption class="v-cap">9쪽, 파티 상태창</figcaption></figure>
+          <figure><img class="v-shot zoom" src="../assets/0aff53c8ef36009c7a7f594f.webp" loading="lazy" alt="UI 제안서 10쪽. 적 시점 킬캠을 탑뷰 데스캠으로 바꾸는 전후 비교"><figcaption class="v-cap">10쪽, 탑뷰 데스캠</figcaption></figure>
+          <figure><img class="v-shot zoom" src="../assets/2401538190c730f9219cd276.webp" loading="lazy" alt="3월 제안서의 합성 시안. 오른쪽 위에 미니맵과 아군 초상화 넷을 얹었다"><figcaption class="v-cap">3월 합성 시안</figcaption></figure>
+        </div>
+      </div></details>
     </section>
 
-    <section class="v-beat" id="ow-rook" data-step="룩" data-short="지킬수록 유리한 공격 영웅">
-      <h2>룩은 아군을 <em>지킬수록</em> 자기 전투도 유리해지는 공격 영웅입니다</h2>
-      <p class="v-sub"><span class="kc">SHIFT로 아군에게 뛰어들어 둘 다 보호하고,</span> <span class="kc">E 패링에 성공하면 SHIFT가 돌아와 한 번 더 뛰어듭니다.</span></p>
-      <ol class="v-flow ow-rook-loop" style="--n:3" aria-label="룩의 호위 행동과 보상">
-        <li><b>아군을 봅니다</b><span>도약 대상을 고르려면 도움이 필요한 아군을 읽어야 합니다.</span></li>
-        <li><b>기술을 받아냅니다</b><span>적의 공격 시점에 맞춰 패링하고, 아군을 보호합니다.</span></li>
-        <li><b>한 번 더 합류합니다</b><span>패링 성공으로 도약을 돌려받아 다음 보호 행동을 잇습니다.</span></li>
-      </ol>
+    <section class="v-beat" id="ow-apply" data-step="같은 장면" data-short="힐러가 쓰러지기 3초 전에 안다">
+      <h2><span class="kc">같은 장면에 얹으면</span> <span class="kc">힐러가 쓰러지기 <em>3초 전에</em></span> <span class="kc">압니다</span></h2>
+      <p class="v-sub"><span class="kc">첫 신호는 방벽을 펴기도 전에 뜹니다.</span></p>
+      <figure class="ow-film"><video src="../assets/ow-kingsrow-5-ui.mp4" poster="../assets/ow-kingsrow-5-ui.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="왕의 길 라마트라 화면에 새 UI를 얹은 합성 영상. 여섯 순간에 멈춰 미니맵과 핑, 아군 초상화, 방향 신호를 번호로 설명하고, 첫 신호가 힐러가 쓰러지기 3초 전에 뜬다는 시간선을 보여 준 뒤 실제 속도로 다시 재생한다"></video></figure>
+      <div class="ow-q"><ol class="ow-when ow-gain" style="--n:4" aria-label="등 뒤에서 벌어진 일과 제안 화면에 뜨는 것">
+        <li class="hd"><span class="t"></span><b class="a">등 뒤</b><b class="b">제안 화면</b></li>
+        <li style="--c:2"><time class="t">4:08</time><span class="a on"><span class="kc">주노가</span> <span class="kc">맞기 시작</span></span><span class="b on"><span class="kc">첫 신호가</span> <span class="kc">뜸</span></span></li>
+        <li style="--c:4"><time class="t">4:09</time><span class="a on"><span class="kc">아나의 체력</span> <span class="kc">절반</span></span><span class="b on"><span class="kc">아나도</span> <span class="kc">붉어짐</span></span></li>
+        <li style="--c:6"><time class="t">4:10</time><span class="a on"><span class="kc">시온이</span> <span class="kc">파고듦</span></span><span class="b on"><span class="kc">핑(가정)으로</span> <span class="kc">시온이 켜짐</span></span></li>
+        <li style="--c:8"><time class="t">4:11</time><span class="a on"><span class="kc">힐러 둘</span> <span class="kc">쓰러짐</span></span><span class="b on"><span class="kc">부활까지</span> <span class="kc">12초</span></span></li>
+        <li class="band gain" style="--s:3;--e:9"><span><span class="kc"><strong>3초</strong></span> <span class="kc"><span class="kc">버틸지 물러날지</span> <span class="kc">고를 시간</span></span></span></li>
+      </ol></div>
+      <p class="ow-note"><span class="kc">아직 게임 안에서 시험하지 않은 시안입니다.</span></p>
+      <details class="v-more"><summary>영상의 시각별 설명, 시안에 쓴 값과 가정</summary><div class="in">
+        <ol class="ow-cards"><li><b>4분 6초</b><span><span class="kc">평소에는 조용합니다.</span> <span class="kc"><span class="kc">힐러 둘의 힐이 모두 닿아</span> <span class="kc">① 이어진 선과 ② 흰 십자만 보입니다.</span></span></span></li><li><b>4분 6초</b><span><span class="kc">곧 벽에 가려 아나의 힐이 막힙니다.</span> <span class="kc"><span class="kc">① 선이 끊기고</span> <span class="kc">② 십자에 빗금이 생깁니다.</span></span></span></li><li><b>4분 8초</b><span><span class="kc">주노가 맞습니다.</span> <span class="kc"><span class="kc">③ 오른쪽 뒤에 첫 신호가 뜨고</span> <span class="kc">①과 ②도 함께 붉어집니다.</span></span></span></li><li><b>4분 10초</b><span><span class="kc"><span class="kc">아나가 시온에게 핑을 찍으면,</span> <span class="kc">① 미니맵에 시온의 초상화가 켜집니다.</span></span></span></li><li><b>4분 11초</b><span><span class="kc">힐러 둘이 쓰러졌습니다.</span> <span class="kc"><span class="kc">① 쓰러진 자리,</span> <span class="kc">② 부활까지 12초,</span> <span class="kc">③ 흑백 초상화 둘이 남습니다.</span></span></span></li><li><b>4분 13초</b><span><span class="kc">방벽이 깨집니다.</span> <span class="kc">첫 신호부터 5초 뒤입니다.</span></span></li></ol>
+        <p><span class="kc">체력, 스킬, 위치, 부활 시간은 리플레이에서 읽었습니다.</span> <span class="kc"><span class="kc">주노의 힐이 닿는지는</span> <span class="kc">주노의 4분 9초 화면과 위치로 판단했고,</span> <span class="kc">핑은 아나가 시온에게 찍었다고 가정했습니다.</span></span> <span class="kc"><span class="kc">한조가 보는 방향은 리플레이에서 읽지 못해</span> <span class="kc">미니맵에 그리지 않았습니다.</span></span> <span class="kc"><span class="kc">힐러가 쓰러지지 않고 멀어지거나 가려지기만 해도</span> <span class="kc">미니맵과 아군 초상화가 바로 바뀝니다.</span></span></p>
+      </div></details>
+      <details class="v-more"><summary>예상 반론과 시험 방법</summary><div class="in">
+        <p><span class="kc"><span class="kc">힐러가 아군 공격 영웅을 따라 측면으로 갔다면,</span> <span class="kc">탱커는 미니맵에서 멀어진 힐러를 보고</span> <span class="kc">진입을 늦추거나 자리를 지킬 수 있습니다.</span></span></p>
+        <p><span class="kc"><span class="kc">화면이 복잡해진다는 반론에는,</span> <span class="kc">세 곳이 같은 초상화를 써서 하나를 익히면 나머지도 읽히고,</span> <span class="kc">조준점 둘레에는 급할 때만 잠깐 뜬다고 답합니다.</span></span> <span class="kc"><span class="kc">정보 탐색도 실력이라는 반론에는,</span> <span class="kc">이미 음성과 실루엣으로 주는 정보를</span> <span class="kc">읽기 쉽게 정리하는 것이라고 답했습니다.</span></span></p>
+        <p><span class="kc"><span class="kc">블리자드는 <a href="https://overwatch.blizzard.com/en-us/news/24053284/" target="_blank" rel="noopener">2024년 1월</a>에</span> <span class="kc">아군의 체력을 보여 주는 파티 프레임은 나올 가능성이 높고,</span> <span class="kc">미니맵은 낮다고 밝혔습니다.</span></span> <span class="kc"><span class="kc">미니맵이 빠지더라도,</span> <span class="kc">힐러가 맞는 순간과 힐이 막힌 상태는</span> <span class="kc">방향 신호와 아군 초상화로 알 수 있습니다.</span></span> <span class="kc"><span class="kc">미니맵은 힐러가 어디로 갔는지와</span> <span class="kc">핑의 위치를 더해 줍니다.</span></span></p>
+        <p><span class="kc"><span class="kc">2024년 <a href="https://us.forums.blizzard.com/en/overwatch/t/idea-support-sightline-proximity-option/923136" target="_blank" rel="noopener">블리자드 포럼</a>에는</span> <span class="kc">힐러가 시야나 사거리를 벗어나면</span> <span class="kc">화면 가장자리 아이콘을 회색으로 바꾸자는 제안이 올라왔습니다.</span></span> <span class="kc"><span class="kc">실력 요소를 없앤다, 화면이 어지러워진다,</span> <span class="kc">보이스로 충분하다는 반대도 나왔습니다.</span></span></p>
+        <p><span class="kc"><span class="kc">시험한다면 같은 장면을</span> <span class="kc">지금 화면과 제안 화면으로 나눠 플레이하게 하고,</span> <span class="kc">힐이 끊긴 뒤 물러나기까지 걸린 시간과</span> <span class="kc">앞의 적을 맞힌 비율을 함께 비교하겠습니다.</span></span> <span class="kc"><span class="kc">빨리 물러나더라도 맞힌 비율이 떨어지면,</span> <span class="kc">앞의 싸움에 쓸 신경을 뺏은 것이니 고쳐야 합니다.</span></span></p>
+      </div></details>
+    </section>
 
-      <details class="v-more ow-combo-more"><summary>패링 성공과 실패를 시간표로 비교하기</summary><div class="in">
+    <section class="v-beat" id="ow-rook" data-step="신규 영웅 룩" data-short="후방 호위는 룩이 나눠 맡는다">
+      <h2><span class="kc">알아도 갈 수 없는 뒤쪽은</span> <span class="kc">새 공격 영웅 <em>룩</em>이</span> <span class="kc">지킵니다</span></h2>
+      <div class="ow-jobs4" role="img" aria-label="정면 싸움, 목표물, 전면 보조, 후방 호위 네 가지 일. 6대6에서는 탱커 둘이 두 가지씩 나눴고, 5대5에서는 탱커 혼자 네 가지를 맡는다. 제안에서는 룩이 후방 호위를 맡는다">
+        <div class="r h"><b></b><span>정면 싸움</span><span>목표물</span><span>전면 보조</span><span>후방 호위</span></div>
+        <div class="r"><b>6대6</b><i style="--w:2">메인 탱커</i><i style="--w:2">서브 탱커</i></div>
+        <div class="r"><b>5대5</b><i class="solo" style="--w:4">탱커 혼자</i></div>
+        <div class="r"><b>제안</b><i style="--w:3">탱커</i><i class="rook">룩</i></div>
+      </div>
+      <div class="v-two ow-rookbox">
+        <figure class="v-vis"><img class="v-shot zoom" src="../assets/dc099226772c2092a364e66a.webp" alt="신규 영웅 룩 콘셉트 시안. 딜러, 안티 플랭커, 팀 보호형"></figure>
+        <div>
+          <p class="ow-p"><span class="kc"><span class="kc">룩은 아군을 지킬수록</span> <span class="kc">자기 싸움도 유리해지는</span></span> <span class="kc">공격 영웅입니다.</span></p>
+      <div class="ow-loop small"><ol aria-label="룩의 호위 루프"><li><i aria-hidden="true">SHIFT</i><b><span class="kc"><span class="kc">아군에게</span> <span class="kc">뛰어들어 보호</span></span></b></li><li><i aria-hidden="true">E</i><b>적의 공격을 패링</b></li><li><i aria-hidden="true">SHIFT</i><b>한 번 더 뛰어듦</b></li></ol><p class="back"><span>패링에 성공하면<br> 다시 뛰어듭니다</span></p></div>
+        </div>
+      </div>
+      <details class="v-more"><summary>역할 과부하의 근거와 룩이 맡는 일</summary><div class="in">
+        <p><span class="kc">룩 제안서 5쪽에서 6대6과 5대5의 역할 분담을 비교했습니다.</span> <span class="kc"><span class="kc">탱커가 정면을 떠나면 전선이,</span> <span class="kc">머무르면 후방이 비는 선택에 놓입니다.</span></span> <span class="kc">이 과부하도 탱커를 꺼리게 하는 이유로 봤습니다.</span> <span class="kc"><span class="kc">2024년 블리자드 Director’s Take도</span> <span class="kc">6대6 시절에는 탱커 둘 중 한 명이 후방을 지킬 수 있었다고 적었습니다.</span></span></p>
+        <dl class="ow-burdens">
+        <div><dt>책임 집중</dt><dd>한 명의 판단이 전선과 아군 생존에 함께 영향을 줍니다.</dd></div>
+        <div><dt>숙련 부담</dt><dd>맵과 상대 조합에 맞춰 여러 탱커를 다룰 수 있어야 합니다.</dd></div>
+      </dl>
+        <h3 class="h4">룩의 운영 우선순위, 룩 제안서 15~16쪽</h3>
+        <ol class="ow-plain"><li>지원가 곁에서 적의 진입을 관찰합니다</li><li>공격받는 아군에게 도약해 보호합니다</li><li>후방이 안전하면 전면을 지원합니다</li></ol>
+        <h3 class="h4">지키는 일이 재미가 되는 까닭</h3>
+        <ul class="ow-plain"><li>도약 대상을 고르려면 도움이 필요한 아군을 읽어야 합니다</li><li>적의 공격 시점에 맞춰 패링하고 아군을 보호합니다</li><li>패링에 성공하면 도약을 돌려받아 다음 보호를 잇습니다</li></ul>
+      </div></details>
+      <details class="v-more ow-combo-more"><summary>패링 성공과 실패 시간표, 제안서의 스킬 수치</summary><div class="in">
       <div class="v-panel ow-combo">
         <h3>후방 호위 핵심 루틴, 0~10초</h3>
         <div class="ow-opts" hidden>
@@ -837,46 +826,44 @@ img.zoom{cursor:zoom-in}
           <figure><img class="zoom" src="../assets/e39254ac3d5ad4346639c7a4.webp" alt="룩 제안서 8쪽 좌클릭 상세표. 탄환 15발, 직격 60 폭발 40, 0.33초당 1발 DPS 180"></figure>
           <figure><img class="zoom" src="../assets/213a055bab27c73e8ff929d0.webp" alt="룩 제안서 9쪽 벤처 비교표. 룩은 직격 60 폭발 35~10, 1초에 1발"></figure>
         </div>
+        <p><span class="kc"><span class="kc">9쪽의 발사 속도와 폭발 피해는</span> <span class="kc">8쪽과 다르게 적힌 원문 그대로이며,</span></span> <span class="kc">아직 확정하지 않은 값입니다.</span></p>
+
       </div></details>
       </div></details>
     </section>
 
-    <section class="v-beat" id="ow-direction" data-step="설계 방향" data-short="역할군마다 짐을 나눌 영웅을 더한다">
-      <h2><span class="kc">룩을 시작으로,</span> <span class="kc"><em>역할군마다 부담을 나눌 선택지</em>를 더하려 합니다</span></h2>
-      <p class="v-sub"><span class="kc">공격 역할군의 첫 사례가 룩입니다.</span> <span class="kc"><span class="kc">탱커가 맡기 어려운 일을 고르고,</span> <span class="kc">그 일을 수행하는 재미와 보상을 다른 역할군의 영웅에도 설계하려 합니다.</span></span></p>
-      <div class="ow-share" role="table" aria-label="탱커의 일을 누가 나눠 맡는가">
-        <div class="r h" role="row"><span role="columnheader">덜어 낼 부담</span><span role="columnheader">나눠 맡는 쪽</span><span role="columnheader">제안</span></div>
-        <div class="r" role="row"><b role="cell">아군의 위치, 상태 읽기</b><span role="cell">화면(시스템)</span><span role="cell" class="done">방향 신호, 아군 초상화, 미니맵<small>UI 제안서 2026.03, 통합안 2026.12</small></span></div>
-        <div class="r" role="row"><b role="cell">뒤로 파고드는 적 막기</b><span role="cell">공격 역할군</span><span role="cell" class="done">신규 영웅 룩<small>룩 제안서, 2026.05</small></span></div>
-        <div class="r" role="row"><b role="cell">다음에 덜어 낼 일</b><span role="cell">다른 역할군</span><span role="cell" class="next">확장 방향</span></div>
-        <div class="r" role="row"><b role="cell">앞에서 버티기, 목표물</b><span role="cell">탱커</span><span role="cell">본래 일에 집중</span></div>
-      </div>
-    </section>
-
-    <section class="v-beat" id="ow-record" data-step="결과" data-short="2023 공개글 → 2026 제안서">
-      <h2>2023년 공개글의 질문이 <em>2026년 제안서</em>로 이어졌습니다</h2>
-      <p class="v-sub"><span class="kc">문제의식을 기능과 영웅의 규칙으로 구체화한 과정입니다.</span> <span class="kc">위의 공식 서비스 연표와 제 작업 기록은 구분했습니다.</span></p>
+    <section class="v-beat" id="ow-direction" data-step="설계 방향" data-short="짐을 나눠 협력의 재미를 돌려준다">
+      <h2><span class="kc">탱커의 짐을 나눠</span> <span class="kc"><em>협력의 재미</em>를</span> <span class="kc">돌려주려 합니다</span></h2>
+      <ul class="ow-gives" aria-label="탱커의 짐을 누가 나눠 맡는가">
+        <li><span>등 뒤 읽기</span><b>새 UI</b></li>
+        <li><span>후방 호위</span><b>공격 영웅 룩</b></li>
+        <li><span>다음에 나눌 짐</span><b>다른 역할군의 영웅<small>맡는 재미와 보상까지 함께 설계</small></b></li>
+        <li class="tank"><span><span class="kc">앞의 싸움과</span> <span class="kc">목표물</span></span><b>탱커</b></li>
+      </ul>
+      <figure class="ow-close"><img src="../assets/ow-coop.webp" width="640" height="400" loading="lazy" alt="용의 일격이 지나가며 적 여럿을 쓰러뜨리는 중계 장면"><figcaption><span class="kc"><span class="kc">한조의 자리와 궁극기를 보면서</span> <span class="kc">적을 묶는 자리야,</span></span> <span class="kc"><span class="kc">이 제안이 그리는</span> <span class="kc">장면입니다.</span></span></figcaption></figure>
+      <h3 class="ow-h3" id="ow-record"><span class="kc">2023년의 질문에서</span> <span class="kc">이어 온 작업</span></h3>
       <ol class="ow-milestones" aria-label="개인 작업의 발전 과정">
-        <li><time>2023</time><b>협력과 정보에 관한 공개글</b><span>전투 중 아군을 읽기 어렵다는 문제의식</span></li>
-        <li><time>2026.03</time><b>UI 제안서 13장</b><span>미니맵, 파티 상태창, 탑뷰 데스캠</span></li>
-        <li><time>2026.05</time><b>룩 제안서 19쪽</b><span>공격 역할군에 후방 호위 분담</span></li>
+        <li><time>2023</time><b>공개글 두 편</b><span><span class="kc">미니맵 제안,</span> <span class="kc">탱커 기피의 원인</span></span></li>
+        <li><time>2026.03</time><b>UI 제안서 13장</b><span><span class="kc">미니맵, 파티 상태창,</span> <span class="kc">탑뷰 데스캠</span></span></li>
+        <li><time>2026.05</time><b>룩 제안서 19쪽</b><span><span class="kc">스킬, 수치,</span> <span class="kc">콤보 설계</span></span></li>
+        <li><time>2026.12</time><b>통합 UI 시안</b><span><span class="kc">힐 상태를 더해</span> <span class="kc">한 화면으로</span></span></li>
       </ol>
-      <details class="v-more"><summary>개인 작업의 날짜별 기록</summary><div class="in">
-<ol class="ow-tl">
+      <details class="v-more"><summary>날짜별 기록</summary><div class="in">
+        <ol class="ow-tl">
           <li><time datetime="2023-08-16">2023.08.16</time><b>메모: 조합을 플랭커 수로 나눔</b><span>뒤로 파고드는 적을 어떻게 막을지가 이때부터의 축입니다.</span></li>
           <li class="pub"><time datetime="2023-08-24">2023.08.24</time><b>공개글 ①: 미니맵, 초상화, 3인칭 데스캠</b><span>인벤 자유게시판</span></li>
           <li class="pub"><time datetime="2023-09-04">2023.09.04</time><b>공개글 ②: 탱커 기피를 힐러 의존에서 찾음</b><span>인벤 자유게시판</span></li>
           <li><time datetime="2024-06-24">2024.06.24</time><b>메모: 원콤력을 줄여야 하는 이유</b><span>한두 명의 에임보다 팀합이 승부를 정해야 한다는 답글입니다.</span></li>
           <li class="doc"><time datetime="2026-03-10">2026.03.10</time><b>UI 제안서 제출</b><span>미니맵, 파티 상태창, 탑뷰 데스캠</span></li>
           <li class="doc"><time datetime="2026-05-31">2026.05.31</time><b>신규 영웅 룩 제안서(19쪽)</b><span>후방 호위를 공격 역할군에 나눠 주는 영웅</span></li>
-          <li class="doc ow-sig-tl"><time datetime="2026-12-22">2026.12.22</time><b>통합 UI 설계</b><span><span class="kc">왕의 길 장면을 다시 보며,</span> <span class="kc"><span class="kc">3월의 미니맵, 핑, 초상화에</span> <span class="kc">힐 상태를 더해 한 화면으로 합쳤습니다.</span></span></span></li>
+          <li class="doc ow-sig-tl"><time datetime="2026-12-22">2026.12.22</time><b>통합 UI 시안</b><span><span class="kc">왕의 길 장면을 다시 보며,</span> <span class="kc"><span class="kc">3월의 미니맵, 핑, 초상화에</span> <span class="kc">힐 상태를 더해 한 화면으로 합쳤습니다.</span></span></span></li>
         </ol>
       </div></details>
-      <details class="v-more"><summary>공개글과 제안서의 같은 문장</summary><div class="in">
+      <details class="v-more"><summary>공개글의 생각이 제안서로 이어진 대목</summary><div class="in">
         <ul class="ow-pairs">
           <li><q>탱커랑 딜러가 앞보면서 서로 에임 경쟁하고 자리싸움 하고 있는데 어떻게 팀까지 신경쓰면서 뒤를 돌아봐.</q><span>→ UI 제안서 6쪽 “전면을 보는 탱커, 뒤를 볼 수 없는 자의 고립”</span></li>
           <li><q>미니맵이 있으면 내가 아군 위치 파악에 내 에임을 포기하지 않아도 되거든</q><span>→ 8쪽 “아군의 실시간 위치와 시야각을 상시 표시하여 에임 집중을 흩뜨리지 않는다.”</span></li>
-          <li><q>아군 초상화에서 아군이 맞으면 빨간색 들어오고</q><span>→ 9쪽 “초상화 전체 강한 붉은색 오버레이 점멸”</span></li>
+          <li><q>아군 초상화에서 아군이 [맞으면] 빨간색 들어오고</q><span>→ 9쪽 “초상화 전체 강한 붉은색 오버레이 점멸”</span></li>
           <li><q>탱커가 잘 하려면 기본적으로 아군 힐러가 받쳐줘야하기 때문임.</q><span>→ 논리 초안 “아군 힐러 케어 가능권에서 나의 안전 가동범위가 정해짐.”</span></li>
         </ul>
       </div></details>
@@ -956,23 +943,38 @@ img.zoom{cursor:zoom-in}
   }
 })();
 
-/* 오버워치 설계 제안, GIF 보기, 전후 슬라이더, 룩 콤보 (OW-21 값, v41 modules/overwatch를 옮김) */
+/* 오버워치 페이지 동작: 영상 하나씩 재생, 제안 화면과 지금 화면 바꿔 보기, 상황별 표의 움직임, 룩 콤보 */
 (function(){
   var q=function(s,r){return (r||document).querySelector(s);}, qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function press(group,btn){qa('button',group).forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});}
 
-  /* 1. GIF: 누를 때만 움직인다 */
-  var gb=q('.ow-gif-btn');
-  if(gb){
-    var st=q('.ow-gif .still'), an=q('.ow-gif .anim');
-    gb.hidden=false;
-    gb.addEventListener('click',function(){
-      var on=gb.getAttribute('aria-pressed')!=='true';
-      gb.setAttribute('aria-pressed',on?'true':'false');
-      an.hidden=!on; st.hidden=on;
-      gb.textContent=on?'멈춘 장면으로':'움직이는 장면 보기';
-    });
+  /* 1. 화면 가운데에 가장 가까운 영상 하나만 재생하고, 그 시각의 설명 한 줄을 보인다. 움직임을 줄이는 설정이면 직접 눌러야 재생된다 */
+  var films=qa('.ow-film video').map(function(v){
+    var fig=v.closest('figure'), o={v:v,held:false,mine:false,auto:false}, li=qa('.ow-lines li',fig);
+    var line=function(){var n=0; li.forEach(function(x,i){if(v.currentTime+.05>=+x.getAttribute('data-at')) n=i;}); li.forEach(function(x,i){x.classList.toggle('now',i===n);});};
+    fig.classList.add('on'); v.muted=true; line(); ['timeupdate','seeking','seeked'].forEach(function(e){v.addEventListener(e,line);});
+    v.addEventListener('pause',function(){if(!o.auto) o.held=true; o.auto=false; o.mine=false;});
+    v.addEventListener('play',function(){if(!o.auto) o.mine=true; o.auto=false; o.held=false;});
+    return o;
+  });
+  if(films.length&&!still){
+    var rest=function(o){if(!o.v.paused){o.auto=true; o.v.pause();}};
+    var pick=function(){
+      var best=null, near=1e9, mine=false;
+      films.forEach(function(o){
+        var r=o.v.getBoundingClientRect(), seen=r.height?Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height:0, d=Math.abs((r.top+r.bottom)/2-innerHeight/2);
+        if(seen<.15) rest(o);
+        if(!seen){o.held=o.mine=false; if(o.v.currentTime) o.v.currentTime=0;}
+        if(o.mine&&!o.v.paused&&seen>=.15) mine=true;
+        if(seen>=.5&&d<near){near=d; best=o;}
+      });
+      if(mine||!best) return;
+      films.forEach(function(o){if(o!==best) rest(o);});
+      if(best.v.paused&&!best.held){best.auto=true; var p=best.v.play(); if(p&&p.catch) p.catch(function(){best.auto=false;});}
+    };
+    var due=false, soon=function(){if(!due){due=true; requestAnimationFrame(function(){due=false; pick();});}};
+    addEventListener('scroll',soon,{passive:true}); addEventListener('resize',soon); addEventListener('load',soon); soon();
   }
 
   /* 2. 제안 화면과 지금 화면을 같은 자리에서 바꿔 본다. 스크립트가 없으면 제안 화면만 보인다 */
@@ -986,55 +988,23 @@ img.zoom{cursor:zoom-in}
     });});
   }
 
-  /* 상황별 표: 줄이 화면에 들어오면 방향 신호가 한 번 움직이고, 누르면 다시 움직인다. 움직임을 줄이는 설정이면 멈춘 그림만 보인다 */
+  /* 3. 상황별 표: 줄이 화면에 들어오면 방향 신호가 한 번 움직이고, 누르면 다시 움직인다. 움직임을 줄이는 설정이면 멈춘 그림만 보인다 */
   var key=q('.ow-key');
   if(key&&!still&&'IntersectionObserver' in window){
     var hint=q('.ow-key-hint'); if(hint) hint.hidden=false;
-    var run=function(tr,d){tr.classList.remove('play'); tr.style.setProperty('--d',d+'s'); void tr.offsetWidth; tr.classList.add('play');};
-    var kio=new IntersectionObserver(function(es){var k=0; es.forEach(function(e){if(e.isIntersecting){kio.unobserve(e.target); run(e.target,.25*k++);}});},{rootMargin:'0px 0px -15% 0px',threshold:.9});
+    var bob=function(tr,d){tr.classList.remove('play'); tr.style.setProperty('--d',d+'s'); void tr.offsetWidth; tr.classList.add('play');};
+    var kio=new IntersectionObserver(function(es){var k=0; es.forEach(function(e){if(e.isIntersecting){kio.unobserve(e.target); bob(e.target,.25*k++);}});},{rootMargin:'0px 0px -15% 0px',threshold:.9});
     qa('tbody tr',key).forEach(function(tr){
       var mk=q('.ow-scr',tr); if(!mk||!q('.a-bob,.a-drop',mk)) return;
       kio.observe(tr);
       mk.removeAttribute('aria-hidden'); mk.setAttribute('role','button'); mk.tabIndex=0; mk.setAttribute('aria-label',mk.getAttribute('data-name')+', 방향 신호 움직임 다시 보기');
-      var go=function(){run(tr,0);};
+      var go=function(){bob(tr,0);};
       mk.addEventListener('click',go);
       mk.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault(); go();}});
     });
   }
 
-  /* 왕의 길 장면: 화면 가운데에 가장 가까운 영상 하나만 재생하고, 그 시각의 설명 한 줄을 보인다. 해법 ①의 통합 UI 영상도 같이 다룬다. 스크립트가 없으면 설명이 모두 보인다 */
-  var scenes=qa('.ow-story,.ow-sig');
-  if(scenes.length){
-    scenes.forEach(function(s){s.classList.add('on');});
-    var sv=qa('.ow-story .ow-step video,.ow-sig video').map(function(v){
-      var o={v:v,held:false,mine:false,auto:false}, li=qa('.ow-lines li',v.closest('figure'));
-      var line=function(){var n=0; li.forEach(function(x,i){if(v.currentTime+.05>=+x.getAttribute('data-at')) n=i;}); li.forEach(function(x,i){x.classList.toggle('now',i===n);});};
-      v.muted=true; line(); ['timeupdate','seeking','seeked'].forEach(function(e){v.addEventListener(e,line);});
-      v.addEventListener('pause',function(){if(!o.auto) o.held=true; o.auto=false; o.mine=false;});
-      v.addEventListener('play',function(){if(!o.auto) o.mine=true; o.auto=false; o.held=false;});
-      return o;
-    });
-    var rest=function(o){if(!o.v.paused){o.auto=true; o.v.pause();}};
-    var pick=function(){
-      var best=null, near=1e9, mine=false;
-      sv.forEach(function(o){
-        var r=o.v.getBoundingClientRect(), seen=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height, d=Math.abs((r.top+r.bottom)/2-innerHeight/2);
-        if(seen<.15) rest(o);
-        if(!seen){o.held=o.mine=false; if(o.v.currentTime) o.v.currentTime=0;}
-        if(o.mine&&!o.v.paused&&seen>=.15) mine=true;
-        if(seen>=.5&&d<near){near=d; best=o;}
-      });
-      if(mine||!best) return;
-      sv.forEach(function(o){if(o!==best) rest(o);});
-      if(best.v.paused&&!best.held){best.auto=true; var p=best.v.play(); if(p&&p.catch) p.catch(function(){best.auto=false;});}
-    };
-    if(!still){
-      var due=false, soon=function(){if(!due){due=true; requestAnimationFrame(function(){due=false; pick();});}};
-      addEventListener('scroll',soon,{passive:true}); addEventListener('resize',soon); addEventListener('load',soon); soon();
-    }
-  }
-
-  /* 3. 룩 SHIFT → E → SHIFT */
+  /* 4. 룩 SHIFT → E → SHIFT */
   var combo=q('.ow-combo');
   if(!combo) return;
   var opts=q('.ow-opts',combo), lanes=q('.ow-lanes',combo), res=q('.ow-result',combo), play=q('.ow-play',combo);
@@ -1092,7 +1062,6 @@ img.zoom{cursor:zoom-in}
   play.addEventListener('click',run);
   draw();
 })();
-
 </script>
 </body>
 </html>
