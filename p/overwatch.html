@@ -311,8 +311,6 @@ img.zoom{cursor:zoom-in}
 .ow-when .band strong{font-size:1.45em;font-weight:900;letter-spacing:-.02em}
 .ow-when .gain{--bc:var(--accent);--bi:var(--accent)}
 [data-theme="light"] .ow-when .miss{--bi:#b3213b}
-.ow-policy .a.on{background:var(--card2)}
-.ow-policy .on{padding:8px 3px;font-size:14.5px}
 @container ow-q (max-width:680px){
 .ow-when{display:block;padding:10px 16px 12px}
 .ow-when>li{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:0 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line-soft)}
@@ -323,10 +321,116 @@ img.zoom{cursor:zoom-in}
 .ow-when .hd{border-top:0}
 .ow-when .t,.ow-when .a,.ow-when .b{grid-row:1}
 .ow-when .t{min-width:3.1em;margin:0;padding:0}
-.ow-policy .t{min-width:4.3em}
 .ow-when time.t::before,.ow-when time.t::after{display:none}
 .ow-when .on{margin:0;padding:7px 10px}
 .ow-when .band{display:block;margin:2px 0 10px;padding:7px 0 7px 13px;border-top:0;border-left:3px solid var(--bc);text-align:left}}
+
+/* 10년 변경의 뿌리 그림. 좁으면 탱커 기피에서 내려온 줄기에 아홉 줄이 달리고, 칸이 850px을 넘으면 탱커 자리가 둘과 하나를 오간 길 아래로 까닭이 모두 탱커 기피에 닿는다. 그림 판은 두 테마 모두 어둡다 */
+.ow-root{--red:#cf3550;--bg0:#0d1117;--dim:#8d9ab0;display:flex;flex-direction:column;padding:14px;border-radius:14px;background:var(--bg0);box-shadow:var(--shadow);font-size:14.5px;line-height:1.4;color:#fff}
+.ow-root,.ow-wait i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:is(.ow-root,.ow-wait) .tk{fill:#f29068}
+:is(.ow-root,.ow-wait) :is(.dp,.hc){fill:#3f7aa8}
+:is(.ow-root,.ow-wait) .hx{fill:none;stroke:#ffd34d;stroke-width:2.5}
+.ow-root .g .tk{stroke:var(--bg0);stroke-width:2.5;paint-order:stroke}
+.ow-root .no{fill:var(--bg0);stroke:var(--dim);stroke-width:1.4}
+.ow-root .fx{fill:var(--bg0);stroke:#f29068;stroke-width:1.6}
+.ow-root .key{order:-2;display:flex;flex-wrap:wrap;gap:5px 15px;margin:0 0 14px;font-size:13px;font-weight:600;line-height:1.5;color:#c4cddb}
+.ow-root .key span{display:flex;align-items:center;gap:5px}
+.ow-root .key svg{width:17px;height:19.5px}
+.ow-root .key i{width:22px;border-top:2px dashed var(--dim)}
+.ow-root .key .tip{display:block}
+.ow-root .key u{text-decoration-color:rgba(255,255,255,.55);text-decoration-thickness:1px;text-underline-offset:4px}
+.ow-root .bed{order:-1;padding:14px 16px;border-radius:10px 10px 10px 0;background:var(--red);font-weight:700}
+.ow-root .bed>b{display:block;font-size:22px;font-weight:900;line-height:1.3}
+.ow-root .bed small{display:block;margin-top:2px;font-size:13.5px;font-weight:600}
+.ow-root .bed ul{list-style:none;margin:8px 0 0;padding:0}
+.ow-root .bed li{display:flex;gap:10px}
+.ow-root time{font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums}
+.ow-root .bed time{font-weight:900;color:#fff}
+.ow-root ol{list-style:none;margin:0;padding:0}
+.ow-root ol>li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:0 14px;position:relative;padding:7px 0 7px 32px}
+.ow-root ol>li::before,.ow-root ol>li::after{content:"";position:absolute;left:0;background:var(--red)}
+.ow-root ol>li::before{top:calc(50% - 1.5px);width:30px;height:3px}
+.ow-root ol>li::after{top:-1px;bottom:0;width:8px}
+.ow-root ol>li:last-child::after{bottom:calc(50% - 1.5px);border-radius:0 0 0 6px}
+.ow-root .g{grid-area:1/1/3/2;position:relative}
+.ow-root .g>svg:first-child{display:block;width:70px;height:79px}
+.ow-root .test .g{outline:1.5px dashed var(--dim);border-radius:8px}
+.ow-root .h{grid-area:1/2;align-self:end}
+.ow-root .h time{margin-right:6px}
+.ow-root .h b{font-size:15px;font-weight:800}
+.ow-root .w{grid-area:2/2;align-self:start;justify-self:start;padding:3px 0;font-weight:500;color:#c4cddb;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:1px;text-underline-offset:4px;scroll-margin-top:72px}
+.ow-root .w:is(:hover,:focus-visible){text-decoration-color:#fff}
+.ow-root .w .kc{display:inline;white-space:nowrap}
+.ow-root :is(.ar,.dn){position:absolute;overflow:visible}
+.ow-root :is(.ar,.dn) path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ow-root .dn{left:59px;top:-32px;width:20px;height:76px}
+.ow-root :is(.ln,.rl,.ar){display:none}
+@container ow-q (min-width:600px) and (max-width:850px){
+.ow-root .bed{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ow-root .bed ul{display:flex;gap:28px;margin:0}
+.ow-root .bed li{display:block}
+.ow-root ol>li{grid-template-columns:70px 232px minmax(0,1fr)}
+.ow-root .g{grid-area:1/1}
+.ow-root .h{align-self:center}
+.ow-root .w{grid-area:1/3;align-self:center}}
+@container ow-q (min-width:850.1px){
+.ow-root{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:auto auto 196px auto auto;padding:18px 14px 14px 44px;font-size:14px}
+.ow-root ol,.ow-root ol>li,.ow-root .bed ul{display:contents}
+.ow-root ol>li::before,.ow-root ol>li::after{content:none}
+.ow-root :is(.h,.w,.bed) .kc{display:block}
+.ow-root .key{grid-area:1/1/2/-1;margin:0 0 18px -30px}
+.ow-root .ln{display:block;grid-area:3/1/4/-1;width:100%;height:196px;overflow:visible}
+.ow-root .ln path{fill:none;vector-effect:non-scaling-stroke}
+.ow-root .ln .r{stroke:rgba(255,255,255,.12);stroke-width:1}
+.ow-root .ln .m{stroke:#c4cddb;stroke-width:3}
+.ow-root .ln .t{stroke:var(--dim);stroke-width:2;stroke-dasharray:5 5}
+.ow-root .rl{display:block;grid-area:3/1/4/2;justify-self:start;align-self:start;margin:0 0 0 -30px;font-size:13px;font-weight:700;line-height:1.2;color:var(--dim)}
+.ow-root .rl.b{margin-top:110px}
+.ow-root .h{grid-area:2/var(--i)/3/auto;padding:0 2px 10px;text-align:center}
+.ow-root .h time{display:block;margin:0}
+.ow-root .two{--y:2px}.ow-root .mid{--y:52px}.ow-root .one{--y:112px}
+.ow-root .g{grid-area:3/var(--i)/4/auto;justify-self:center;align-self:start;z-index:1;margin-top:var(--y)}
+.ow-root .test .g{outline:0}
+.ow-root .w{grid-area:4/var(--i)/5/auto;align-self:start;justify-self:stretch;position:relative;padding:18px 2px 30px;text-align:center;font-weight:700;color:#fff}
+.ow-root .w::before,.ow-root .w::after{content:"";position:absolute;left:50%;width:4px;margin-left:-2px;background:var(--red);transform-origin:bottom}
+.ow-root .w::before{bottom:calc(100% - 12px);height:calc(127px - var(--y));border-radius:2px 2px 0 0}
+.ow-root .w::after{bottom:0;height:22px}
+.ow-root .side .w::after{bottom:10px;left:-50%;right:50%;width:auto;height:14px;margin:0 -2px;background:none;border:solid var(--red);border-width:0 4px 4px 0;border-radius:0 0 10px 0}
+.ow-root .bed{grid-area:5/1/6/-1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:center;margin-left:-30px;padding:14px 0 14px 30px;border-radius:10px}
+.ow-root .bed>b{grid-area:1/1/2/3;margin-left:-14px;font-size:24px}
+.ow-root .bed li{display:block;grid-area:1/var(--i)/2/auto;text-align:center}
+.ow-root .ar{display:block;left:-28px;top:40px;width:38px;height:26px}
+.ow-root .dn{display:none}}
+@media screen and (prefers-reduced-motion:no-preference){
+.ow-root.seed .w::before,.ow-root.seed .w::after{transform:scaleY(0)}
+.ow-root.seed .side .w::after{transform:none;clip-path:inset(0 100% 0 0)}
+.ow-root.grow .w::after{transition:transform .2s ease-out calc(var(--i)*.12s)}
+.ow-root.grow .w::before{transition:transform .5s cubic-bezier(.2,.7,.3,1) calc(var(--i)*.12s + .18s)}
+.ow-root.grow .side .w::after{clip-path:inset(0);transition:clip-path .3s ease-out .85s}
+.ow-root.grow .side .w::before{transition-delay:1.12s}}
+.ow-wait{--old:#7b7a79;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 36px;align-items:center;margin:38px 0 0}
+[data-theme="light"] .ow-wait{--old:#8c8b86}
+.ow-wait figcaption{font-size:clamp(18px,2vw,22px);font-weight:800;line-height:1.5;color:var(--ink)}
+.ow-wait small{display:block;margin-top:8px;font-size:14px;font-weight:500;line-height:1.6;color:var(--ink-3)}
+.ow-wait small a{color:var(--accent);font-weight:700}
+.ow-wait .no{fill:none;stroke:var(--ink-3);stroke-width:1.6}
+.ow-wait .lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 14px;font-size:13.5px;color:var(--ink-2)}
+.ow-wait .lg b{flex:1 0 100%;color:var(--ink)}
+.ow-wait .lg span{display:flex;align-items:center;gap:6px}
+.ow-wait .lg i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.ow-wait .lg svg{width:31px;height:17px}
+.ow-wait .o{--c:var(--old)}
+.ow-wait .n{--c:var(--ink)}
+.ow-wait ol{list-style:none;margin:0;padding:0}
+.ow-wait li{display:grid;grid-template-columns:68px minmax(0,1fr);gap:2px 0;margin:0 0 12px}
+.ow-wait li b{grid-row:1/3;align-self:center;display:flex;align-items:center;gap:7px;font-size:16px;font-weight:800;color:var(--ink)}
+.ow-wait li svg{width:20px;height:21px}
+.ow-wait li span{grid-column:2;display:flex;align-items:center;gap:8px;padding-right:52px}
+.ow-wait li i{width:var(--v);height:14px;border-radius:0 4px 4px 0;background:var(--c)}
+.ow-wait em{flex:none;margin-right:-52px;font-size:14px;font-style:normal;font-weight:700;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.ow-wait{grid-template-columns:minmax(0,1fr)}}
+@media (forced-colors:active){.ow-root,.ow-wait i{forced-color-adjust:none}.ow-wait .o{--c:GrayText}.ow-wait .n{--c:CanvasText}}
 
 /* 힐러가 살아 있어도 힐이 끊기는 세 상황 */
 .ow-cut{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:var(--shadow);color:#fff}
@@ -357,8 +461,6 @@ img.zoom{cursor:zoom-in}
 .ow-source-list{list-style:none;margin:0 0 18px;padding:0}
 .ow-source-list li{padding:16px 0;border-bottom:1px solid var(--line-soft)}
 .ow-source-list h3{margin:0 0 8px;font-size:16px}
-.ow-source-list small{display:block;font-size:14px;font-weight:500;color:var(--ink-3)}
-.ow-source-list q{display:block;margin:8px 0;font-size:14px;overflow-wrap:anywhere}
 .ow-source-list a{font-size:14px}
 
 /* 새 UI: 큰 그림, 세 부분, 상황표, 비교표 */
@@ -486,7 +588,6 @@ img.zoom{cursor:zoom-in}
 .ow-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 12px}
 .ow-docs figure{margin:0;min-width:0}
 .ow-docs img{width:100%;border-radius:6px;background:#fff}
-.ow-docs figcaption{font-size:13px;color:var(--ink-3);margin-top:4px}
 @media (max-width:560px){.ow-lane{grid-template-columns:62px minmax(0,1fr);gap:6px}.ow-lane>span{font-size:11.5px}.ow-scale{margin-left:68px}.ow-head{left:calc(68px + (100% - 68px) * var(--p,0))}.ow-trk b{font-size:0}.ow-seg button small{display:none}.ow-docs,.ow-burdens{grid-template-columns:minmax(0,1fr)}}
 
 /* 짐을 나누는 표와 닫는 장면 */
@@ -526,7 +627,6 @@ img.zoom{cursor:zoom-in}
 .ow-pairs li{padding:10px 0;border-top:1px solid var(--line-soft)}
 .ow-pairs q{display:block;color:var(--ink);font-weight:700}
 .ow-pairs span{display:block;margin-top:4px;font-size:14px;color:var(--ink-2)}
-.ow-pairs span.kc{display:inline-block;margin:0}
 .ow-game{margin:14px 0}
 .ow-game figure{margin:0;min-width:0}
 .ow-game img{aspect-ratio:16/10;object-fit:cover}
@@ -560,7 +660,7 @@ img.zoom{cursor:zoom-in}
       <p class="v-sub"><span class="kc"><span class="kc">조준을 겨루는 다른 총게임과 달리,</span> <span class="kc">오버워치는 역할이 다른 영웅들이</span> <span class="kc">합을 맞춰 전황을 뒤집는 재미로 합니다.</span></span></p>
       <div class="ow-loop"><ol aria-label="협력의 재미가 도는 루프"><li><img src="../assets/ow-coop-see.webp" width="480" height="270" loading="lazy" alt="한조의 화면. 통로 끝에 적이 묶인 보랏빛 자리가 보인다"><b>팀을 본다</b><span><span class="kc">자리야가</span> <span class="kc">적을 묶은 자리를</span> <span class="kc">한조가 보고</span></span></li><li><img src="../assets/ow-coop-aim.webp" width="480" height="270" loading="lazy" alt="한조가 그 자리로 용의 일격을 쏜 순간"><b>때를 맞춘다</b><span><span class="kc">그 자리로</span> <span class="kc">용을 쏘면</span></span></li><li><img src="../assets/ow-coop-win.webp" width="480" height="270" loading="lazy" alt="붉은 용이 묶인 적들을 지나가는 관전 화면"><b>함께 터뜨린다</b><span><span class="kc">적 여럿이</span> <span class="kc">한꺼번에 쓰러집니다</span></span></li></ol><p class="back"><span>또 하고 싶어집니다</span></p></div>
       <details class="v-more"><summary>오버워치 소개와, 협력을 핵심 재미로 본 근거</summary><div class="in">
-        <p><span class="kc">1인칭으로 싸우며 화물 호위나 거점 점령 같은 목표를 다툽니다.</span> <span class="kc"><span class="kc">한 팀은 앞을 막는 탱커 1명,</span> <span class="kc">적을 쓰러뜨리는 공격 2명,</span> <span class="kc">아군을 회복시키는 지원 2명입니다.</span></span> <span class="kc">이 페이지에서는 지원을 힐러라고 부릅니다.</span></p>
+        <p><span class="kc">1인칭으로 싸우며 화물 호위나 거점 점령 같은 목표를 다툽니다.</span> <span class="kc"><span class="kc">한 팀은 앞을 막는 탱커 1명,</span> <span class="kc">적을 쓰러뜨리는 공격 2명,</span> <span class="kc">아군을 회복시키는 지원 2명입니다.</span></span> <span class="kc">이 페이지에서는 공격을 딜러, 지원을 힐러라고 부릅니다.</span></p>
         <div class="v-two ow-game">
           <figure><img class="v-shot zoom" src="../assets/4101036e57f61a91dfa8a218.webp" loading="lazy" alt="오버워치 영웅 여럿이 함께 선 공식 그림의 일부"></figure>
           <figure><img class="v-shot zoom" src="../assets/1370dc4d290f0a23f2e6ad23.webp" loading="lazy" alt="탱커 영웅 자리야가 입자포를 들고 적에게 다가가는 장면"></figure>
@@ -578,7 +678,7 @@ img.zoom{cursor:zoom-in}
         <figure><svg viewBox="0 0 444 286" fill="none" role="img" aria-label="위에서 본 대형. 맨 뒤 힐러의 시야가 탱커와 아군, 적을 모두 덮는다"><defs><linearGradient id="ow-g1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8fd0ff" stop-opacity=".55"/><stop offset="1" stop-color="#8fd0ff" stop-opacity=".12"/></linearGradient></defs><rect width="444" height="286" fill="#0d1117"/><path d="M96 0h252l30 286H66z" fill="#18212f"/><path d="M222 250L-92 0h628z" fill="url(#ow-g1)"/><circle cx="148" cy="40" r="9" fill="#e2445f"/><circle cx="196" cy="26" r="9" fill="#e2445f"/><circle cx="248" cy="28" r="9" fill="#e2445f"/><circle cx="298" cy="42" r="9" fill="#e2445f"/><path d="M176 88Q222 58 268 88" stroke="#8fd0ff" stroke-width="5" stroke-linecap="round"/><path transform="translate(222 112) scale(1.0)" d="M0-19l16 6v12c0 11-7.500 17-16 21-8.500-4-16-10-16-21v-12z" fill="#f29068"/><circle cx="146" cy="148" r="14" fill="#2f8fd0"/><circle cx="302" cy="144" r="14" fill="#2f8fd0"/><circle cx="264" cy="196" r="14" fill="#2f8fd0"/><path d="M256 196h16M264 188v16" stroke="#ffd34d" stroke-width="5"/><circle cx="222" cy="252" r="14" fill="#2f8fd0" stroke="#fff" stroke-width="3"/><path d="M214 252h16M222 244v16" stroke="#ffd34d" stroke-width="5"/></svg><figcaption><b>힐러의 눈</b><span>앞의 팀이 다 보입니다</span><ol class="ow-mini"><li>팀을 본다</li><li>때를 맞춘다</li><li>함께 터뜨린다</li></ol></figcaption></figure>
         <figure class="cut"><svg viewBox="0 0 444 286" fill="none" role="img" aria-label="같은 대형. 맨 앞 탱커의 시야에는 적만 들어오고, 등 뒤의 아군은 어둠 속에 있다"><defs><linearGradient id="ow-g2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f29068" stop-opacity=".6"/><stop offset="1" stop-color="#f29068" stop-opacity=".14"/></linearGradient></defs><rect width="444" height="286" fill="#0d1117"/><path d="M96 0h252l30 286H66z" fill="#18212f"/><path d="M0 118h444v168H0z" fill="#07090d" fill-opacity=".72"/><path d="M222 108L86 0h272z" fill="url(#ow-g2)"/><circle cx="148" cy="40" r="9" fill="#e2445f"/><circle cx="196" cy="26" r="9" fill="#e2445f"/><circle cx="248" cy="28" r="9" fill="#e2445f"/><circle cx="298" cy="42" r="9" fill="#e2445f"/><path d="M176 88Q222 58 268 88" stroke="#8fd0ff" stroke-width="5" stroke-linecap="round"/><path transform="translate(222 112) scale(1.0)" d="M0-19l16 6v12c0 11-7.500 17-16 21-8.500-4-16-10-16-21v-12z" fill="#f29068"/><circle cx="146" cy="160" r="14" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 4"/><text x="146" y="166" text-anchor="middle" fill="#fff" fill-opacity=".7" font-family="Pretendard Variable, sans-serif" font-weight="800" font-size="17">?</text><circle cx="302" cy="156" r="14" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 4"/><text x="302" y="162" text-anchor="middle" fill="#fff" fill-opacity=".7" font-family="Pretendard Variable, sans-serif" font-weight="800" font-size="17">?</text><circle cx="264" cy="204" r="14" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 4"/><text x="264" y="210" text-anchor="middle" fill="#fff" fill-opacity=".7" font-family="Pretendard Variable, sans-serif" font-weight="800" font-size="17">?</text><circle cx="222" cy="254" r="14" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 4"/><text x="222" y="260" text-anchor="middle" fill="#fff" fill-opacity=".7" font-family="Pretendard Variable, sans-serif" font-weight="800" font-size="17">?</text></svg><figcaption><b>탱커의 눈</b><span>적만 보입니다</span><ol class="ow-mini" aria-label="팀을 볼 수 없어 때를 맞추지도, 함께 터뜨리지도 못한다"><li class="x">팀을 본다</li><li class="off">때를 맞춘다</li><li class="off">함께 터뜨린다</li></ol></figcaption></figure>
       </div>
-      <p class="ow-note">방패는 탱커, 십자는 힐러, 파란 원은 공격, 빨간 점은 적입니다.</p>
+      <p class="ow-note">방패는 탱커, 십자는 힐러, 파란 원은 딜러, 빨간 점은 적입니다.</p>
       <h3 class="ow-who"><span class="tag tank">탱커의 화면</span> <span class="d">제가 플레이한 라마트라</span> <span class="n">힐러가 쓰러질 때까지 보인 아군 <b>0명</b></span></h3>
       <figure class="ow-film"><video src="../assets/ow-kingsrow-1-ramattra.mp4" poster="../assets/ow-kingsrow-1-ramattra.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="라마트라 1인칭 영상. 방벽을 펴고 정면의 적 넷을 막다가, 방벽이 깨진 뒤 네메시스로 버티지만 힐을 받지 못한 채 쓰러진다. 등 뒤의 힐러는 한 번도 보이지 않는다"></video>
         <ol class="ow-lines"><li data-at="0"><b>4분 4초</b><span><span class="kc">앞의 적과 싸웁니다.</span> <span class="kc"><span class="kc">노란 십자가 뜨면</span> <span class="kc">힐을 받는 중입니다.</span></span></span></li><li data-at="5"><b>4분 9초</b><span><span class="kc">방벽을 펴고 적 넷을 막습니다.</span> <span class="kc">체력은 가득합니다.</span></span></li><li data-at="7.4"><b>4분 11초</b><span><span class="kc"><span class="kc">등 뒤에서 힐러 둘이 쓰러지지만,</span> <span class="kc">보이지 않습니다.</span></span></span></li><li data-at="9.45"><b>4분 13초</b><span><span class="kc">방벽이 깨집니다.</span> <span class="kc"><span class="kc">힐이 끊긴 줄도 모르고,</span> <span class="kc">네메시스 형태로 변신해</span> <span class="kc">더 버팁니다.</span></span></span></li><li data-at="16.4"><b>4분 20초</b><span><span class="kc"><span class="kc">힐을 받지 못한 채</span> <span class="kc">쓰러집니다.</span></span></span></li></ol></figure>
@@ -586,11 +686,6 @@ img.zoom{cursor:zoom-in}
       <h3 class="ow-who"><span class="tag heal">힐러의 화면</span> <span class="d">같은 시간의 아나</span> <span class="n">계속 보인 아군 <b>2명</b></span></h3>
       <figure class="ow-film"><video src="../assets/ow-kingsrow-2-ana.mp4" poster="../assets/ow-kingsrow-2-ana.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="아나 1인칭 영상. 라마트라와 주노를 보며 힐을 주다가 4분 9초에 공격받고, 4분 11초에 시온에게 쓰러진다"></video>
         <ol class="ow-lines"><li data-at="0"><b>4분 5초</b><span><span class="kc"><span class="kc">라마트라도, 다른 힐러 주노도</span> <span class="kc">다 보입니다.</span></span></span></li><li data-at="4.2"><b>4분 9초</b><span><span class="kc"><span class="kc">공격을 받아 체력이</span> <span class="kc">절반으로 줄어듭니다.</span></span></span></li><li data-at="6.2"><b>4분 11초</b><span><span class="kc">적 시온에게 쓰러집니다.</span> <span class="kc">곧바로 주노도 쓰러집니다.</span></span></li></ol></figure>
-      <details class="v-more"><summary>영상에서 손댄 곳</summary><div class="in">
-        <p><span class="kc"><span class="kc">왕의 길 빠른 대전의 리플레이,</span> <span class="kc">4분 4초부터 22초까지입니다.</span></span> <span class="kc"><span class="kc">영상과 그림 모두 처치 기록과 생존 인원을 지웠고,</span> <span class="kc">탱커와 힐러의 화면에서는 리플레이에만 있는 위쪽 정보창까지 지웠습니다.</span></span> <span class="kc"><span class="kc">라마트라 화면에서는 가운데의 덫 파괴 알림과</span> <span class="kc">게임 자막도 지웠습니다.</span></span> <span class="kc"><span class="kc">닉네임은 흐리게 가리거나</span> <span class="kc">영웅 이름으로 바꿨습니다.</span></span></p>
-        <p><span class="kc"><span class="kc">실제 게임에서는 4분 11초에</span> <span class="kc">오른쪽 위 처치 기록에 아나와 주노가 뜨고,</span> <span class="kc">자막에도 ‘죽어가는 소리’가 나옵니다.</span></span> <span class="kc">둘 다 힐러가 쓰러진 뒤입니다.</span> <span class="kc"><span class="kc">그 전인 4분 9초에는 시온의 궁극기 대사가 나오지만,</span> <span class="kc">누구를 노리는지는 알 수 없습니다.</span></span></p>
-        <p><span class="kc"><span class="kc">적힌 시각은 리플레이 재생 시각이고,</span> <span class="kc">영상 위 주황 숫자는 남은 경기 시간입니다.</span></span> <span class="kc"><span class="kc">영상은 아군 트레이서가 먼저 쓰러져</span> <span class="kc">네 명이 다섯 명을 상대하는 때에 시작합니다.</span></span></p>
-      </div></details>
     </section>
 
     <section class="v-beat" id="ow-miss" data-step="놓친 3초" data-short="힐러 둘이 쓰러지는 3초를 몰랐다">
@@ -649,36 +744,50 @@ img.zoom{cursor:zoom-in}
       </div></details>
     </section>
 
-    <section class="v-beat" id="ow-problem" data-step="공식 기록" data-short="대기열을 바꿔도 탱커는 부족했다">
-      <h2><span class="kc">대기열과 인원을 바꿔도</span> <span class="kc"><em>탱커 부족은 되풀이</em>됐습니다</span></h2>
-      <div class="ow-q"><ol class="ow-when ow-policy" style="--n:7" aria-label="블리자드의 조치와 그 뒤에도 남은 탱커 부족">
-        <li class="hd"><span class="t"></span><b class="a">바꾼 것</b><b class="b">남은 문제</b></li>
-        <li style="--c:2"><time class="t">2019.07</time><span class="a on"><span class="kc">역할별 대기열과</span> <span class="kc">보상</span></span><span class="b"></span></li>
-        <li style="--c:4"><time class="t">2020.02</time><span class="a on"><span class="kc">탱커 1,</span> <span class="kc">공격 3</span> <span class="kc">실험</span></span><span class="b"></span></li>
-        <li style="--c:6"><time class="t">2020.11</time><span class="a on"><span class="kc">어떤 역할이든</span> <span class="kc">맡으면 우선권</span></span><span class="b"></span></li>
-        <li style="--c:8"><time class="t">2022.10</time><span class="a on"><span class="kc">5대5 전환,</span> <span class="kc">대기시간 감소</span></span><span class="b"></span></li>
-        <li style="--c:10"><time class="t">2024.07</time><span class="a"></span><span class="b on"><span class="kc">탱커가</span> <span class="kc">여전히 부족</span></span></li>
-        <li style="--c:12"><time class="t">2026.07</time><span class="a"></span><span class="b on"><span class="kc">탱커가</span> <span class="kc">다시 병목</span></span></li>
-        <li style="--c:14"><time class="t">2026.11</time><span class="a on"><span class="kc">6대6 역할별</span> <span class="kc">대기열 재시험</span></span><span class="b"></span></li>
-      </ol></div>
-      <p class="ow-say"><span class="kc"><span class="kc">대기열과 인원은 바뀌었지만,</span> <span class="kc">탱커가 핵심 재미에서 빠지는 구조는</span> <span class="kc">그대로라고 봤습니다.</span></span></p>
-      <p class="ow-note"><span class="kc">기록은 블리자드 공식 발표이고,</span> <span class="kc">원인 해석은 제 분석입니다.</span></p>
-      <details class="v-more"><summary>공식 발언과 출처 7건</summary><div class="in">
+    <section class="v-beat" id="ow-problem" data-step="공식 기록" data-short="10년 변경의 뿌리는 탱커 기피">
+      <h2><span class="kc">10년 동안 바꾸고 되돌린 팀 구성,</span> <span class="kc">그 뿌리는 <em>늘 탱커 기피</em>였습니다</span></h2>
+      <div class="ow-q"><div class="ow-root" role="group" aria-label="2016년부터 2026년까지 팀 구성을 바꾸고 되돌린 아홉 번의 변경과 까닭. 모두 탱커 기피로 이어진다">
+        <p class="key"><span aria-hidden="true"><svg viewBox="-10 -11 20 23" aria-hidden="true"><path class="tk" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/></svg>탱커</span><span aria-hidden="true"><svg viewBox="-10 -11 20 23" aria-hidden="true"><path class="no" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/></svg>빠진 자리</span><span aria-hidden="true"><svg viewBox="-10 -11 20 23" aria-hidden="true"><circle class="dp" r="6.500"/></svg>딜러</span><span aria-hidden="true"><svg viewBox="-10 -11 20 23" aria-hidden="true"><g transform="translate(0 0) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g></svg>힐러</span><span aria-hidden="true"><svg viewBox="-10 -11 20 23" aria-hidden="true"><g transform="translate(0 0) scale(1.5)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g></svg>크면 강화</span><span aria-hidden="true"><i></i>시험</span><span class="tip"><u>밑줄</u>을 누르면 블리자드 원문이 열립니다</span></p>
+        <svg class="ln" viewBox="0 0 900 196" preserveAspectRatio="none" aria-hidden="true"><path class="r" d="M0 15.9H900M0 125.9H900"/><path class="t" d="M198 15.9C229.2 15.9 218.8 125.9 250 125.9S270.8 15.9 302 15.9M598 125.9C629.2 125.9 618.8 15.9 650 15.9S670.8 125.9 702 125.9M702 125.9C730.8 125.9 721.2 65.9 750 65.9S769.2 125.9 798 125.9M800 125.9C830 125.9 820 15.9 850 15.9H900"/><path class="m" d="M50 125.9C95 125.9 100 15.9 150 15.9H285C325 15.9 312 125.9 350 125.9H900"/></svg><span class="rl a" aria-hidden="true">탱커<br>둘</span><span class="rl b" aria-hidden="true">탱커<br>하나</span>
+        <ol>
+          <li class="one" style="--i:1"><div class="h"><time>2016.05</time> <b><span class="kc">6대6 출시,</span> <span class="kc">역할 자유</span></b></div><span class="g" role="img" aria-label="탱커 하나에 딜러가 몰린 팀의 예"><svg viewBox="-30 0 60 68" aria-hidden="true"><path class="tk" transform="translate(-11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><path class="no" transform="translate(11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><circle class="dp" cx="-24" cy="35" r="5.8"/><circle class="dp" cx="-8" cy="35" r="5.8"/><circle class="dp" cx="8" cy="35" r="5.8"/><circle class="dp" cx="24" cy="35" r="5.8"/><g transform="translate(0 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g></svg></span><a class="w" href="https://news.blizzard.com/en-us/article/23317715/jeff-kaplan-and-michael-heiberg-on-experimental-mode-triple-damage-and-ice-cream-economics" target="_blank" rel="noopener"><span class="kc">탱커 한 명도</span> <span class="kc">귀했고</span></a></li>
+          <li class="two" style="--i:2"><div class="h"><time>2019.09</time> <b><span class="kc">역할마다</span> <span class="kc">두 명 고정</span></b></div><span class="g" role="img" aria-label="탱커 2, 딜러 2, 힐러 2"><svg viewBox="-30 0 60 68" aria-hidden="true"><path class="tk" transform="translate(-11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><path class="tk" transform="translate(11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><circle class="dp" cx="-8" cy="35" r="5.8"/><circle class="dp" cx="8" cy="35" r="5.8"/><g transform="translate(-8.5 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g><g transform="translate(8.5 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g></svg></span><a class="w" href="https://us.forums.blizzard.com/en/overwatch/t/role-queue-update/393978" target="_blank" rel="noopener"><span class="kc">탱커 없는 판을</span> <span class="kc">없애려고</span></a></li>
+          <li class="one test" style="--i:3"><div class="h"><time>2020.02</time> <b><span class="kc">탱커 하나</span> <span class="kc">시험</span></b></div><span class="g" role="img" aria-label="탱커 1, 딜러 3, 힐러 2"><svg viewBox="-30 0 60 68" aria-hidden="true"><path class="tk" transform="translate(-11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><path class="no" transform="translate(11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><circle class="dp" cx="-16" cy="35" r="5.8"/><circle class="dp" cx="0" cy="35" r="5.8"/><circle class="dp" cx="16" cy="35" r="5.8"/><g transform="translate(-8.5 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g><g transform="translate(8.5 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g></svg></span><a class="w" href="https://news.blizzard.com/en-us/article/23317715/jeff-kaplan-and-michael-heiberg-on-experimental-mode-triple-damage-and-ice-cream-economics" target="_blank" rel="noopener"><span class="kc">딜러만 몰려</span> <span class="kc">대기가 길어서</span></a></li>
+          <li class="one" style="--i:4"><div class="h"><time>2022.10</time> <b><span class="kc">오버워치 2,</span> <span class="kc">5대5</span></b></div><span class="g" role="img" aria-label="탱커 1, 딜러 2, 힐러 2"><svg viewBox="-30 0 60 68" aria-hidden="true"><path class="tk" transform="translate(-11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><path class="no" transform="translate(11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><circle class="dp" cx="-8" cy="35" r="5.8"/><circle class="dp" cx="8" cy="35" r="5.8"/><g transform="translate(-8.5 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g><g transform="translate(8.5 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g></svg></span><a class="w" href="https://overwatch.blizzard.com/en-us/news/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6/" target="_blank" rel="noopener"><span class="kc">모두가 탱커를</span> <span class="kc">기다려서</span></a></li>
+          <li class="one" style="--i:5"><div class="h"><time>2022.10</time> <b><span class="kc">힐러 체급</span> <span class="kc">강화</span></b></div><span class="g" role="img" aria-label="탱커 1, 딜러 2, 강화한 힐러 2"><svg viewBox="-30 0 60 68" aria-hidden="true"><path class="tk" transform="translate(-11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><path class="no" transform="translate(11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><circle class="dp" cx="-8" cy="35" r="5.8"/><circle class="dp" cx="8" cy="35" r="5.8"/><g transform="translate(-10.5 54) scale(1.42)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g><g transform="translate(10.5 54) scale(1.42)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g></svg></span><a class="w" href="https://overwatch.blizzard.com/en-us/news/23801625/overwatch-2-pvp-beta-week-1-developer-blog/" target="_blank" rel="noopener"><span class="kc">지켜 줄 탱커가</span> <span class="kc">줄어서</span></a></li>
+          <li class="one side" style="--i:6"><div class="h"><time>2024.02</time> <b><span class="kc">딜러</span> <span class="kc">보강</span></b></div><span class="g" role="img" aria-label="탱커 1, 강화한 딜러 2, 힐러 2"><svg viewBox="-30 0 60 68" aria-hidden="true"><path class="tk" transform="translate(-11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><path class="no" transform="translate(11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><circle class="dp" cx="-9" cy="35" r="7.83"/><circle class="dp" cx="9" cy="35" r="7.83"/><g transform="translate(-8.5 56) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g><g transform="translate(8.5 56) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g></svg><svg class="ar" viewBox="0 0 38 26" aria-hidden="true"><path d="M2 21C16 21 18 7 33 6M27 1l7 5-6 6"/></svg><svg class="dn" viewBox="0 0 20 76" aria-hidden="true"><path d="M2 4C20 12 20 60 5 70M13 71l-9 0 2-8"/></svg></span><a class="w" href="https://overwatch.blizzard.com/en-us/news/24064843/director-s-take-building-on-feedback/" target="_blank" rel="noopener"><span class="kc">힐러 상대로</span> <span class="kc">유리하게</span></a></li>
+          <li class="two test" style="--i:7"><div class="h"><time>2024.12</time> <b><span class="kc">6대6은</span> <span class="kc">시험만</span></b></div><span class="g" role="img" aria-label="탱커 2, 딜러 2, 힐러 2"><svg viewBox="-30 0 60 68" aria-hidden="true"><path class="tk" transform="translate(-11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><path class="tk" transform="translate(11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><circle class="dp" cx="-8" cy="35" r="5.8"/><circle class="dp" cx="8" cy="35" r="5.8"/><g transform="translate(-8.5 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g><g transform="translate(8.5 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g></svg></span><a class="w" href="https://overwatch.blizzard.com/en-us/news/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6/" target="_blank" rel="noopener"><span class="kc">그냥 되돌리면</span> <span class="kc">대기가 늘까 봐</span></a></li>
+          <li class="mid test" style="--i:8"><div class="h"><time>2026.07</time> <b><span class="kc">탱커 겸하는</span> <span class="kc">딜러 시험</span></b></div><span class="g" role="img" aria-label="탱커 1, 탱커로 바꿀 수 있는 딜러 1, 딜러 2, 힐러 2"><svg viewBox="-30 0 60 68" aria-hidden="true"><path class="tk" transform="translate(-11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><path class="fx" transform="translate(11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><circle class="dp" cx="11.5" cy="12" r="4"/><circle class="dp" cx="-8" cy="35" r="5.8"/><circle class="dp" cx="8" cy="35" r="5.8"/><g transform="translate(-8.5 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g><g transform="translate(8.5 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g></svg></span><a class="w" href="https://overwatch.blizzard.com/en-us/news/24289101/director-s-take-future-formats/" target="_blank" rel="noopener"><span class="kc">탱커 둘을 안</span> <span class="kc">기다리려고</span></a></li>
+          <li class="two test" style="--i:9"><div class="h"><time>2026.12</time> <b><span class="kc">두 명 고정</span> <span class="kc">6대6 시험</span></b></div><span class="g" role="img" aria-label="탱커 2, 딜러 2, 힐러 2"><svg viewBox="-30 0 60 68" aria-hidden="true"><path class="tk" transform="translate(-11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><path class="tk" transform="translate(11.5 12)" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/><circle class="dp" cx="-8" cy="35" r="5.8"/><circle class="dp" cx="8" cy="35" r="5.8"/><g transform="translate(-8.5 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g><g transform="translate(8.5 54) scale(1)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g></svg></span><a class="w" href="https://overwatch.blizzard.com/en-us/news/24316733/directors-take-5v5-and-6v6-better-together/" target="_blank" rel="noopener"><span class="kc">대기가 늘까</span> <span class="kc">망설이다가</span></a></li>
+        </ol>
+        <div class="bed"><b>탱커 기피<small>블리자드도 거듭 짚은 문제</small></b><ul><li style="--i:3"><time>2020</time> <span><span class="kc">감당하겠다는</span> <span class="kc">사람이 적다</span></span></li><li style="--i:7"><time>2024</time> <span><span class="kc">여전히</span> <span class="kc">모자란다</span></span></li><li style="--i:8"><time>2026</time> <span><span class="kc">지금의</span> <span class="kc">병목</span></span></li></ul></div>
+      </div></div>
+      <figure class="ow-wait"><figcaption><span class="kc"><span class="kc">탱커 자리를</span> <span class="kc">하나 없애자,</span></span> <span class="kc"><span class="kc">모두의 대기가</span> <span class="kc">줄었습니다.</span></span><small><span class="kc"><span class="kc">탱커가 한 명</span> <span class="kc">덜 필요해진 덕이라고</span></span> <span class="kc"><a href="https://overwatch.blizzard.com/en-us/news/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6/" target="_blank" rel="noopener">블리자드가 2024년에 밝혔습니다.</a></span></small></figcaption>
+        <div role="img" aria-label="경쟁전 평균 대기시간. 오버워치 1의 6대6에서 오버워치 2의 5대5로 바뀌며 딜러 7.6분에서 2.9분, 힐러 2.8분에서 1.4분, 탱커 1.8분에서 1.3분으로 줄었다"><p class="lg"><b>경쟁전 평균 대기시간</b> <span class="o"><i></i><svg viewBox="-21 -11 42 23" aria-hidden="true"><g transform="translate(-10.500 0)"><path class="tk" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/></g><g transform="translate(10.500 0)"><path class="tk" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/></g></svg>오버워치 1, 6대6</span> <span class="n"><i></i><svg viewBox="-21 -11 42 23" aria-hidden="true"><g transform="translate(-10.500 0)"><path class="tk" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/></g><g transform="translate(10.500 0)"><path class="no" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/></g></svg>오버워치 2, 5대5</span></p>
+          <ol><li><b><svg viewBox="-11 -11 22 23" aria-hidden="true"><circle class="dp" r="7"/></svg>딜러</b><span class="o" style="--v:100.0%"><i></i><em>7.6분</em></span><span class="n" style="--v:38.2%"><i></i><em>2.9분</em></span></li><li><b><svg viewBox="-11 -11 22 23" aria-hidden="true"><g transform="translate(0 0) scale(1.15)"><circle class="hc" r="6.500"/><path class="hx" d="M-3.700 0h7.400M0-3.700v7.400"/></g></svg>힐러</b><span class="o" style="--v:36.8%"><i></i><em>2.8분</em></span><span class="n" style="--v:18.4%"><i></i><em>1.4분</em></span></li><li><b><svg viewBox="-11 -11 22 23" aria-hidden="true"><path class="tk" d="M0-10l8.500 3.200v6.300c0 5.800-4 9-8.500 11-4.500-2-8.500-5.200-8.500-11v-6.300z"/></svg>탱커</b><span class="o" style="--v:23.7%"><i></i><em>1.8분</em></span><span class="n" style="--v:17.1%"><i></i><em>1.3분</em></span></li></ol></div></figure>
+      <p class="ow-say"><span class="kc"><span class="kc">팀 구성은 거듭 바뀌었지만,</span> <span class="kc">등 뒤가 안 보이는 답답함은</span> <span class="kc">그대로라고 봤습니다.</span></span></p>
+      <p class="ow-note"><span class="kc">기록은 블리자드 공식 발표이고,</span> <span class="kc">하나의 뿌리로 묶은 것은 제 해석입니다.</span></p>
+      <details class="v-more"><summary>공식 발언과 출처</summary><div class="in">
         <blockquote class="ow-official">
         <p lang="en">“players generally queue tank less, leading to longer wait times for all”</p>
         <p class="ko"><span class="kc">탱커로 대기하는 사람이 적어,</span> <span class="kc">모든 역할의 대기시간이 길어진다는 설명입니다.</span></p>
         <footer>애런 켈러(게임 디렉터), Director’s Take, 2024.07, <a href="https://news.blizzard.com/en-us/article/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6" target="_blank" rel="noopener">원문</a></footer>
       </blockquote>
         <ol class="ow-source-list">
-<li><h3>2019.07 역할별 대기열과 보상<small>2-2-2 역할 큐, 부족한 역할에 보상</small></h3><p><span class="kc">각 역할의 대기 인원에 따라 예상 대기시간을 보여 주고,</span> <span class="kc">필요한 역할에 보상을 주는 방식을 소개했습니다.</span></p><a href="https://news.blizzard.com/en-gb/article/23060961/introducing-role-queue" target="_blank" rel="noopener">Introducing Role Queue 원문 ↗</a></li>
-<li><h3>2020.02 탱커 1명, 공격 3명 실험<small>역할별 실제 인원 비율에 맞춘 1-3-2 시험</small></h3><p><span class="kc">카플란은 탱커가 팀의 기대를 짊어지는, 압박이 큰 역할이라고 설명했습니다.</span> <span class="kc">1-3-2 실험의 목표는 대기시간 단축이었습니다.</span></p><a href="https://news.blizzard.com/en-us/article/23317715/jeff-kaplan-and-michael-heiberg-on-experimental-mode-triple-damage-and-ice-cream-economics" target="_blank" rel="noopener">Triple Damage 공식 인터뷰 원문 ↗</a></li>
-<li><h3>2020.11 유연한 역할 선택에 우선권<small>Flex로 플레이하면 이후 대기 우선권 제공</small></h3><p><span class="kc">탱커, 공격,</span> <span class="kc">지원 중 어떤 역할이든 맡는 Flex 참여자에게 우선권을 주어,</span> <span class="kc">역할별 대기 인원 차이를 줄이려 했습니다.</span></p><a href="https://news.blizzard.com/en-us/article/23572231/the-whats-whys-and-hows-of-the-overwatch-priority-pass" target="_blank" rel="noopener">Priority Pass 공식 설명 원문 ↗</a></li>
-<li><h3>2022.10 5대5로 대기시간 감소<small>한 팀의 탱커 2명 → 1명</small></h3><p><span class="kc">2024년 공식 회고는 5대5 전환 뒤 대기시간이 크게 줄었다고 설명합니다.</span> <span class="kc">인원 변경이 실제 개선을 만든 점도 함께 봅니다.</span></p><a href="https://news.blizzard.com/en-us/article/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6" target="_blank" rel="noopener">2024 Director’s Take의 2022년 회고 원문 ↗</a></li>
-<li><h3>2024.07 여전히 적은 탱커 대기 인원<small>우선권의 효과는 몇 주 뒤 약해졌다는 회고</small></h3><p><span class="kc">탱커로 대기하는 비율이 낮아 모든 역할이 기다리게 된다고 설명합니다.</span> <span class="kc">6대6에서는 두 탱커가 전선과 후방 보호를 나눌 수 있었다는 장점도 함께 짚었습니다.</span></p><a href="https://news.blizzard.com/en-us/article/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6" target="_blank" rel="noopener">5v5와 6v6에 관한 Director’s Take 원문 ↗</a></li>
-<li><h3>2026.07 탱커를 다시 병목으로 지목<small>Flex Queue와 Dynamic Queue 시험 예고</small></h3><p><span class="kc">탱커 두 명을 기다리는 문제를 줄이기 위해,</span> <span class="kc">공격 역할의 일부가 탱커로 전환하거나 대기 인원에 따라 팀 구성을 바꾸는 시험을 예고했습니다.</span></p><q lang="en">Tank (which is our current bottleneck)</q><a href="https://overwatch.blizzard.com/en-us/news/24289101/director-s-take-future-formats/" target="_blank" rel="noopener">Director’s Take: Future Formats 원문 ↗</a></li>
-<li><h3>2026.11 6대6 역할 큐를 다시 시험<small>시즌 6 첫 4주, 전용 밸런스 조정과 함께</small></h3><p><span class="kc">두 대기 방식 실험이 역할 큐에 대한 기대를 충족하지 못했다고 돌아봤습니다.</span> <span class="kc"><span class="kc">5대5와 6대6을 함께 운영하며,</span> <span class="kc">2-2-2 역할 큐 경쟁전의 4주 시험을 예고했습니다.</span></span></p><a href="https://overwatch.blizzard.com/en-us/news/24316733/directors-take-5v5-and-6v6-better-together/" target="_blank" rel="noopener">Director’s Take: 5v5 and 6v6, Better Together 원문 ↗</a></li>
-      </ol>
-        <p><span class="kc">시기마다 부족한 역할은 달랐습니다.</span> <span class="kc"><span class="kc">2022년 11월에는 지원 대기만 대부분 1분 미만이라(<a href="https://overwatch.blizzard.com/en-us/news/23875435/" target="_blank" rel="noopener">시즌 1 개발자 블로그</a>)</span> <span class="kc">지원가가 모자랐던 것으로 보이고,</span> <span class="kc">2024년과 2026년 7월에는 탱커 부족을 다시 언급했습니다.</span></span></p>
+<li><h3>2016.05 6대6으로 출시, 역할 제한 없음</h3><p><span class="kc"><span class="kc">역할을 고정하기 전 빠른 대전에서는</span> <span class="kc">탱커가 한 명만 있어도 호사였다고 돌아봤습니다.</span></span> <span class="kc"><span class="kc">탱커가 가장 인기 없는 역할이라,</span> <span class="kc">한 팀에 딜러만 다섯인 경기도</span> <span class="kc">드물지 않았습니다.</span></span></p><a href="https://news.blizzard.com/en-us/article/23317715/jeff-kaplan-and-michael-heiberg-on-experimental-mode-triple-damage-and-ice-cream-economics" target="_blank" rel="noopener">2020.02 제프 카플란 인터뷰 ↗</a>, <a href="https://overwatch.blizzard.com/en-us/news/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6/" target="_blank" rel="noopener">2024.07 애런 켈러의 글 ↗</a></li>
+<li><h3>2019.09 역할마다 두 명 고정</h3><p><span class="kc"><span class="kc">첫째 목표는 경기의 질이었고,</span> <span class="kc">아무도 탱커를 하지 않으려는 경기가</span> <span class="kc">사라졌다고 했습니다.</span></span> <span class="kc"><span class="kc">대신 탱커로 줄을 서는 비율이 낮아</span> <span class="kc">대기시간이 크게 늘었습니다.</span></span></p><a href="https://us.forums.blizzard.com/en/overwatch/t/role-queue-update/393978" target="_blank" rel="noopener">2019.08 스콧 머서의 글 ↗</a>, <a href="https://overwatch.blizzard.com/en-us/news/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6/" target="_blank" rel="noopener">2024.07 애런 켈러의 글 ↗</a></li>
+<li><h3>2020.02 탱커 하나 시험</h3><p><span class="kc">대기시간을 줄이려는 시험이었습니다.</span> <span class="kc"><span class="kc">탱커는 부담이 커서</span> <span class="kc">감당할 수 있다고 느끼는 사람이 적다는 점도</span> <span class="kc">까닭으로 들었습니다.</span></span> <span class="kc">정식으로 넣지는 않았습니다.</span></p><a href="https://news.blizzard.com/en-us/article/23317715/jeff-kaplan-and-michael-heiberg-on-experimental-mode-triple-damage-and-ice-cream-economics" target="_blank" rel="noopener">2020.02 제프 카플란 인터뷰 ↗</a>, <a href="https://overwatch.blizzard.com/en-us/news/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6/" target="_blank" rel="noopener">2024.07 애런 켈러의 글 ↗</a></li>
+<li><h3>2020.12 역할을 가리지 않으면 우선권</h3><p><span class="kc"><span class="kc">역할마다 사람 수가 달라</span> <span class="kc">딜러의 대기가 길어지자 넣었습니다.</span></span> <span class="kc"><span class="kc">세 역할 중 무엇이든 맡겠다고 대기하면</span> <span class="kc">나중에 딜러 대기를 줄여 줬지만,</span> <span class="kc">효과는 몇 주 만에 약해졌습니다.</span></span></p><a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2020/12/" target="_blank" rel="noopener">2020.12 패치 노트 ↗</a>, <a href="https://overwatch.blizzard.com/en-us/news/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6/" target="_blank" rel="noopener">2024.07 애런 켈러의 글 ↗</a></li>
+<li><h3>2022.10 오버워치 2, 5대5</h3><p><span class="kc"><span class="kc">실제로 줄을 서는 비율은</span> <span class="kc">탱커, 딜러, 힐러 순으로</span> <span class="kc">2-2-2보다 1-2-2에 가까웠다고 했습니다.</span></span> <span class="kc"><span class="kc">대기시간이 급감한 것도</span> <span class="kc">거의 전부 탱커가 한 명 덜 필요해진 덕이라고</span> <span class="kc">설명했습니다.</span></span> <span class="kc"><span class="kc">2026년에도 다섯 명으로 줄인 주된 까닭으로</span> <span class="kc">대기시간과 게임플레이 문제를</span> <span class="kc">꼽았습니다.</span></span></p><a href="https://overwatch.blizzard.com/en-us/news/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6/" target="_blank" rel="noopener">2024.07 애런 켈러의 글 ↗</a>, <a href="https://overwatch.blizzard.com/en-us/news/24316733/directors-take-5v5-and-6v6-better-together/" target="_blank" rel="noopener">2026.11 애런 켈러의 글 ↗</a></li>
+<li><h3>2022.10 힐러 체급 강화</h3><p><span class="kc"><span class="kc">방벽이 줄고</span> <span class="kc">지켜 줄 두 번째 탱커도 없어</span> <span class="kc">힐러가 너무 취약했다고 했습니다.</span></span> <span class="kc"><span class="kc">첫 베타 때 스스로 더 빨리, 더 많이 회복하게 해</span> <span class="kc">전반적인 힘과 생존력을 높였고,</span> <span class="kc">출시 뒤에도 이어졌습니다.</span></span> <span class="kc"><span class="kc">2023년 9월에는 힐러들이 전반적으로 꽤 강하다며</span> <span class="kc">이 회복이 시작되는 때를</span> <span class="kc">늦췄습니다.</span></span></p><a href="https://overwatch.blizzard.com/en-us/news/23801625/overwatch-2-pvp-beta-week-1-developer-blog/" target="_blank" rel="noopener">2022.05 첫 베타 개발자 블로그 ↗</a>, <a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2023/09/" target="_blank" rel="noopener">2023.09 패치 노트 ↗</a></li>
+<li><h3>2024.02 딜러 보강</h3><p><span class="kc"><span class="kc">딜러가 맞힌 적은</span> <span class="kc">치유를 덜 받게 했습니다.</span></span> <span class="kc"><span class="kc">아군을 살려 두는 힐러의 힘을 누그러뜨리고,</span> <span class="kc">딜러가 힐러와 맞설 때 유리하게 하려는 것이었습니다.</span></span></p><a href="https://overwatch.blizzard.com/en-us/news/24064843/director-s-take-building-on-feedback/" target="_blank" rel="noopener">2024.02 애런 켈러의 글 ↗</a></li>
+<li><h3>2024.12 6대6은 시험만</h3><p><span class="kc">이용자들의 요청으로 시험을 열었습니다.</span> <span class="kc"><span class="kc">탱커가 여전히 모자라,</span> <span class="kc">그냥 되돌리면 대기시간이</span> <span class="kc">예전만큼 길거나 더 길어질 가능성이 크다고 했습니다.</span></span></p><a href="https://overwatch.blizzard.com/en-us/news/24104605/director-s-take-opening-up-the-conversation-on-5v5-and-6v6/" target="_blank" rel="noopener">2024.07 애런 켈러의 글 ↗</a>, <a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2024/12/" target="_blank" rel="noopener">2024.12 패치 노트 ↗</a></li>
+<li><h3>2026.07 탱커를 겸하는 딜러 시험</h3><p><span class="kc"><span class="kc">탱커 대기 인원을</span> <span class="kc">지금의 병목으로 꼽고,</span> <span class="kc">딜러 셋 중 한 명이 탱커로 바꿀 수 있는</span> <span class="kc">형식을 시험했습니다.</span></span></p><a href="https://overwatch.blizzard.com/en-us/news/24289101/director-s-take-future-formats/" target="_blank" rel="noopener">2026.07 애런 켈러의 글 ↗</a></li>
+<li><h3>2026.12 역할마다 두 명 고정한 6대6 경쟁전, 4주 시험</h3><p><span class="kc"><span class="kc">역할을 정하지 않는 6대6은</span> <span class="kc">2년 가까이 이어 왔습니다.</span></span> <span class="kc"><span class="kc">역할 고정은 대기시간이 크게 늘 수 있어 망설이다가,</span> <span class="kc">12월 8일부터 4주 동안 시험합니다.</span></span> <span class="kc"><span class="kc">지금은 주 모드인 5대5를</span> <span class="kc">바꿀 계획이 없다고 했습니다.</span></span></p><a href="https://overwatch.blizzard.com/en-us/news/24316733/directors-take-5v5-and-6v6-better-together/" target="_blank" rel="noopener">2026.11 애런 켈러의 글 ↗</a>, <a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/" target="_blank" rel="noopener">2026.12 패치 노트 ↗</a></li>
+</ol>
+        <h3 class="h4">다른 까닭도 함께 있었습니다</h3>
+        <p><span class="kc"><span class="kc">5대5에는 한 사람의 영향력을 키우고</span> <span class="kc">이중 방벽 같은 교착을 줄이려는 뜻도 있었습니다.</span></span> <span class="kc"><span class="kc">5대5로 바꾼 직후에는 오히려 힐러가 모자라</span> <span class="kc">탱커와 딜러의 대기가 길었습니다(<a href="https://overwatch.blizzard.com/en-us/news/23875435/" target="_blank" rel="noopener">시즌 1 개발자 블로그</a>).</span></span> <span class="kc"><span class="kc">넣었다가 뺀 <a href="https://news.blizzard.com/en-us/article/23323791/mixing-up-the-meta-scott-mercer-on-hero-pools-in-season-21" target="_blank" rel="noopener">영웅 로테이션</a>은</span> <span class="kc">굳어진 메타 때문이었고,</span> <span class="kc"><a href="https://news.blizzard.com/en-us/article/23200875/overwatch-2-revealed" target="_blank" rel="noopener">오버워치 2라는 후속작 자체</a>는</span> <span class="kc">협동 임무를 내세워 시작했습니다.</span></span></p>
+        <p><span class="kc"><span class="kc">그래도 위 그림에서 인원이나 역할 수를 바꾼 여섯 번은 모두,</span> <span class="kc">블리자드의 설명에 탱커 부족이나 대기시간이 나옵니다.</span></span> <span class="kc">그래서 탱커 기피를 뿌리로 봤습니다.</span></p>
       </div></details>
     </section>
 
@@ -1004,7 +1113,15 @@ img.zoom{cursor:zoom-in}
     });
   }
 
-  /* 4. 룩 SHIFT → E → SHIFT */
+  /* 4. 10년 변경의 뿌리 그림: 탱커 기피 판이 화면에 들어오면 거기서 줄기가 자라 변경마다 닿는다. 스크립트가 없거나 움직임을 줄이는 설정이면 다 자란 그림만 보인다 */
+  var root=q('.ow-root');
+  if(root&&!still&&'IntersectionObserver' in window&&root.getBoundingClientRect().top>innerHeight*.7){
+    root.classList.add('seed');
+    var rio=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){rio.disconnect(); root.classList.add('grow'); root.classList.remove('seed');}},{threshold:.5});
+    rio.observe(q('.bed',root));
+  }
+
+  /* 5. 룩 SHIFT → E → SHIFT */
   var combo=q('.ow-combo');
   if(!combo) return;
   var opts=q('.ow-opts',combo), lanes=q('.ow-lanes',combo), res=q('.ow-result',combo), play=q('.ow-play',combo);
