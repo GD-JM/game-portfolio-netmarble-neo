@@ -430,7 +430,7 @@ img.zoom{cursor:zoom-in}
 .ow-wait li i{width:var(--v);height:14px;border-radius:0 4px 4px 0;background:var(--c)}
 .ow-wait em{flex:none;margin-right:-52px;font-size:14px;font-style:normal;font-weight:700;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
 @media (max-width:640px){.ow-wait{grid-template-columns:minmax(0,1fr)}}
-@media (forced-colors:active){.ow-root,.ow-wait i{forced-color-adjust:none}.ow-wait .o{--c:GrayText}.ow-wait .n{--c:CanvasText}}
+@media (forced-colors:active){.ow-root,.ow-wait i,.ow-seg button[aria-pressed="true"]{forced-color-adjust:none}.ow-wait .o{--c:GrayText}.ow-wait .n{--c:CanvasText}}
 
 /* 힐러가 살아 있어도 힐이 끊기는 세 상황 */
 .ow-cut{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:var(--shadow);color:#fff}
@@ -463,7 +463,7 @@ img.zoom{cursor:zoom-in}
 .ow-source-list h3{margin:0 0 8px;font-size:16px}
 .ow-source-list a{font-size:14px}
 
-/* 새 UI: 큰 그림, 세 부분, 상황표, 비교표 */
+/* 새 UI: 큰 그림, 두 부분, 상황표, 비교표 */
 .ow-pin{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#f29068;color:#0b0b0c;font:900 16px/1 "Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums}
 .ow-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line-soft)}
 .ow-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 14px/1.15 "Pretendard Variable",sans-serif;padding:10px 15px;border-radius:999px;cursor:pointer;text-align:left}
@@ -474,9 +474,14 @@ img.zoom{cursor:zoom-in}
 .ow-one-seg{margin:0 0 12px}
 .ow-one-stage{position:relative;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:var(--shadow)}
 .ow-one-stage img{display:block;width:100%;height:auto}
+.ow-one-stage img:focus-visible{outline-offset:-4px}
 .ow-one-stage .ow-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(18px,4.2cqw,36px);height:clamp(18px,4.2cqw,36px);font-size:clamp(11px,2.5cqw,21px);box-shadow:0 0 0 3px rgba(11,11,12,.85);pointer-events:none}
-.ow-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;list-style:none;margin:44px 0 0;padding:0}
-.ow-parts li:first-child{grid-column:1/-1}
+.ow-less{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:20px 36px;align-items:center;margin-top:40px}
+.ow-less .ow-say{margin:0}
+.ow-less figure{margin:0;min-width:0}
+.ow-less img{display:block;width:100%;height:auto;border-radius:12px;background:#0d1117}
+@media (max-width:760px){.ow-less{grid-template-columns:minmax(0,1fr)}}
+.ow-parts{display:grid;gap:48px;list-style:none;margin:40px 0 0;padding:0}
 .ow-parts video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#0d1117;box-shadow:var(--shadow)}
 .ow-parts h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:21px;line-height:1.4;color:var(--ink)}
 .ow-parts p{margin:14px 0 0;max-width:44em;font-size:16px;line-height:1.7;color:var(--ink-2)}
@@ -484,34 +489,30 @@ img.zoom{cursor:zoom-in}
 .ow-ping>span{padding:14px 16px 0 0;font-size:clamp(17px,2.1vw,21px);font-weight:800;line-height:1.45;color:var(--ink)}
 .ow-ping small{display:block;font-size:14px;font-weight:700;color:var(--ink-3)}
 .ow-ping .new{color:var(--accent)}
-@media (max-width:640px){.ow-parts{grid-template-columns:minmax(0,1fr);gap:34px}}
+.ow-parts .heal{display:grid;grid-template:auto 1fr/minmax(0,3fr) minmax(0,2fr);column-gap:28px}
+.ow-parts .heal video{grid-area:1/1/3/2}
+.ow-parts .heal h3{align-self:start;margin:0}
+.ow-parts .heal>div>p:first-child{margin-top:12px}
+.ow-faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6px;list-style:none;margin:20px 0 0;padding:0;max-width:340px}
+.ow-faces li{display:block;font-size:14px;font-weight:700;line-height:1.4;text-align:center;color:var(--ink)}
+.ow-faces img{display:block;width:100%;max-width:78px;height:auto;margin:0 auto 4px}
+@media (max-width:760px){.ow-parts{gap:36px}.ow-parts .heal{display:block}.ow-parts .heal h3{margin:0 0 14px}}
 .ow-key,.ow-diff{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}
 .ow-key th,.ow-key td,.ow-diff th,.ow-diff td{padding:12px 14px 12px 0;border-top:1px solid var(--line-soft);text-align:left;vertical-align:middle;font-weight:400;color:var(--ink-2)}
 .ow-key thead th,.ow-diff thead th{padding-top:0;border-top:0;font-size:13.5px;font-weight:800;line-height:1.4;color:var(--ink-3)}
 .ow-key .hd{display:inline-flex;align-items:center;gap:7px}
 .ow-key thead .ow-pin{width:21px;height:21px;font-size:12.5px}
-.ow-key tbody th{width:19%}
+.ow-key tbody th{width:26%}
 .ow-key tbody th b{display:block;font-weight:800;font-size:16px;color:var(--ink)}
 .ow-key tbody th small{display:block;font-size:13px;line-height:1.5;color:var(--ink-3)}
-.ow-key td.go{width:17%;padding-right:0;color:var(--ink)}
+.ow-key td.go{width:24%;padding-right:0;color:var(--ink)}
 .ow-key .cel{display:flex;align-items:center;gap:11px}
 .ow-key .cel>span:last-child{min-width:0;font-size:14px;line-height:1.5}
-.ow-scr,.ow-key .ph{flex:none;position:relative;overflow:hidden;border-radius:9px;background:#141b28}
-.ow-scr{width:104px;height:64px}
-.ow-scr::before{content:"";position:absolute;left:50%;top:38%;width:11px;height:11px;transform:translate(-50%,-50%);background:linear-gradient(#cfd6e2,#cfd6e2) center/11px 1.5px no-repeat,linear-gradient(#cfd6e2,#cfd6e2) center/1.5px 11px no-repeat}
-.ow-scr img{position:absolute;left:51%;top:34%;width:44px;height:44px}
-.ow-scr img.l{left:14%}
-.ow-key .ph{width:64px;height:64px}
+.ow-key .ph{flex:none;overflow:hidden;width:64px;height:64px;border-radius:9px;background:#141b28}
 .ow-key .ph>span,.ow-key .ph img{display:block}
 .ow-key .ph img{width:64px;height:64px}
 .ow-key .ph .two{display:flex}
 .ow-key .ph .two img{width:40px;height:64px;object-fit:contain;margin:0 -4px}
-.ow-scr[role="button"]{cursor:pointer}
-.ow-scr[role="button"]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@keyframes ow-bob{25%,75%{transform:translateY(-7px)}50%{transform:none}}
-@keyframes ow-drop{from{transform:translateY(-14px);opacity:0}}
-.ow-key tr.play .a-bob{animation:ow-bob .8s ease-in-out var(--d,0s) both}
-.ow-key tr.play .a-drop{animation:ow-drop .35s ease-out var(--d,0s) both}
 .ow-rules{list-style:none;margin:0;padding:0;counter-reset:r}
 .ow-rules li{counter-increment:r;position:relative;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:2px 26px;padding:14px 0 15px 28px;border-top:1px solid var(--line-soft);line-height:1.7}
 .ow-rules li::before{content:counter(r);position:absolute;left:0;top:14px;font-weight:800;color:var(--accent)}
@@ -523,19 +524,20 @@ img.zoom{cursor:zoom-in}
 .ow-diff td.why{width:29%;padding-right:0}
 .ow-pages{margin-top:22px;gap:22px 18px}
 .ow-pages figure{margin:0;min-width:0}
-@media (max-width:640px){.ow-rules li{grid-template-columns:minmax(0,1fr)}}
-@container ow-q (max-width:799px){
+.ow-qa{list-style:none;margin:0;padding:0}
+.ow-qa li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:2px 26px;padding:14px 0 15px;border-top:1px solid var(--line-soft);line-height:1.7}
+.ow-qa b{font-size:16px;line-height:1.6;color:var(--ink)}
+@media (max-width:640px){.ow-rules li,.ow-qa li{grid-template-columns:minmax(0,1fr)}}
+@container ow-q (max-width:640px){
 .ow-key,.ow-key tbody,.ow-key th,.ow-key td{display:block;width:auto}
 .ow-key thead{display:none}
-.ow-key tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px 0;border-top:1px solid var(--line-soft)}
+.ow-key tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px 0;border-top:1px solid var(--line-soft)}
 .ow-key th,.ow-key td,.ow-key tbody th,.ow-key td.go{width:auto;padding:0;border:0}
 .ow-key th,.ow-key td.go{grid-column:1/-1}
 .ow-key .cel{flex-direction:column;align-items:flex-start;gap:7px}
 .ow-key td[data-k]::before{content:attr(data-k) "  " attr(data-n);display:block;margin:0 0 6px;font-weight:800;font-size:13px;line-height:1.4;color:var(--ink-3)}
 .ow-key td.go::before{content:"탱커가 고를 것";margin-right:10px;font-weight:800;font-size:13px;color:var(--ink-3)}
 .ow-key td.go>span{font-weight:700}
-.ow-scr{width:100%;max-width:104px}}
-@container ow-q (max-width:640px){
 .ow-diff,.ow-diff tbody,.ow-diff th,.ow-diff td{display:block}
 .ow-diff thead{display:none}
 .ow-diff tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;padding:14px 0;border-top:1px solid var(--line-soft)}
@@ -793,63 +795,67 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" id="ow-ui" data-step="UI 제안" data-short="앞을 본 채로 등 뒤가 보이게 한다">
       <h2><span class="kc">그래서 앞을 본 채로</span> <span class="kc"><em>등 뒤가 보이는 화면</em>을</span> <span class="kc">제안합니다</span></h2>
-      <p class="v-sub"><span class="kc"><span class="kc">팀이 기대와 다르게 움직여도,</span> <span class="kc">앞의 싸움을 포기하지 않고</span> <span class="kc">바로 알아차려 팀에 맞출 수 있게 했습니다.</span></span> <span class="kc"><span class="kc">버틸지 물러날지, 언제 함께 터뜨릴지</span> <span class="kc">탱커가 스스로 정할 수 있어야</span> <span class="kc">협력의 재미가 돌아옵니다.</span></span></p>
+      <p class="v-sub"><span class="kc"><span class="kc">팀이 기대와 다르게 움직여도,</span> <span class="kc">앞의 싸움을 포기하지 않고</span> <span class="kc">바로 알아차려 팀에 맞출 수 있게 했습니다.</span></span> <span class="kc"><span class="kc">버틸지 물러날지</span> <span class="kc">탱커가 스스로 정할 수 있어야</span> <span class="kc">협력의 재미가 돌아옵니다.</span></span></p>
       <figure class="ow-one">
         <div class="ow-seg ow-one-seg" role="group" aria-label="제안 화면과 지금 화면 바꿔 보기" hidden><button type="button" data-o="new" aria-pressed="true">제안 화면</button><button type="button" data-o="now" aria-pressed="false">지금 화면</button></div>
-        <div class="ow-one-stage"><img class="zoom" data-o="new" src="../assets/ow-ui-total.webp" width="1920" height="1080" alt="라마트라가 방벽으로 적을 막는 화면에 새 UI를 얹은 시안. 왼쪽 위 반투명한 미니맵에 핑이 찍힌 시온의 초상화가 붉게 켜져 있고, 오른쪽 아래 스킬 위에 아군 초상화 넷, 조준점 아래에 붉게 빛나는 아나의 초상화가 있다"><img class="zoom" data-o="now" src="../assets/ow-ui-now.webp" width="1920" height="1080" loading="lazy" alt="같은 순간의 지금 화면. 등 뒤의 힐러가 맞고 있다는 표시가 없다" hidden><span class="ow-pin" style="--x:17%;--y:6.9%" aria-hidden="true">1</span><span class="ow-pin" style="--x:76.1%;--y:71.5%" aria-hidden="true">2</span><span class="ow-pin" style="--x:54.6%;--y:73.6%" aria-hidden="true">3</span></div>
+        <div class="ow-one-stage"><img class="zoom" data-o="new" src="../assets/ow-ui-total.webp" width="1920" height="1080" alt="라마트라가 방벽으로 적을 막는 화면에 새 UI를 얹은 시안. 왼쪽 위의 작고 비치는 미니맵에 핑이 찍힌 시온의 초상화가 붉게 켜져 있고, 오른쪽 아래 스킬창 바로 위에서 힐러 아나와 주노의 초상화가 붉게 빛난다"><img class="zoom" data-o="now" src="../assets/ow-ui-now.webp" width="1920" height="1080" loading="lazy" alt="같은 순간의 지금 화면. 등 뒤의 힐러가 맞고 있다는 표시가 없다" hidden><span class="ow-pin" style="--x:13%;--y:6.65%" aria-hidden="true">1</span><span class="ow-pin" style="--x:67.4%;--y:78.2%" aria-hidden="true">2</span></div>
         <figcaption class="v-cap"><span data-o="new"><span class="kc"><span class="kc">앞에서 본 장면의 4분 10초에</span> <span class="kc">얹은 합성 시안입니다.</span></span> <span class="kc"><span class="kc">아나가 시온에게</span> <span class="kc">핑을 찍었다고 가정했습니다.</span></span></span><span data-o="now" hidden><span class="kc">같은 순간의 지금 화면입니다.</span> <span class="kc"><span class="kc">처치 기록과 생존 인원,</span> <span class="kc">자막은 지웠습니다.</span></span> <span class="kc"><span class="kc">시온의 궁극기 대사는 들리지만,</span> <span class="kc">등 뒤에서 누가 맞고 있는지는</span> <span class="kc">알 수 없습니다.</span></span></span></figcaption>
       </figure>
-      <ol class="ow-parts" role="list" aria-label="새 UI의 세 부분">
-        <li><h3><span class="ow-pin" aria-hidden="true">1</span><span class="ow-sr">1. </span>미니맵과 핑</h3><video data-auto src="../assets/ow-ui-ping.mp4" poster="../assets/ow-ui-ping.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="왼쪽은 아나의 화면, 오른쪽은 라마트라의 미니맵. 아나가 시온에게 핑을 찍는 순간 라마트라의 미니맵에 시온의 초상화가 켜진다"></video><p class="ow-ping"><span><small>지금 있는 핑</small><span class="kc">아군이 적에게</span> <span class="kc">핑을 찍으면</span></span><span class="new"><small>새로 넣는 미니맵</small><span class="kc">그 적의 초상화가</span> <span class="kc">바로 켜집니다</span></span></p><p><span class="kc">반투명 회전형 미니맵입니다.</span> <span class="kc"><span class="kc">아군의 위치와 시야각이 늘 보이고,</span> <span class="kc">나(흰 화살표)와 힐러를 잇는 선이 끊기면</span> <span class="kc">힐이 막힌 것입니다.</span></span></p></li>
-        <li><h3><span class="ow-pin" aria-hidden="true">2</span><span class="ow-sr">2. </span>아군 초상화</h3><video data-auto src="../assets/ow-ui-party.mp4" poster="../assets/ow-ui-party.webp" width="960" height="540" controls loop muted playsinline preload="metadata" aria-label="스킬 바로 위 아군 초상화 넷. 아나와 주노가 맞을 때 붉게 빛나고 체력 고리가 줄며, 쓰러지면 흑백으로 바뀌고 부활까지 남은 초가 뜬다"></video><p><span class="kc"><span class="kc">고리는 실시간 체력,</span> <span class="kc">주황 칸은 스킬이 돌아올 때까지 남은 초,</span> <span class="kc">십자는 힐이 닿는 각,</span> <span class="kc">체크는 궁극기 준비입니다.</span></span> <span class="kc"><span class="kc">맞으면 붉어지고,</span> <span class="kc">쓰러지면 부활 시간이 뜹니다.</span></span></p></li>
-        <li><h3><span class="ow-pin" aria-hidden="true">3</span><span class="ow-sr">3. </span>방향 신호</h3><video data-auto src="../assets/ow-ui-sign.mp4" poster="../assets/ow-ui-sign.webp" width="960" height="540" controls loop muted playsinline preload="metadata" aria-label="조준점 아래쪽에 맞고 있는 힐러의 초상화가 그 힐러가 있는 방향으로 잠깐 떴다가 사라진다"></video><p><span class="kc"><span class="kc">힐러가 크게 맞거나 쓰러질 때,</span> <span class="kc">또는 힐을 줄 사람이 없을 때만</span> <span class="kc">조준점 둘레에 잠깐 뜹니다.</span></span> <span class="kc">아래쪽이 바로 등 뒤입니다.</span></p></li>
+      <div class="ow-less">
+        <div>
+          <p class="ow-say"><span class="kc"><span class="kc">1인칭의 몰입을 지키려고,</span> <span class="kc">둘만 작게 더했습니다.</span></span></p>
+          <p class="ow-note"><span class="kc"><span class="kc">블리자드도 화면 표시(HUD)의 목표를</span> <span class="kc"><a href="https://web.archive.org/web/20210515111657/https://overwatch.blizzplanet.com/blog/comments/blizzcon-2019-overwatch-2-panel-transcript/5" target="_blank" rel="noopener">비켜나서 의식하지 않게 하는 것</a>이라고</span> <span class="kc">했습니다(2019년).</span></span> <span class="kc"><span class="kc">조준점 둘레는 비우고,</span> <span class="kc">둘을 합쳐도 화면의 2% 안팎만 씁니다.</span></span></p>
+        </div>
+        <figure><img class="zoom" src="../assets/ow-ui-size.webp" width="960" height="540" loading="lazy" alt="화면 왼쪽 위. 가장 흔한 크기의 미니맵이 차지할 자리를 나타낸 점선 원에, 넓이가 그 절반도 안 되는 비치는 미니맵이 왼쪽 위 끝을 맞춰 겹쳐 있다"><figcaption class="v-cap"><span class="kc"><span class="kc"><a href="https://www.mdpi.com/2220-9964/12/2/58" target="_blank" rel="noopener">인기 게임 100개</a> 가운데</span> <span class="kc">63개는 미니맵이</span> <span class="kc">화면의 2%를 넘습니다.</span></span> <span class="kc"><span class="kc">점선이 가장 흔한 크기(2~3%)이고,</span> <span class="kc">제안한 미니맵은 1.1%입니다.</span></span></figcaption></figure>
+      </div>
+      <ol class="ow-parts" role="list" aria-label="새로 더한 두 가지">
+        <li class="ping"><h3><span class="ow-pin" aria-hidden="true">1</span><span class="ow-sr">1. </span>작고 비치는 미니맵</h3><video data-auto src="../assets/ow-ui-ping.mp4" poster="../assets/ow-ui-ping.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="왼쪽은 아나의 화면, 오른쪽은 라마트라의 화면 왼쪽 위에 있는 미니맵. 아나가 시온에게 핑을 찍는 순간 라마트라의 미니맵에 시온의 초상화가 켜진다"></video><div><p class="ow-ping"><span><small>지금 있는 핑</small><span class="kc">아군이 적에게</span> <span class="kc">핑을 찍으면</span></span><span class="new"><small>새로 넣는 미니맵</small><span class="kc">그 적의 초상화가</span> <span class="kc">바로 켜집니다</span></span></p><p><span class="kc">뒤 화면이 늘 비칩니다.</span> <span class="kc"><span class="kc">나(흰 화살표)와 힐러를</span> <span class="kc">잇는 선이 끊기면</span> <span class="kc">힐이 막힌 것입니다.</span></span></p></div></li>
+        <li class="heal"><h3><span class="ow-pin" aria-hidden="true">2</span><span class="ow-sr">2. </span>스킬창 바로 위의 힐러</h3><video data-auto src="../assets/ow-ui-heal.mp4" poster="../assets/ow-ui-heal.webp" width="960" height="540" controls loop muted playsinline preload="metadata" aria-label="스킬창 바로 위에 힐러 아나와 주노의 초상화와 힐 스킬이 하나씩 붙어 있다. 맞을 때 붉게 빛나고 체력 고리가 줄며, 쓰러지면 흑백으로 바뀌고 부활까지 남은 초가 뜬다"></video><div><p><span class="kc"><span class="kc">스킬이 돌아왔는지 볼 때마다,</span> <span class="kc">힐러도 한눈에 들어옵니다.</span></span> <span class="kc"><span class="kc">힐러 둘과</span> <span class="kc">힐 스킬 하나씩만 남겼습니다.</span></span></p><ul class="ow-faces"><li><img src="../assets/ow-ui-st-p-ok.webp" width="220" height="220" loading="lazy" alt="">힐이 닿음</li><li><img src="../assets/ow-ui-st-p-hit.webp" width="220" height="220" loading="lazy" alt="">맞는 중</li><li><img src="../assets/ow-ui-st-p-block.webp" width="220" height="220" loading="lazy" alt="">힐이 막힘</li><li><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt="">쓰러짐</li></ul></div></li>
       </ol>
-      <details class="v-more"><summary>상황별 표시, 다섯 가지 규칙, 지금 게임과 다른 점</summary><div class="in">
+      <details class="v-more"><summary>상황별 표시, 네 가지 규칙, 지금 게임과 다른 점</summary><div class="in">
         <div class="ow-q"><table class="ow-key" role="table">
-          <caption class="ow-sr">상황마다 미니맵, 아군 초상화, 방향 신호가 어떻게 바뀌고 탱커가 무엇을 고를 수 있는지</caption>
-          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">상황</th><th scope="col" role="columnheader"><span class="hd"><span class="ow-pin" aria-hidden="true">1</span>미니맵</span></th><th scope="col" role="columnheader"><span class="hd"><span class="ow-pin" aria-hidden="true">2</span>아군 초상화</span></th><th scope="col" role="columnheader"><span class="hd"><span class="ow-pin" aria-hidden="true">3</span>방향 신호</span></th><th scope="col" role="columnheader">탱커가 고를 것</th></tr></thead>
+          <caption class="ow-sr">상황마다 미니맵과 스킬창 위의 힐러가 어떻게 바뀌고 탱커가 무엇을 고를 수 있는지</caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">상황</th><th scope="col" role="columnheader"><span class="hd"><span class="ow-pin" aria-hidden="true">1</span>미니맵</span></th><th scope="col" role="columnheader"><span class="hd"><span class="ow-pin" aria-hidden="true">2</span>스킬창 위 힐러</span></th><th scope="col" role="columnheader">탱커가 고를 것</th></tr></thead>
           <tbody role="rowgroup">
-            <tr role="row"><th scope="row" role="rowheader"><b>힐이 닿음</b><small><span class="kc">사거리 안이고,</span> <span class="kc">시야가 트였을 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-ok.webp" width="220" height="220" loading="lazy" alt=""></span><span>이어진 선</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-ok.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>흰 십자</span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐이 닿음" aria-hidden="true"></span><span>뜨지 않음</span></span></td><td role="cell" class="go"><span><span class="kc">지금처럼</span> <span class="kc">싸웁니다.</span></span></td></tr>
-            <tr role="row"><th scope="row" role="rowheader"><b>힐러가 맞는 중</b><small><span class="kc">방향 신호는 1초 안에</span> <span class="kc">30% 넘게 잃을 때만</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-hit.webp" width="220" height="220" loading="lazy" alt=""></span><span>붉은 빛</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-hit.webp" width="220" height="220" loading="lazy" alt=""></span></span><span><span class="kc">붉은 빛,</span> <span class="kc">줄어든 고리</span></span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐러가 맞는 중" aria-hidden="true"><img src="../assets/ow-ui-st-p-hit.webp" width="220" height="220" loading="lazy" alt="" class="a-bob"></span><span><span class="kc">붉은 초상화,</span> <span class="kc">두 번 튐</span></span></span></td><td role="cell" class="go"><span><span class="kc">도우러 가거나</span> <span class="kc">함께 물러납니다.</span></span></td></tr>
-            <tr role="row"><th scope="row" role="rowheader"><b>힐이 막힘</b><small><span class="kc">벽이나 화물에</span> <span class="kc">시야가 가렸을 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-block.webp" width="220" height="220" loading="lazy" alt=""></span><span>끊긴 선</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-block.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>빗금 십자</span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐이 막힘" aria-hidden="true"></span><span>뜨지 않음</span></span></td><td role="cell" class="go"><span><span class="kc">몇 걸음 옮겨</span> <span class="kc">각을 엽니다.</span></span></td></tr>
-            <tr role="row"><th scope="row" role="rowheader"><b>힐러가 멀어짐</b><small><span class="kc">다른 쪽으로 가</span> <span class="kc">사거리를 벗어날 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-far.webp" width="220" height="220" loading="lazy" alt=""></span><span><span class="kc">가장자리에</span> <span class="kc">붙은 얼굴</span></span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-block.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>빗금 십자</span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐러가 멀어짐" aria-hidden="true"></span><span>뜨지 않음</span></span></td><td role="cell" class="go"><span><span class="kc">따라가거나</span> <span class="kc">버틸 시간을 줄입니다.</span></span></td></tr>
-            <tr role="row"><th scope="row" role="rowheader"><b>힐러가 쓰러짐</b><small><span class="kc">체력이 다한 순간</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-down.webp" width="220" height="220" loading="lazy" alt=""></span><span>쓰러진 자리</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt=""></span></span><span><span class="kc">흑백,</span> <span class="kc">부활 시간</span></span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐러가 쓰러짐" aria-hidden="true"><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt="" class="a-drop"></span><span><span class="kc">흑백 초상화,</span> <span class="kc">내려앉음</span></span></span></td><td role="cell" class="go"><span><span class="kc">남은 힐러 쪽으로</span> <span class="kc">물러납니다.</span></span></td></tr>
-            <tr role="row"><th scope="row" role="rowheader"><b>힐을 줄 사람이 없음</b><small><span class="kc">0.5초 넘게</span> <span class="kc">이어질 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-none.webp" width="220" height="220" loading="lazy" alt=""></span><span>이어진 선 없음</span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span class="two"><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt=""><img src="../assets/ow-ui-st-p-block2.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>흰 십자 없음</span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="힐을 줄 사람이 없음" aria-hidden="true"><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt="" class="a-drop l"><img src="../assets/ow-ui-st-p-block2.webp" width="220" height="220" loading="lazy" alt="" class="a-drop"></span><span><span class="kc">둘 다 뜨고</span> <span class="kc">낮은 소리</span></span></span></td><td role="cell" class="go"><span><span class="kc">방벽만 펴 두고</span> <span class="kc">빠집니다.</span></span></td></tr>
-            <tr role="row"><th scope="row" role="rowheader"><b>아군이 핑을 찍음</b><small><span class="kc">적에게 찍었을 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-ping.webp" width="220" height="220" loading="lazy" alt=""></span><span><span class="kc">켜진 적의</span> <span class="kc">초상화</span></span></span></td><td role="cell" data-k="2" data-n="아군 초상화"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-ok.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>그대로</span></span></td><td role="cell" data-k="3" data-n="방향 신호"><span class="cel"><span class="ow-scr" data-name="아군이 핑을 찍음" aria-hidden="true"></span><span>뜨지 않음</span></span></td><td role="cell" class="go"><span><span class="kc">뒤로 파고든</span> <span class="kc">적에 대비합니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>힐이 닿음</b><small><span class="kc">사거리 안이고,</span> <span class="kc">시야가 트였을 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-ok.webp" width="220" height="220" loading="lazy" alt=""></span><span>이어진 선</span></span></td><td role="cell" data-k="2" data-n="스킬창 위 힐러"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-ok.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>흰 십자</span></span></td><td role="cell" class="go"><span><span class="kc">지금처럼</span> <span class="kc">싸웁니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>힐러가 맞는 중</b><small><span class="kc">체력이 줄어드는</span> <span class="kc">순간부터</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-hit.webp" width="220" height="220" loading="lazy" alt=""></span><span>붉은 빛</span></span></td><td role="cell" data-k="2" data-n="스킬창 위 힐러"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-hit.webp" width="220" height="220" loading="lazy" alt=""></span></span><span><span class="kc">붉은 빛,</span> <span class="kc">줄어든 고리</span></span></span></td><td role="cell" class="go"><span><span class="kc">도우러 가거나</span> <span class="kc">함께 물러납니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>힐이 막힘</b><small><span class="kc">벽이나 화물에</span> <span class="kc">시야가 가렸을 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-block.webp" width="220" height="220" loading="lazy" alt=""></span><span>끊긴 선</span></span></td><td role="cell" data-k="2" data-n="스킬창 위 힐러"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-block.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>빗금 십자</span></span></td><td role="cell" class="go"><span><span class="kc">몇 걸음 옮겨</span> <span class="kc">각을 엽니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>힐러가 멀어짐</b><small><span class="kc">다른 쪽으로 가</span> <span class="kc">사거리를 벗어날 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-far.webp" width="220" height="220" loading="lazy" alt=""></span><span><span class="kc">가장자리에</span> <span class="kc">붙은 얼굴</span></span></span></td><td role="cell" data-k="2" data-n="스킬창 위 힐러"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-block.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>빗금 십자</span></span></td><td role="cell" class="go"><span><span class="kc">따라가거나</span> <span class="kc">버틸 시간을 줄입니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>힐러가 쓰러짐</b><small><span class="kc">체력이 다한 순간</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-down.webp" width="220" height="220" loading="lazy" alt=""></span><span>쓰러진 자리</span></span></td><td role="cell" data-k="2" data-n="스킬창 위 힐러"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt=""></span></span><span><span class="kc">흑백,</span> <span class="kc">부활 시간</span></span></span></td><td role="cell" class="go"><span><span class="kc">남은 힐러 쪽으로</span> <span class="kc">물러납니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>힐을 줄 사람이 없음</b><small><span class="kc">둘 다 쓰러지거나</span> <span class="kc">막혔을 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-none.webp" width="220" height="220" loading="lazy" alt=""></span><span>이어진 선 없음</span></span></td><td role="cell" data-k="2" data-n="스킬창 위 힐러"><span class="cel"><span class="ph" aria-hidden="true"><span class="two"><img src="../assets/ow-ui-st-p-down.webp" width="220" height="220" loading="lazy" alt=""><img src="../assets/ow-ui-st-p-block2.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>흰 십자 없음</span></span></td><td role="cell" class="go"><span><span class="kc">방벽만 펴 두고</span> <span class="kc">빠집니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><b>아군이 핑을 찍음</b><small><span class="kc">적에게 찍었을 때</span></small></th><td role="cell" data-k="1" data-n="미니맵"><span class="cel"><span class="ph" aria-hidden="true"><img src="../assets/ow-ui-st-m-ping.webp" width="220" height="220" loading="lazy" alt=""></span><span><span class="kc">켜진 적의</span> <span class="kc">초상화</span></span></span></td><td role="cell" data-k="2" data-n="스킬창 위 힐러"><span class="cel"><span class="ph" aria-hidden="true"><span><img src="../assets/ow-ui-st-p-ok.webp" width="220" height="220" loading="lazy" alt=""></span></span><span>그대로</span></span></td><td role="cell" class="go"><span><span class="kc">뒤로 파고든</span> <span class="kc">적에 대비합니다.</span></span></td></tr>
           </tbody>
         </table></div>
-        <p class="ow-note"><span class="kc"><span class="kc">흰 십자는 힐이 닿을 각이 열렸다는 뜻이고,</span> <span class="kc">붉은 빛은 그 힐러가 힐을 줄 틈이 없을 수 있다는 뜻입니다.</span></span></p>
-        <p class="ow-note ow-key-hint" hidden>방향 신호 그림을 누르면 움직임을 다시 볼 수 있습니다.</p>
-        <h4>앞의 싸움에 쓸 신경을 뺏지 않는 규칙</h4>
+        <p class="ow-note"><span class="kc"><span class="kc">흰 십자는 힐이 닿을 각이 열렸다는 뜻이고,</span> <span class="kc">붉은 빛은 그 힐러가 힐을 줄 틈이 없을 수 있다는 뜻입니다.</span></span> <span class="kc"><span class="kc">미니맵의 하늘색 부채꼴은 힐러가 보는 방향이고,</span> <span class="kc">×는 아군이 쓰러진 자리입니다.</span></span></p>
+        <h3 class="h4">몰입과 신경을 뺏지 않는 규칙</h3>
         <ol class="ow-rules" role="list">
-          <li><b><span class="kc">조준점 가까이는</span> <span class="kc">비워 둡니다.</span></b><span><span class="kc"><span class="kc">방향 신호는 조준점에서 떨어진 고리 위에만 뜨고,</span> <span class="kc">2초 안에 사라집니다.</span></span> <span class="kc"><span class="kc">아래쪽은 바로 뒤,</span> <span class="kc">오른쪽 아래는 오른쪽 뒤입니다.</span></span></span></li>
-          <li><b><span class="kc">미니맵은 바깥쪽에</span> <span class="kc">흐리게 둡니다.</span></b><span><span class="kc"><span class="kc">평소에는 반투명하다가</span> <span class="kc">새 일이 생기면 또렷해집니다.</span></span> <span class="kc"><span class="kc">적은 늘 보여 주지 않고,</span> <span class="kc">핑이 찍히거나 피격이 일어날 때만 점멸합니다.</span></span> <span class="kc"><span class="kc">이번 시안에는</span> <span class="kc">핑으로 켜지는 경우만 그렸습니다.</span></span></span></li>
-          <li><b><span class="kc">바뀌는 순간에만</span> <span class="kc">제자리에서 움직입니다.</span></b><span><span class="kc"><span class="kc">움직이는 아이콘 실험(<a href="https://www.interruptions.net/literature/Bartram-Interact01.pdf" target="_blank" rel="noopener">Bartram 외, 2001</a>)에서,</span> <span class="kc">색만 바꾼 표시는 시선에서 멀어질수록 놓치는 비율이 6%에서 25%로 늘었지만,</span> <span class="kc">움직인 표시는 2% 아래였습니다.</span></span> <span class="kc"><span class="kc">화면을 가로지르는 움직임은 가장 거슬렸고,</span> <span class="kc">제자리에서 오가는 움직임은 덜 거슬리면서도 잘 보였습니다.</span></span></span></li>
-          <li><b><span class="kc">정말 급할 때만</span> <span class="kc">방향 신호를 띄웁니다.</span></b><span><span class="kc"><span class="kc">힐러가 1초 안에 체력을 30% 넘게 잃거나, 쓰러지거나,</span> <span class="kc">힐을 줄 사람이 0.5초 넘게 없을 때로 잡았습니다.</span></span> <span class="kc">시험하며 조정할 값입니다.</span> <span class="kc">왕의 길에서 아나의 시야는 4초 사이에 세 번 막혔습니다.</span> <span class="kc"><span class="kc">매번 띄우면 소음이 되므로</span> <span class="kc">이때는 미니맵과 아군 초상화만 바뀝니다.</span></span></span></li>
-          <li><b><span class="kc">알리기만 하고</span> <span class="kc">지시하지 않습니다.</span></b><span><span class="kc">버틸지 빠질지는 플레이어가 정합니다.</span> <span class="kc"><span class="kc">옵션에서 끄거나, 크기와 투명도를 바꾸거나,</span> <span class="kc">아군 초상화를 왼쪽 아래나 미니맵 밑으로 옮길 수 있습니다.</span></span></span></li>
+          <li><b><span class="kc">둘만 더하고</span> <span class="kc">조준점은 비웁니다.</span></b><span><span class="kc"><span class="kc">TAB으로 볼 수 있는</span> <span class="kc">조합과 궁극기는 빼고,</span> <span class="kc">시야를 돌려야 알 수 있던</span> <span class="kc">아군의 위치와 피격, 힐러의 스킬만 남겼습니다.</span></span> <span class="kc"><span class="kc">힐러가 아닌 아군은</span> <span class="kc">미니맵에 점으로만 나옵니다.</span></span> <span class="kc"><span class="kc">누가 궁극기를 채웠는지는 TAB으로,</span> <span class="kc">곁에 왔는지는 점으로 봅니다.</span></span> <span class="kc"><span class="kc">배틀필드 3에서 화면 표시를 지운</span> <span class="kc"><a href="https://eprints.whiterose.ac.uk/id/eprint/130581/" target="_blank" rel="noopener">실험</a>(2015년,</span> <span class="kc">숙련자 10명과 초보자 14명)에서는</span> <span class="kc">숙련자의 몰입만</span> <span class="kc">높아지는 경향을 보였습니다.</span></span></span></li>
+          <li><b><span class="kc">미니맵은 작게,</span> <span class="kc">늘 비치게 둡니다.</span></b><span><span class="kc"><span class="kc">지름은 화면 높이의 16%이고,</span> <span class="kc">바탕 너머로 뒤 화면이</span> <span class="kc">늘 절반 넘게 보입니다.</span></span> <span class="kc"><span class="kc">적은 늘 보여 주지 않고,</span> <span class="kc">핑이 찍히거나 피격이 일어날 때만 켜집니다.</span></span> <span class="kc"><span class="kc">이번 시안에는</span> <span class="kc">핑으로 켜지는 경우만 그렸습니다.</span></span></span></li>
+          <li><b><span class="kc">초상화는</span> <span class="kc">맞는 순간에만 튑니다.</span></b><span><span class="kc"><span class="kc">붉은 빛과 함께</span> <span class="kc">제자리에서 두 번 튑니다.</span></span> <span class="kc"><span class="kc">움직이는 아이콘 실험(<a href="https://www.interruptions.net/literature/Bartram-Interact01.pdf" target="_blank" rel="noopener">Bartram 외, 2001</a>)에서,</span> <span class="kc">색만 바꾼 표시는</span> <span class="kc">시선에서 멀어질수록</span> <span class="kc">놓치는 비율이 6%에서 25%로 늘었지만,</span> <span class="kc">움직인 표시는 2% 아래였습니다.</span></span> <span class="kc"><span class="kc">화면을 가로지르는 움직임은 가장 거슬렸고,</span> <span class="kc">제자리에서 오가는 움직임은</span> <span class="kc">덜 거슬리면서도 잘 보였습니다.</span></span></span></li>
+          <li><b><span class="kc">알리기만 하고</span> <span class="kc">지시하지 않습니다.</span></b><span><span class="kc">버틸지 빠질지는 플레이어가 정합니다.</span> <span class="kc"><span class="kc">옵션에서 끄거나, 크기와 투명도를 바꾸거나,</span> <span class="kc">힐러 표시를 왼쪽 아래나</span> <span class="kc">미니맵 밑으로 옮길 수 있습니다.</span></span></span></li>
         </ol>
-        <h4>지금 게임의 표시와 다른 점</h4>
-        <p><span class="kc">지금 게임에도 아군 상태를 알리는 표시가 있습니다.</span> <span class="kc"><span class="kc">다만 생존 인원과 부활 진행(<a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/08/" target="_blank" rel="noopener">2026년 8월 패치</a>)은</span> <span class="kc">아군이 쓰러진 뒤에야 바뀌고,</span> <span class="kc">벽 너머로 보이는 아군 체력(<a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/" target="_blank" rel="noopener">2월 패치</a>)은</span> <span class="kc">그쪽으로 시야를 돌려야 보입니다.</span></span> <span class="kc"><span class="kc">정커퀸과 바티스트에게는 사거리 안 아군을 보여 주는 UI가</span> <span class="kc"><a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/11/" target="_blank" rel="noopener">11월 패치</a>에서 생겼으니,</span> <span class="kc">사거리를 재는 계산은 이미 게임에 있습니다.</span></span> <span class="kc"><span class="kc">12월 18일 패치 노트까지 찾아본 범위에서는,</span> <span class="kc">힐러의 힐이 탱커에게 닿는지 막혔는지 알려 주는 표시를</span> <span class="kc">찾지 못했습니다.</span></span></p>
+        <h3 class="h4">지금 게임의 표시와 다른 점</h3>
+        <p><span class="kc">지금 게임에도 아군 상태를 알리는 표시가 있습니다.</span> <span class="kc"><span class="kc">다만 생존 인원과 부활 진행(<a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/08/" target="_blank" rel="noopener">2026년 8월 패치</a>)은</span> <span class="kc">아군이 쓰러진 뒤에야 바뀌고,</span> <span class="kc">벽 너머로 보이는 아군 체력(<a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/" target="_blank" rel="noopener">2월 패치</a>)은</span> <span class="kc">그쪽으로 시야를 돌려야 보입니다.</span></span> <span class="kc"><span class="kc">정커퀸과 바티스트에게는</span> <span class="kc">사거리 안 아군을 보여 주는 UI가</span> <span class="kc"><a href="https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/11/" target="_blank" rel="noopener">11월 패치</a>에서 생겼으니,</span> <span class="kc">사거리를 재는 계산은 이미 게임에 있습니다.</span></span> <span class="kc"><span class="kc">12월 18일 패치 노트까지 찾아본 범위에서는,</span> <span class="kc">힐러의 힐이 탱커에게 닿는지 막혔는지 알려 주는 표시를</span> <span class="kc">찾지 못했습니다.</span></span></p>
       </div></details>
       <details class="v-more"><summary>3월 제안서와 달라진 점</summary><div class="in">
         <div class="ow-q"><table class="ow-diff" role="table">
           <caption class="ow-sr">3월 제안서와 이번 안의 차이, 바꾼 까닭</caption>
           <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">요소</th><th scope="col" role="columnheader">3월 제안서</th><th scope="col" role="columnheader">이번 안</th><th scope="col" role="columnheader">까닭</th></tr></thead>
           <tbody role="rowgroup">
-            <tr role="row"><th scope="row" role="rowheader">미니맵</th><td role="cell" data-n="3월"><span><span class="kc">오른쪽 위,</span> <span class="kc">반투명 회전형</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">왼쪽 위로 옮기고,</span> <span class="kc">나머지는 그대로</span></span></td><td role="cell" class="why"><span><span class="kc">오른쪽 위에는</span> <span class="kc">처치 기록이 뜹니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">미니맵</th><td role="cell" data-n="3월"><span><span class="kc">오른쪽 위,</span> <span class="kc">반투명 회전형</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">왼쪽 위로 옮기고,</span> <span class="kc">더 작고 더 비치게</span></span></td><td role="cell" class="why"><span><span class="kc">몰입을 지키고,</span> <span class="kc">처치 기록과 겹치지 않습니다.</span></span></td></tr>
             <tr role="row"><th scope="row" role="rowheader">핑</th><td role="cell" data-n="3월"><span><span class="kc">찍힌 적의 초상화가</span> <span class="kc">미니맵에 켜짐</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">그대로</span></span></td><td role="cell" class="why"><span><span class="kc">지금 있는 핑을</span> <span class="kc">미니맵까지 잇습니다.</span></span></td></tr>
-            <tr role="row"><th scope="row" role="rowheader">아군 초상화</th><td role="cell" data-n="3월"><span><span class="kc">미니맵 아래</span> <span class="kc">파티 상태창</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">내 스킬</span> <span class="kc">바로 위</span></span></td><td role="cell" class="why"><span><span class="kc">스킬을 볼 때</span> <span class="kc">함께 보입니다.</span></span></td></tr>
-            <tr role="row"><th scope="row" role="rowheader">맞는 아군</th><td role="cell" data-n="3월"><span><span class="kc">초상화가</span> <span class="kc">붉게 점멸</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">붉은 빛에</span> <span class="kc">방향 신호를 더함</span></span></td><td role="cell" class="why"><span><span class="kc">조준하는 중에도</span> <span class="kc">알아차리기 쉽습니다.</span></span></td></tr>
-            <tr role="row"><th scope="row" role="rowheader">쓰러진 아군</th><td role="cell" data-n="3월"><span><span class="kc">그림에는 남은 초,</span> <span class="kc">글에는 흑백 뒤 사라짐</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">사라지지 않고 흑백으로 남아,</span> <span class="kc">부활까지 남은 초가 뜸</span></span></td><td role="cell" class="why"><span><span class="kc">누가 언제 돌아오는지</span> <span class="kc">알 수 있습니다.</span></span></td></tr>
-            <tr role="row"><th scope="row" role="rowheader">궁극기 준비</th><td role="cell" data-n="3월"><span><span class="kc">테두리에</span> <span class="kc">빛무리</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">푸른 빛무리에</span> <span class="kc">체크를 더함</span></span></td><td role="cell" class="why"><span><span class="kc">함께 싸움을 걸 때를</span> <span class="kc">맞출 수 있습니다.</span></span></td></tr>
-            <tr role="row"><th scope="row" role="rowheader">힐</th><td role="cell" data-n="3월"><span><span class="kc">표시 없음</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">힐 십자, 이어진 선,</span> <span class="kc">방향 신호</span></span></td><td role="cell" class="why"><span><span class="kc">힐이 끊긴 순간을</span> <span class="kc">알 수 있습니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">아군 초상화</th><td role="cell" data-n="3월"><span><span class="kc">미니맵 아래에</span> <span class="kc">아군 모두</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">스킬창 바로 위에</span> <span class="kc">힐러 둘만</span></span></td><td role="cell" class="why"><span><span class="kc">스킬을 볼 때</span> <span class="kc">함께 보입니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">맞는 아군</th><td role="cell" data-n="3월"><span><span class="kc">초상화가</span> <span class="kc">붉게 점멸</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">붉은 빛에</span> <span class="kc">작은 움직임을 더함</span></span></td><td role="cell" class="why"><span><span class="kc">조준하는 중에도</span> <span class="kc">알아차리기 쉽습니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">쓰러진 아군</th><td role="cell" data-n="3월"><span><span class="kc">그림에는 남은 초,</span> <span class="kc">글에는 흑백 뒤 사라짐</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">사라지지 않고</span> <span class="kc">흑백으로 남아,</span> <span class="kc">부활까지 남은 초가 뜸</span></span></td><td role="cell" class="why"><span><span class="kc">누가 언제 돌아오는지</span> <span class="kc">알 수 있습니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">궁극기 준비</th><td role="cell" data-n="3월"><span><span class="kc">테두리에</span> <span class="kc">빛무리</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">뺌</span></span></td><td role="cell" class="why"><span><span class="kc">TAB으로</span> <span class="kc">볼 수 있습니다.</span></span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">힐</th><td role="cell" data-n="3월"><span><span class="kc">표시 없음</span></span></td><td role="cell" data-n="이번 안"><span><span class="kc">이어진 선, 힐 십자,</span> <span class="kc">힐 스킬의 남은 초</span></span></td><td role="cell" class="why"><span><span class="kc">힐이 끊긴 순간을</span> <span class="kc">알 수 있습니다.</span></span></td></tr>
           </tbody>
         </table></div>
         <p><span class="kc"><span class="kc">적 시점 킬캠을 대신하는 탑뷰 데스캠은</span> <span class="kc">쓰러진 뒤에 보는 화면이라 3월 제안 그대로 둡니다.</span></span> <span class="kc"><span class="kc">3월 시안에서 왼쪽 위에 있던 아군 이름 칸은</span> <span class="kc">미니맵 아래로 내리며, 위 그림에는 그리지 않았습니다.</span></span></p>
         <div class="v-two ow-pages">
           <figure><img class="v-shot zoom" src="../assets/5ec8900db2f7ba496a14ec7d.webp" loading="lazy" alt="UI 제안서 8쪽. 반투명 회전형 미니맵과 핑 연동"><figcaption class="v-cap">3월 제안서 8쪽, 회전형 미니맵과 핑</figcaption></figure>
           <figure><img class="v-shot zoom" src="../assets/c890051bcafb5402333f75e6.webp" loading="lazy" alt="UI 제안서 9쪽. 파티 상태창의 궁극기 준비, 피격, 사망 표시"><figcaption class="v-cap">9쪽, 파티 상태창</figcaption></figure>
-          <figure><img class="v-shot zoom" src="../assets/0aff53c8ef36009c7a7f594f.webp" loading="lazy" alt="UI 제안서 10쪽. 적 시점 킬캠을 탑뷰 데스캠으로 바꾸는 전후 비교"><figcaption class="v-cap">10쪽, 탑뷰 데스캠</figcaption></figure>
+          <figure><img class="v-shot zoom" src="../assets/ow-march-10.webp" loading="lazy" alt="UI 제안서 10쪽. 적 시점 킬캠을 탑뷰 데스캠으로 바꾸는 전후 비교"><figcaption class="v-cap">10쪽, 탑뷰 데스캠</figcaption></figure>
           <figure><img class="v-shot zoom" src="../assets/2401538190c730f9219cd276.webp" loading="lazy" alt="3월 제안서의 합성 시안. 오른쪽 위에 미니맵과 아군 초상화 넷을 얹었다"><figcaption class="v-cap">3월 합성 시안</figcaption></figure>
         </div>
       </div></details>
@@ -857,11 +863,11 @@ img.zoom{cursor:zoom-in}
 
     <section class="v-beat" id="ow-apply" data-step="같은 장면" data-short="힐러가 쓰러지기 3초 전에 안다">
       <h2><span class="kc">같은 장면에 얹으면</span> <span class="kc">힐러가 쓰러지기 <em>3초 전에</em></span> <span class="kc">압니다</span></h2>
-      <p class="v-sub"><span class="kc">첫 신호는 방벽을 펴기도 전에 뜹니다.</span></p>
-      <figure class="ow-film"><video src="../assets/ow-kingsrow-5-ui.mp4" poster="../assets/ow-kingsrow-5-ui.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="왕의 길 라마트라 화면에 새 UI를 얹은 합성 영상. 여섯 순간에 멈춰 미니맵과 핑, 아군 초상화, 방향 신호를 번호로 설명하고, 첫 신호가 힐러가 쓰러지기 3초 전에 뜬다는 시간선을 보여 준 뒤 실제 속도로 다시 재생한다"></video></figure>
+      <p class="v-sub"><span class="kc"><span class="kc">방벽을 펴기도 전에,</span> <span class="kc">주노의 초상화가 붉어집니다.</span></span></p>
+      <figure class="ow-film"><video src="../assets/ow-kingsrow-5-ui.mp4" poster="../assets/ow-kingsrow-5-ui.webp" width="1280" height="720" controls loop muted playsinline preload="metadata" aria-label="왕의 길 라마트라 화면에 새 UI를 얹은 합성 영상. 여섯 순간에 멈춰 미니맵과 핑, 스킬창 위의 힐러를 번호로 설명하고, 힐러가 쓰러지기 3초 전에 주노의 초상화가 붉어진다는 시간선을 보여 준 뒤 실제 속도로 다시 재생한다"></video></figure>
       <div class="ow-q"><ol class="ow-when ow-gain" style="--n:4" aria-label="등 뒤에서 벌어진 일과 제안 화면에 뜨는 것">
         <li class="hd"><span class="t"></span><b class="a">등 뒤</b><b class="b">제안 화면</b></li>
-        <li style="--c:2"><time class="t">4:08</time><span class="a on"><span class="kc">주노가</span> <span class="kc">맞기 시작</span></span><span class="b on"><span class="kc">첫 신호가</span> <span class="kc">뜸</span></span></li>
+        <li style="--c:2"><time class="t">4:08</time><span class="a on"><span class="kc">주노가</span> <span class="kc">맞기 시작</span></span><span class="b on"><span class="kc">주노가</span> <span class="kc">붉어짐</span></span></li>
         <li style="--c:4"><time class="t">4:09</time><span class="a on"><span class="kc">아나의 체력</span> <span class="kc">절반</span></span><span class="b on"><span class="kc">아나도</span> <span class="kc">붉어짐</span></span></li>
         <li style="--c:6"><time class="t">4:10</time><span class="a on"><span class="kc">시온이</span> <span class="kc">파고듦</span></span><span class="b on"><span class="kc">핑(가정)으로</span> <span class="kc">시온이 켜짐</span></span></li>
         <li style="--c:8"><time class="t">4:11</time><span class="a on"><span class="kc">힐러 둘</span> <span class="kc">쓰러짐</span></span><span class="b on"><span class="kc">부활까지</span> <span class="kc">12초</span></span></li>
@@ -869,15 +875,19 @@ img.zoom{cursor:zoom-in}
       </ol></div>
       <p class="ow-note"><span class="kc">아직 게임 안에서 시험하지 않은 시안입니다.</span></p>
       <details class="v-more"><summary>영상의 시각별 설명, 시안에 쓴 값과 가정</summary><div class="in">
-        <ol class="ow-cards"><li><b>4분 6초</b><span><span class="kc">평소에는 조용합니다.</span> <span class="kc"><span class="kc">힐러 둘의 힐이 모두 닿아</span> <span class="kc">① 이어진 선과 ② 흰 십자만 보입니다.</span></span></span></li><li><b>4분 6초</b><span><span class="kc">곧 벽에 가려 아나의 힐이 막힙니다.</span> <span class="kc"><span class="kc">① 선이 끊기고</span> <span class="kc">② 십자에 빗금이 생깁니다.</span></span></span></li><li><b>4분 8초</b><span><span class="kc">주노가 맞습니다.</span> <span class="kc"><span class="kc">③ 오른쪽 뒤에 첫 신호가 뜨고</span> <span class="kc">①과 ②도 함께 붉어집니다.</span></span></span></li><li><b>4분 10초</b><span><span class="kc"><span class="kc">아나가 시온에게 핑을 찍으면,</span> <span class="kc">① 미니맵에 시온의 초상화가 켜집니다.</span></span></span></li><li><b>4분 11초</b><span><span class="kc">힐러 둘이 쓰러졌습니다.</span> <span class="kc"><span class="kc">① 쓰러진 자리,</span> <span class="kc">② 부활까지 12초,</span> <span class="kc">③ 흑백 초상화 둘이 남습니다.</span></span></span></li><li><b>4분 13초</b><span><span class="kc">방벽이 깨집니다.</span> <span class="kc">첫 신호부터 5초 뒤입니다.</span></span></li></ol>
-        <p><span class="kc">체력, 스킬, 위치, 부활 시간은 리플레이에서 읽었습니다.</span> <span class="kc"><span class="kc">주노의 힐이 닿는지는</span> <span class="kc">주노의 4분 9초 화면과 위치로 판단했고,</span> <span class="kc">핑은 아나가 시온에게 찍었다고 가정했습니다.</span></span> <span class="kc"><span class="kc">한조가 보는 방향은 리플레이에서 읽지 못해</span> <span class="kc">미니맵에 그리지 않았습니다.</span></span> <span class="kc"><span class="kc">힐러가 쓰러지지 않고 멀어지거나 가려지기만 해도</span> <span class="kc">미니맵과 아군 초상화가 바로 바뀝니다.</span></span></p>
+        <ol class="ow-cards"><li><b>4분 6초</b><span><span class="kc">평소에는 조용합니다.</span> <span class="kc"><span class="kc">힐러 둘의 힐이 모두 닿아</span> <span class="kc">① 선이 이어지고</span> <span class="kc">② 십자가 하얗게 켜집니다.</span></span></span></li><li><b>4분 6초</b><span><span class="kc">곧 벽에 가려 아나의 힐이 막힙니다.</span> <span class="kc"><span class="kc">① 선이 끊기고</span> <span class="kc">② 십자에 빗금이 생깁니다.</span></span></span></li><li><b>4분 8초</b><span><span class="kc">주노가 맞습니다.</span> <span class="kc"><span class="kc">①과 ②에서</span> <span class="kc">주노가 붉어집니다.</span></span></span></li><li><b>4분 10초</b><span><span class="kc"><span class="kc">아나가 시온에게 핑을 찍으면,</span> <span class="kc">① 미니맵에 시온의 초상화가 켜집니다.</span></span></span></li><li><b>4분 11초</b><span><span class="kc">힐러 둘이 쓰러졌습니다.</span> <span class="kc"><span class="kc">① 쓰러진 자리와</span> <span class="kc">② 흑백 초상화, 부활까지 12초가 남습니다.</span></span></span></li><li><b>4분 13초</b><span><span class="kc">방벽이 깨집니다.</span> <span class="kc">주노가 붉어지고 5초 뒤입니다.</span></span></li></ol>
+        <p><span class="kc">체력, 스킬, 위치, 부활 시간은 리플레이에서 읽었습니다.</span> <span class="kc"><span class="kc">주노의 힐이 닿는지는</span> <span class="kc">주노의 4분 9초 화면과 위치로 판단했고,</span> <span class="kc">핑은 아나가 시온에게 찍었다고 가정했습니다.</span></span> <span class="kc"><span class="kc">힐러가 쓰러지지 않고 멀어지거나 가려지기만 해도</span> <span class="kc">미니맵과 스킬창 위의 힐러가 바로 바뀝니다.</span></span> <span class="kc"><span class="kc">힐러가 아군 공격 영웅을 따라 측면으로 갔다면,</span> <span class="kc">탱커는 미니맵에서 멀어진 힐러를 보고</span> <span class="kc">진입을 늦추거나 자리를 지킬 수 있습니다.</span></span></p>
       </div></details>
       <details class="v-more"><summary>예상 반론과 시험 방법</summary><div class="in">
-        <p><span class="kc"><span class="kc">힐러가 아군 공격 영웅을 따라 측면으로 갔다면,</span> <span class="kc">탱커는 미니맵에서 멀어진 힐러를 보고</span> <span class="kc">진입을 늦추거나 자리를 지킬 수 있습니다.</span></span></p>
-        <p><span class="kc"><span class="kc">화면이 복잡해진다는 반론에는,</span> <span class="kc">세 곳이 같은 초상화를 써서 하나를 익히면 나머지도 읽히고,</span> <span class="kc">조준점 둘레에는 급할 때만 잠깐 뜬다고 답합니다.</span></span> <span class="kc"><span class="kc">정보 탐색도 실력이라는 반론에는,</span> <span class="kc">이미 음성과 실루엣으로 주는 정보를</span> <span class="kc">읽기 쉽게 정리하는 것이라고 답했습니다.</span></span></p>
-        <p><span class="kc"><span class="kc">블리자드는 <a href="https://overwatch.blizzard.com/en-us/news/24053284/" target="_blank" rel="noopener">2024년 1월</a>에</span> <span class="kc">아군의 체력을 보여 주는 파티 프레임은 나올 가능성이 높고,</span> <span class="kc">미니맵은 낮다고 밝혔습니다.</span></span> <span class="kc"><span class="kc">미니맵이 빠지더라도,</span> <span class="kc">힐러가 맞는 순간과 힐이 막힌 상태는</span> <span class="kc">방향 신호와 아군 초상화로 알 수 있습니다.</span></span> <span class="kc"><span class="kc">미니맵은 힐러가 어디로 갔는지와</span> <span class="kc">핑의 위치를 더해 줍니다.</span></span></p>
-        <p><span class="kc"><span class="kc">2024년 <a href="https://us.forums.blizzard.com/en/overwatch/t/idea-support-sightline-proximity-option/923136" target="_blank" rel="noopener">블리자드 포럼</a>에는</span> <span class="kc">힐러가 시야나 사거리를 벗어나면</span> <span class="kc">화면 가장자리 아이콘을 회색으로 바꾸자는 제안이 올라왔습니다.</span></span> <span class="kc"><span class="kc">실력 요소를 없앤다, 화면이 어지러워진다,</span> <span class="kc">보이스로 충분하다는 반대도 나왔습니다.</span></span></p>
-        <p><span class="kc"><span class="kc">시험한다면 같은 장면을</span> <span class="kc">지금 화면과 제안 화면으로 나눠 플레이하게 하고,</span> <span class="kc">힐이 끊긴 뒤 물러나기까지 걸린 시간과</span> <span class="kc">앞의 적을 맞힌 비율을 함께 비교하겠습니다.</span></span> <span class="kc"><span class="kc">빨리 물러나더라도 맞힌 비율이 떨어지면,</span> <span class="kc">앞의 싸움에 쓸 신경을 뺏은 것이니 고쳐야 합니다.</span></span></p>
+        <ul class="ow-qa" role="list">
+          <li><b><span class="kc"><span class="kc">“화면이 어지러워지고</span> <span class="kc">몰입이 깨진다”</span></span></b><span><span class="kc"><span class="kc">늘 떠 있는 것은</span> <span class="kc">작은 표시 둘뿐이고,</span> <span class="kc">튀는 움직임은</span> <span class="kc">힐러가 맞는 순간에만 나옵니다.</span></span></span></li>
+          <li><b><span class="kc"><span class="kc">“블리자드가 일부러</span> <span class="kc">뺀 미니맵이다”</span></span></b><span><span class="kc"><span class="kc"><a href="https://web.archive.org/web/20180220031937/https://us.battle.net/forums/en/overwatch/topic/20753268446" target="_blank" rel="noopener">2017년</a>에 밝힌 까닭은</span> <span class="kc">둘이었습니다.</span></span> <span class="kc"><span class="kc">미니맵에 눈을 나눠 쓰는 사람이</span> <span class="kc">결정적으로 유리해지고,</span> <span class="kc">적의 위치는 한조의 음파 화살 같은</span> <span class="kc">기술의 몫으로 남기고 싶었다는 것입니다.</span></span> <span class="kc"><span class="kc">그래서 급한 일은 스킬창 위의 힐러가 알리고,</span> <span class="kc">적은 핑이 찍히거나 피격이 일어날 때만 켜집니다.</span></span></span></li>
+          <li><b><span class="kc"><span class="kc">“미니맵은</span> <span class="kc">나오기 어렵다”</span></span></b><span><span class="kc"><span class="kc"><a href="https://overwatch.blizzard.com/en-us/news/24053284/" target="_blank" rel="noopener">2024년 1월</a>에는 미니맵은 가능성이 낮고,</span> <span class="kc">아군의 체력을 보여 주는 파티 프레임은</span> <span class="kc">높다고 밝혔습니다.</span></span> <span class="kc"><span class="kc">미니맵이 빠지더라도,</span> <span class="kc">힐러가 맞는 순간과 힐이 막힌 상태는</span> <span class="kc">스킬창 위의 힐러로 알 수 있습니다.</span></span></span></li>
+          <li><b><span class="kc"><span class="kc">“스킬창을 그렇게</span> <span class="kc">자주 보지 않는다”</span></span></b><span><span class="kc"><span class="kc">발로란트 경기에서</span> <span class="kc">시선을 잰 <a href="https://arxiv.org/pdf/2310.15542" target="_blank" rel="noopener">연구</a>(27명)의</span> <span class="kc">그림 8을 보면,</span> <span class="kc">체력과 스킬 칸에 눈이 머문 시간은</span> <span class="kc">2% 안팎이었습니다.</span></span> <span class="kc"><span class="kc">짧게 훑는 자리라서</span> <span class="kc">한눈에 읽히게 둘로 줄였고,</span> <span class="kc">힐러가 맞는 순간에는</span> <span class="kc">초상화가 붉어지며 튀게 했습니다.</span></span> <span class="kc"><span class="kc">오버워치에서 얼마나 자주 보는지는</span> <span class="kc">시험에서 재겠습니다.</span></span></span></li>
+          <li><b><span class="kc"><span class="kc">“정보를 찾는 것도 실력이고,</span> <span class="kc">보이스로 충분하다”</span></span></b><span><span class="kc"><span class="kc">힐러가 시야를 벗어나면</span> <span class="kc">아이콘을 회색으로 바꾸자는</span> <span class="kc">2024년 <a href="https://us.forums.blizzard.com/en/overwatch/t/idea-support-sightline-proximity-option/923136" target="_blank" rel="noopener">블리자드 포럼 제안</a>에도</span> <span class="kc">같은 반대가 있었습니다.</span></span> <span class="kc"><span class="kc">이 안은 이미 음성과 실루엣으로 주는 정보를</span> <span class="kc">읽기 쉽게 정리한 것이고,</span> <span class="kc">보이스는 힐러에게 말할 틈이 있을 때만 들립니다.</span></span></span></li>
+        </ul>
+        <h3 class="h4">시험 방법</h3>
+        <p><span class="kc"><span class="kc">같은 장면을</span> <span class="kc">지금 화면과 제안 화면으로 나눠 플레이하게 하고,</span> <span class="kc">힐이 끊긴 뒤 물러나기까지 걸린 시간,</span> <span class="kc">앞의 적을 맞힌 비율,</span> <span class="kc">스킬창에 눈이 머문 시간을 비교하겠습니다.</span></span> <span class="kc"><span class="kc">빨리 물러나더라도 맞힌 비율이 떨어지면,</span> <span class="kc">앞의 싸움에 쓸 신경을 뺏은 것이니 고쳐야 합니다.</span></span></p>
       </div></details>
     </section>
 
@@ -949,13 +959,13 @@ img.zoom{cursor:zoom-in}
         <li><span>다음에 나눌 짐</span><b>다른 역할군의 영웅<small>맡는 재미와 보상까지 함께 설계</small></b></li>
         <li class="tank"><span><span class="kc">앞의 싸움과</span> <span class="kc">목표물</span></span><b>탱커</b></li>
       </ul>
-      <figure class="ow-close"><img src="../assets/ow-coop.webp" width="640" height="400" loading="lazy" alt="용의 일격이 지나가며 적 여럿을 쓰러뜨리는 중계 장면"><figcaption><span class="kc"><span class="kc">한조의 자리와 궁극기를 보면서</span> <span class="kc">적을 묶는 자리야,</span></span> <span class="kc"><span class="kc">이 제안이 그리는</span> <span class="kc">장면입니다.</span></span></figcaption></figure>
+      <figure class="ow-close"><img src="../assets/ow-coop.webp" width="640" height="400" loading="lazy" alt="용의 일격이 지나가며 적 여럿을 쓰러뜨리는 중계 장면"><figcaption><span class="kc"><span class="kc">등 뒤 아군의 위치를 보면서</span> <span class="kc">적을 묶는 자리야,</span></span> <span class="kc"><span class="kc">이 제안이 그리는</span> <span class="kc">장면입니다.</span></span></figcaption></figure>
       <h3 class="ow-h3" id="ow-record"><span class="kc">2023년의 질문에서</span> <span class="kc">이어 온 작업</span></h3>
       <ol class="ow-milestones" aria-label="개인 작업의 발전 과정">
         <li><time>2023</time><b>공개글 두 편</b><span><span class="kc">미니맵 제안,</span> <span class="kc">탱커 기피의 원인</span></span></li>
         <li><time>2026.03</time><b>UI 제안서 13장</b><span><span class="kc">미니맵, 파티 상태창,</span> <span class="kc">탑뷰 데스캠</span></span></li>
         <li><time>2026.05</time><b>룩 제안서 19쪽</b><span><span class="kc">스킬, 수치,</span> <span class="kc">콤보 설계</span></span></li>
-        <li><time>2026.12</time><b>통합 UI 시안</b><span><span class="kc">힐 상태를 더해</span> <span class="kc">한 화면으로</span></span></li>
+        <li><time>2026.12</time><b>통합 UI 시안</b><span><span class="kc">힐 상태를 더하고</span> <span class="kc">표시는 둘로</span></span></li>
       </ol>
       <details class="v-more"><summary>날짜별 기록</summary><div class="in">
         <ol class="ow-tl">
@@ -966,6 +976,7 @@ img.zoom{cursor:zoom-in}
           <li class="doc"><time datetime="2026-03-10">2026.03.10</time><b>UI 제안서 제출</b><span>미니맵, 파티 상태창, 탑뷰 데스캠</span></li>
           <li class="doc"><time datetime="2026-05-31">2026.05.31</time><b>신규 영웅 룩 제안서(19쪽)</b><span>후방 호위를 공격 역할군에 나눠 주는 영웅</span></li>
           <li class="doc ow-sig-tl"><time datetime="2026-12-22">2026.12.22</time><b>통합 UI 시안</b><span><span class="kc">왕의 길 장면을 다시 보며,</span> <span class="kc"><span class="kc">3월의 미니맵, 핑, 초상화에</span> <span class="kc">힐 상태를 더해 한 화면으로 합쳤습니다.</span></span></span></li>
+          <li class="doc"><time datetime="2026-12-25">2026.12.25</time><b>둘로 줄인 UI</b><span><span class="kc"><span class="kc">1인칭의 몰입을 지키려고,</span> <span class="kc">새 표시를 작은 미니맵과</span> <span class="kc">스킬창 위의 힐러로 줄였습니다.</span></span></span></li>
         </ol>
       </div></details>
       <details class="v-more"><summary>공개글의 생각이 제안서로 이어진 대목</summary><div class="in">
@@ -1052,7 +1063,7 @@ img.zoom{cursor:zoom-in}
   }
 })();
 
-/* 오버워치 페이지 동작: 영상 하나씩 재생, 제안 화면과 지금 화면 바꿔 보기, 상황별 표의 움직임, 룩 콤보 */
+/* 오버워치 페이지 동작: 영상 하나씩 재생, 제안 화면과 지금 화면 바꿔 보기, 10년 변경의 뿌리 그림, 룩 콤보 */
 (function(){
   var q=function(s,r){return (r||document).querySelector(s);}, qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1097,23 +1108,7 @@ img.zoom{cursor:zoom-in}
     });});
   }
 
-  /* 3. 상황별 표: 줄이 화면에 들어오면 방향 신호가 한 번 움직이고, 누르면 다시 움직인다. 움직임을 줄이는 설정이면 멈춘 그림만 보인다 */
-  var key=q('.ow-key');
-  if(key&&!still&&'IntersectionObserver' in window){
-    var hint=q('.ow-key-hint'); if(hint) hint.hidden=false;
-    var bob=function(tr,d){tr.classList.remove('play'); tr.style.setProperty('--d',d+'s'); void tr.offsetWidth; tr.classList.add('play');};
-    var kio=new IntersectionObserver(function(es){var k=0; es.forEach(function(e){if(e.isIntersecting){kio.unobserve(e.target); bob(e.target,.25*k++);}});},{rootMargin:'0px 0px -15% 0px',threshold:.9});
-    qa('tbody tr',key).forEach(function(tr){
-      var mk=q('.ow-scr',tr); if(!mk||!q('.a-bob,.a-drop',mk)) return;
-      kio.observe(tr);
-      mk.removeAttribute('aria-hidden'); mk.setAttribute('role','button'); mk.tabIndex=0; mk.setAttribute('aria-label',mk.getAttribute('data-name')+', 방향 신호 움직임 다시 보기');
-      var go=function(){bob(tr,0);};
-      mk.addEventListener('click',go);
-      mk.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault(); go();}});
-    });
-  }
-
-  /* 4. 10년 변경의 뿌리 그림: 탱커 기피 판이 화면에 들어오면 거기서 줄기가 자라 변경마다 닿는다. 스크립트가 없거나 움직임을 줄이는 설정이면 다 자란 그림만 보인다 */
+  /* 3. 10년 변경의 뿌리 그림: 탱커 기피 판이 화면에 들어오면 거기서 줄기가 자라 변경마다 닿는다. 스크립트가 없거나 움직임을 줄이는 설정이면 다 자란 그림만 보인다 */
   var root=q('.ow-root');
   if(root&&!still&&'IntersectionObserver' in window&&root.getBoundingClientRect().top>innerHeight*.7){
     root.classList.add('seed');
@@ -1121,7 +1116,7 @@ img.zoom{cursor:zoom-in}
     rio.observe(q('.bed',root));
   }
 
-  /* 5. 룩 SHIFT → E → SHIFT */
+  /* 4. 룩 SHIFT → E → SHIFT */
   var combo=q('.ow-combo');
   if(!combo) return;
   var opts=q('.ow-opts',combo), lanes=q('.ow-lanes',combo), res=q('.ow-result',combo), play=q('.ow-play',combo);
