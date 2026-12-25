@@ -199,6 +199,8 @@ img.zoom{cursor:zoom-in}
 
 /* 오버워치 페이지 시작, 이 권에서만 쓰는 모양. 작업 폴더의 tools/apply_coop.py가 한 번에 넣는다 */
 .kc{display:inline-block}
+/* 마지막 줄에 낱말 하나만 남지 않게 한다. 제목은 이미 balance라서 뺀다 */
+main :is(p,li,dd,td,th,figcaption,summary){text-wrap:pretty}
 .ow-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .ow-note{max-width:46em;margin:12px 0 0;font-size:14px;line-height:1.65;color:var(--ink-3)}
 .ow-say{margin:30px 0 0;font-size:clamp(20px,2.3vw,26px);font-weight:800;line-height:1.5;letter-spacing:-.015em;color:var(--ink)}
@@ -646,9 +648,9 @@ img.zoom{cursor:zoom-in}
     <figure class="ow-film"><video src="../assets/ow-coop.mp4" poster="../assets/ow-coop.webp" width="640" height="400" controls loop muted playsinline preload="auto" aria-label="오버워치 대회 중계 장면. 탱커 자리야가 중력자탄으로 적을 한곳에 묶고, 공격 영웅 한조가 그 자리에 용의 일격을 쏘아 여럿을 한꺼번에 쓰러뜨린다"></video>
         <ol class="ow-lines"><li data-at="0"><b>자리야</b><span><span class="kc"><span class="kc">중력자탄으로</span> <span class="kc">적을 한곳에 묶습니다.</span></span></span></li><li data-at="2.4"><b>한조</b><span><span class="kc"><span class="kc">그 자리로</span> <span class="kc">용의 일격을 쏩니다.</span></span></span></li><li data-at="4.4"><b>함께</b><span><span class="kc"><span class="kc">용이 지나가며</span> <span class="kc">여럿이 쓰러집니다.</span></span></span></li></ol></figure>
     <dl class="v-facts">
-      <div><dt>게임</dt><dd><span class="kc">5대5</span> <span class="kc">영웅 슈팅</span><small><span class="kc">탱커 1, 공격 2,</span> <span class="kc">힐러 2</span></small></dd></div>
+      <div><dt>게임</dt><dd><span class="kc">5대5</span> <span class="kc">영웅 슈팅</span><small><span class="kc">탱커 1,</span> <span class="kc">공격 2,</span> <span class="kc">힐러 2</span></small></dd></div>
       <div><dt>제안</dt><dd><span class="kc">등 뒤가</span> <span class="kc">보이는 UI</span><small><span class="kc">후방을 지키는</span> <span class="kc">신규 영웅 룩</span></small></dd></div>
-      <div><dt>작업</dt><dd><span class="kc">개인 기획,</span> <span class="kc">제안서 두 편</span><small><span class="kc">UI 13장,</span> <span class="kc">룩 19쪽</span></small></dd></div>
+      <div><dt>작업</dt><dd><span class="kc">개인 기획,</span> <span class="kc">제안서 두&nbsp;편</span><small><span class="kc">UI 13장,</span> <span class="kc">룩 19쪽</span></small></dd></div>
     </dl>
     <p class="ow-bgcap"><span class="kc">영상: OGN 중계.</span> <span class="kc">배경: 공식 영웅 그림 © Blizzard Entertainment</span></p>
   </div>
@@ -674,7 +676,7 @@ img.zoom{cursor:zoom-in}
     </section>
 
     <section class="v-beat" id="ow-blind" data-step="빠진 탱커" data-short="탱커는 등 뒤가 안 보여 그 재미에서 빠진다">
-      <h2><span class="kc">탱커는 등 뒤가 안 보여</span> <span class="kc">이 재미의 <em>루프에서 빠져</em></span> <span class="kc">있습니다</span></h2>
+      <h2><span class="kc">탱커는 등 뒤가 안 보여</span> <span class="kc"><span class="kc">이 재미의</span> <span class="kc"><em>루프에서 빠져</em> 있습니다</span></span></h2>
       <p class="v-sub"><span class="kc"><span class="kc">방금 그 장면을 연 탱커 자리야의 화면에도</span> <span class="kc">한조는 보이지 않습니다.</span></span> <span class="kc"><span class="kc">힐러는 뒤에서 팀을 다 보지만,</span> <span class="kc">탱커는 보이스로 듣지 못하면</span> <span class="kc">까막눈으로 싸워야 합니다.</span></span></p>
       <div class="ow-eyes">
         <figure><svg viewBox="0 0 444 286" fill="none" role="img" aria-label="위에서 본 대형. 맨 뒤 힐러의 시야가 탱커와 아군, 적을 모두 덮는다"><defs><linearGradient id="ow-g1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8fd0ff" stop-opacity=".55"/><stop offset="1" stop-color="#8fd0ff" stop-opacity=".12"/></linearGradient></defs><rect width="444" height="286" fill="#0d1117"/><path d="M96 0h252l30 286H66z" fill="#18212f"/><path d="M222 250L-92 0h628z" fill="url(#ow-g1)"/><circle cx="148" cy="40" r="9" fill="#e2445f"/><circle cx="196" cy="26" r="9" fill="#e2445f"/><circle cx="248" cy="28" r="9" fill="#e2445f"/><circle cx="298" cy="42" r="9" fill="#e2445f"/><path d="M176 88Q222 58 268 88" stroke="#8fd0ff" stroke-width="5" stroke-linecap="round"/><path transform="translate(222 112) scale(1.0)" d="M0-19l16 6v12c0 11-7.500 17-16 21-8.500-4-16-10-16-21v-12z" fill="#f29068"/><circle cx="146" cy="148" r="14" fill="#2f8fd0"/><circle cx="302" cy="144" r="14" fill="#2f8fd0"/><circle cx="264" cy="196" r="14" fill="#2f8fd0"/><path d="M256 196h16M264 188v16" stroke="#ffd34d" stroke-width="5"/><circle cx="222" cy="252" r="14" fill="#2f8fd0" stroke="#fff" stroke-width="3"/><path d="M214 252h16M222 244v16" stroke="#ffd34d" stroke-width="5"/></svg><figcaption><b>힐러의 눈</b><span>앞의 팀이 다 보입니다</span><ol class="ow-mini"><li>팀을 본다</li><li>때를 맞춘다</li><li>함께 터뜨린다</li></ol></figcaption></figure>
@@ -726,7 +728,7 @@ img.zoom{cursor:zoom-in}
     </section>
 
     <section class="v-beat" id="ow-cause" data-step="근본 원인" data-short="핵심 재미에서 빠져 있어 탱커를 피한다">
-      <h2><span class="kc">핵심 재미에서 빠져 있는 것을</span> <span class="kc"><em>탱커 기피의 근본 원인</em>으로</span> <span class="kc">진단했습니다</span></h2>
+      <h2><span class="kc">핵심 재미에서 빠져 있는 것을</span> <span class="kc"><span class="kc"><em>탱커 기피의</em></span> <span class="kc"><em>근본 원인</em>으로 진단했습니다</span></span></h2>
       <p class="v-sub"><span class="kc"><span class="kc">앞을 겨누는 신경과</span> <span class="kc">등 뒤를 살피는 신경이 부딪칩니다.</span></span> <span class="kc"><span class="kc">실력이 비등할수록</span> <span class="kc">뒤를 돌아보기는 사실상 불가능합니다.</span></span></p>
       <div class="ow-loop cut"><ol aria-label="끊어진 탱커의 루프"><li><img src="../assets/ow-tank-blind.webp" width="480" height="270" loading="lazy" alt="라마트라의 화면. 방벽 너머로 적만 보인다"><b>팀이 안 보인다</b><span><span class="kc">돌아보는 순간</span> <span class="kc">앞의 싸움을 포기합니다</span></span></li><li><img src="../assets/ow-tank-hold.webp" width="480" height="270" loading="lazy" alt="라마트라가 두 팔을 올려 막으며 버티는 화면"><b>믿고 버틴다</b><span><span class="kc">그 믿음이 깨진</span> <span class="kc">순간을 모릅니다</span></span></li><li><img src="../assets/ow-tank-fall.webp" width="480" height="270" loading="lazy" alt="라마트라가 쓰러진 화면"><b>혼자 쓰러진다</b></li></ol><p class="back"><span>협력할 수 없는 답답함에<br> 탱커를 피합니다</span></p></div>
       <details class="v-more"><summary>점수판(TAB)과 보이스만으로는 부족한 까닭</summary><div class="in">
@@ -789,12 +791,12 @@ img.zoom{cursor:zoom-in}
 </ol>
         <h3 class="h4">다른 까닭도 함께 있었습니다</h3>
         <p><span class="kc"><span class="kc">5대5에는 한 사람의 영향력을 키우고</span> <span class="kc">이중 방벽 같은 교착을 줄이려는 뜻도 있었습니다.</span></span> <span class="kc"><span class="kc">5대5로 바꾼 직후에는 오히려 힐러가 모자라</span> <span class="kc">탱커와 딜러의 대기가 길었습니다(<a href="https://overwatch.blizzard.com/en-us/news/23875435/" target="_blank" rel="noopener">시즌 1 개발자 블로그</a>).</span></span> <span class="kc"><span class="kc">넣었다가 뺀 <a href="https://news.blizzard.com/en-us/article/23323791/mixing-up-the-meta-scott-mercer-on-hero-pools-in-season-21" target="_blank" rel="noopener">영웅 로테이션</a>은</span> <span class="kc">굳어진 메타 때문이었고,</span> <span class="kc"><a href="https://news.blizzard.com/en-us/article/23200875/overwatch-2-revealed" target="_blank" rel="noopener">오버워치 2라는 후속작 자체</a>는</span> <span class="kc">협동 임무를 내세워 시작했습니다.</span></span></p>
-        <p><span class="kc"><span class="kc">그래도 위 그림에서 인원이나 역할 수를 바꾼 여섯 번은 모두,</span> <span class="kc">블리자드의 설명에 탱커 부족이나 대기시간이 나옵니다.</span></span> <span class="kc">그래서 탱커 기피를 뿌리로 봤습니다.</span></p>
+        <p><span class="kc"><span class="kc">그래도 위 그림에서 인원이나 역할 수를 바꾼 여섯&nbsp;번은 모두,</span> <span class="kc">블리자드의 설명에 탱커 부족이나 대기시간이 나옵니다.</span></span> <span class="kc">그래서 탱커 기피를 뿌리로 봤습니다.</span></p>
       </div></details>
     </section>
 
     <section class="v-beat" id="ow-ui" data-step="UI 제안" data-short="앞을 본 채로 등 뒤가 보이게 한다">
-      <h2><span class="kc">그래서 앞을 본 채로</span> <span class="kc"><em>등 뒤가 보이는 화면</em>을</span> <span class="kc">제안합니다</span></h2>
+      <h2><span class="kc">그래서 앞을 본 채로</span> <span class="kc"><span class="kc"><em>등 뒤가 보이는</em></span> <span class="kc"><em>화면</em>을 제안합니다</span></span></h2>
       <p class="v-sub"><span class="kc"><span class="kc">팀이 기대와 다르게 움직여도,</span> <span class="kc">앞의 싸움을 포기하지 않고</span> <span class="kc">바로 알아차려 팀에 맞출 수 있게 했습니다.</span></span> <span class="kc"><span class="kc">버틸지 물러날지</span> <span class="kc">탱커가 스스로 정할 수 있어야</span> <span class="kc">협력의 재미가 돌아옵니다.</span></span></p>
       <figure class="ow-one">
         <div class="ow-seg ow-one-seg" role="group" aria-label="제안 화면과 지금 화면 바꿔 보기" hidden><button type="button" data-o="new" aria-pressed="true">제안 화면</button><button type="button" data-o="now" aria-pressed="false">지금 화면</button></div>
@@ -869,7 +871,7 @@ img.zoom{cursor:zoom-in}
         <li class="hd"><span class="t"></span><b class="a">등 뒤</b><b class="b">제안 화면</b></li>
         <li style="--c:2"><time class="t">4:08</time><span class="a on"><span class="kc">주노가</span> <span class="kc">맞기 시작</span></span><span class="b on"><span class="kc">주노가</span> <span class="kc">붉어짐</span></span></li>
         <li style="--c:4"><time class="t">4:09</time><span class="a on"><span class="kc">아나의 체력</span> <span class="kc">절반</span></span><span class="b on"><span class="kc">아나도</span> <span class="kc">붉어짐</span></span></li>
-        <li style="--c:6"><time class="t">4:10</time><span class="a on"><span class="kc">시온이</span> <span class="kc">파고듦</span></span><span class="b on"><span class="kc">핑(가정)으로</span> <span class="kc">시온이 켜짐</span></span></li>
+        <li style="--c:6"><time class="t">4:10</time><span class="a on"><span class="kc">시온이</span> <span class="kc">파고듦</span></span><span class="b on"><span class="kc">핑(가정)&#8288;으로</span> <span class="kc">시온이 켜짐</span></span></li>
         <li style="--c:8"><time class="t">4:11</time><span class="a on"><span class="kc">힐러 둘</span> <span class="kc">쓰러짐</span></span><span class="b on"><span class="kc">부활까지</span> <span class="kc">12초</span></span></li>
         <li class="band gain" style="--s:3;--e:9"><span><span class="kc"><strong>3초</strong></span> <span class="kc"><span class="kc">버틸지 물러날지</span> <span class="kc">고를 시간</span></span></span></li>
       </ol></div>
@@ -940,7 +942,7 @@ img.zoom{cursor:zoom-in}
       <figure class="v-vis ow-skills"><img class="v-shot zoom" src="../assets/e67a18ce41cf57d413e756b3.webp" alt="룩 제안서 2쪽 시안의 스킬 소개 줄. 좌클릭 발사형 로켓, 우클릭 스캔 유도 로켓, 스페이스 호버링, SHIFT 전술 도약, E 패링 실드, Q 궁극기">
         </figure>
       <details class="v-more"><summary>원문 값</summary><div class="in">
-        <p>원문 값: SHIFT 쿨 6초, 아군과 자신 아머 +50(3초), E 쿨 8초(성공 시 6초), 즉시 추가 체력 150(3초, 실패해도 발동), 패링 창 1초, 성공 시 방어도 100(4초), 우클릭 쿨 5초. 누른 시점(0, 0.5, 1.0, 1.2초)⁠과 ‘쿨은 누른 순간부터 돈다’⁠는 가정은 보기 위해 정했습니다.</p>
+        <p>원문 값: SHIFT 쿨 6초, 아군과 자신 아머 +50⁠(3초), E 쿨 8초⁠(성공 시 6초), 즉시 추가 체력 150⁠(3초, 실패해도 발동), 패링 창 1초, 성공 시 방어도 100⁠(4초), 우클릭 쿨 5초. 누른 시점⁠(0, 0.5, 1.0, 1.2초)⁠과 ‘쿨은 누른 순간부터 돈다’⁠는 가정은 보기 위해 정했습니다.</p>
         <div class="ow-docs">
           <figure><img class="zoom" src="../assets/e39254ac3d5ad4346639c7a4.webp" alt="룩 제안서 8쪽 좌클릭 상세표. 탄환 15발, 직격 60 폭발 40, 0.33초당 1발 DPS 180"></figure>
           <figure><img class="zoom" src="../assets/213a055bab27c73e8ff929d0.webp" alt="룩 제안서 9쪽 벤처 비교표. 룩은 직격 60 폭발 35~10, 1초에 1발"></figure>
